@@ -1,0 +1,26 @@
+.assistant { margin-top: 0; }
+/* Fit the runtime's chat into the sticky side column. Loaded after the skill's assistant.css. */
+#agent-app {
+  --ns-font: Inter, "Segoe UI", system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #141821;
+  --ns-border: #e3dfd4;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f4f2ec;
+  --ns-muted: #6b7180;
+  margin-top: 12px;
+}
+.assistant-panels { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: clamp(420px, calc(100vh - 330px), 640px); }
+#agent-app .ns-chat { border-radius: 12px; }
+#agent-app .ns-header { border-bottom-width: 2px; }
+#agent-app .ns-msg { border-radius: 12px; font-size: .92rem; }
+#agent-app .ns-input { border-radius: 10px; }
+#agent-app #ns-send { border-radius: 10px; }
+/* The agents panel becomes a compact row of chips under the chat. */
+#agent-app [data-ns-slot="agents"] .ns-agents { max-height: none; padding: 8px; border-radius: 12px; }
+#agent-app .ns-nodes { display: flex; flex-wrap: wrap; gap: 6px; }
+#agent-app .ns-node { flex: 1 1 150px; margin: 0; padding: 6px 8px; font-size: .78rem; border-radius: 10px; }
+@media (max-width: 1080px) {
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+}

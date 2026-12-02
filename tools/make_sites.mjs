@@ -27,7 +27,7 @@ function styles(color) {
     .replace(/--ns-accent: [^;]+;/, `--ns-accent: ${color};`)
     .replace(/--ns-bg: [^;]+;/, "--ns-bg: #ffffff;")
     .replace(/--ns-msgbg: [^;]+;/, "--ns-msgbg: #f3f1ea;");
-  return `${readFileSync(join(ROOT, "sites/_shared/base.css"), "utf8")}\n:root { --accent: ${color}; }\n\n${assistant}`;
+  return `${readFileSync(join(ROOT, "sites/_shared/base.css"), "utf8")}\n:root { --accent: ${color}; }\n\n${assistant}\n${readFileSync(join(ROOT, "sites/_shared/assistant-fit.css"), "utf8")}`;
 }
 
 function siteJs(greeting) {
@@ -38,6 +38,19 @@ function siteJs(greeting) {
   js = js.replace(/static DIALOGS = \{[\s\S]*?\n  \};/, "static DIALOGS = {};");
   if (js === before || /TODO: one or two plain|"<irreversible_action>": \{|from "\.\/script\.js"/.test(js)) throw new Error("site.js template changed; update make_sites.mjs");
   return js;
+}
+
+// The round table: four coloured seats around one table.
+function tableArt(size, colors) {
+  const seats = [["occ", 50, 8], ["bondholders", 92, 50], ["ministry", 50, 92], ["imf", 8, 50]];
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="27" fill="#fff" stroke="${colors.table}" stroke-width="5"/><circle cx="50" cy="50" r="9" fill="#b8862f"/>${seats.map(([k, x, y]) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${colors[k]}"/>`).join("")}</svg>`;
+}
+
+// A larger round table for the hero, with each party's seat labelled.
+function heroArt(colors, names) {
+  const seats = [["occ", 200, 58, "middle", 200, 30], ["bondholders", 330, 180, "start", 352, 184], ["ministry", 200, 302, "middle", 200, 340], ["imf", 70, 180, "end", 48, 184]];
+  const seat = ([k, x, y, anchor, tx, ty]) => `<g><circle cx="${x}" cy="${y}" r="20" fill="${colors[k]}"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="16" font-weight="700">${names[k][0]}</text><text class="lbl" x="${tx}" y="${ty}" text-anchor="${anchor}" fill="${colors[k]}">${names[k].toUpperCase()}</text></g>`;
+  return `<svg viewBox="-40 0 480 360" role="img"><defs><radialGradient id="wood" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#efe8d8"/></radialGradient></defs><ellipse cx="200" cy="188" rx="118" ry="104" fill="#14213d" opacity=".08"/><circle cx="200" cy="180" r="104" fill="url(#wood)" stroke="${colors.table}" stroke-width="6"/><circle cx="200" cy="180" r="74" fill="none" stroke="#b8862f" stroke-width="1.5" stroke-dasharray="3 6"/><g transform="translate(176 150)"><rect width="48" height="60" rx="4" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M10 16h28M10 26h28M10 36h20" stroke="#b8862f" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="48" r="9" fill="#047857"/><path d="M31.5 48l3 3 5.5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>${seats.map(seat).join("")}</svg>`;
 }
 
 function favicon(color, letter) {
@@ -71,17 +84,18 @@ function buildDesk(key, desk) {
   const network = `${key}_desk`;
   const used = new Set([...desk.conditions, ...desk.unpublished].map((c) => c.source));
   const sources = Object.fromEntries(kase.sources.filter((s) => used.has(s.id)).map((s) => [s.id, { title: s.title, publisher: s.publisher, date: s.date, url: s.url }]));
-  const data = { case_id: kase.id, case_title: kase.title, party: desk.party, short: desk.short, about: desk.about, sources, conditions: desk.conditions, unpublished: desk.unpublished };
+  const key_dates = kase.proposals.map((p) => ({ date: p.date, title: p.title }));
+  const data = { case_id: kase.id, case_title: kase.title, party: desk.party, short: desk.short, about: desk.about, key_dates, sources, conditions: desk.conditions, unpublished: desk.unpublished };
   writeFileSync(join(out, "js/desk-data.js"), `// Generated from ${caseDir.replace(ROOT, "").replace(/\\/g, "/")}/case.json. Do not edit.\nexport const DESK = ${JSON.stringify(data, null, 2)};\n`);
   writeFileSync(join(out, "conditions.json"), JSON.stringify(data, null, 2) + "\n");
   const vars = {
-    SHORT: desk.short, PARTY: desk.party, CASE_TITLE: kase.title, ABOUT: desk.about,
+    SHORT: desk.short, INITIAL: desk.short[0], PARTY: desk.party, CASE_TITLE: kase.title, ABOUT: desk.about,
     TABLE_URL: `${urls.table}/`, NETWORK: network, NETWORK_URL_HINT: `${urls.desks[key]}/${network}`,
     SAMPLES: config.samples[key].map((s) => `            ${JSON.stringify(s)}`).join(",\n"),
   };
   writeFileSync(join(out, "index.html"), fill(readFileSync(join(T, "index.html"), "utf8"), vars));
   writeFileSync(join(out, `${network}.hocon`), fill(readFileSync(join(T, "desk.hocon.tmpl"), "utf8"), vars));
-  writeFileSync(join(out, "styles.css"), styles(config.colors[key]));
+  writeFileSync(join(out, "styles.css"), `${styles(config.colors[key])}\n${readFileSync(join(T, "desk.css"), "utf8")}`);
   writeFileSync(join(out, "favicon.svg"), favicon(config.colors[key], desk.short[0]));
   writeFileSync(join(out, "site.js"), siteJs(`I check a proposed term against what the ${desk.party} had published by the proposal's date, and quote the rule. Give me the term and its date.`));
   writeFileSync(join(out, "links.json"), JSON.stringify({ version: 1, networks: { [network]: {} } }, null, 2) + "\n");
@@ -138,7 +152,10 @@ function buildTable() {
   const vars = {
     CASE_TITLE: kase.title, CASE_SUMMARY: kase.summary, AS_OF_NOTE: kase.as_of_note,
     NETWORK_URL_HINT: `${urls.table}/commontable`,
-    DESK_LINKS: Object.values(desks).map((d) => `<a href="${d.page}">${d.short}</a>`).join(" · "),
+    DESK_LINKS: Object.entries(desks).map(([k, d]) => `<a class="pill" href="${d.page}" target="_blank" rel="noopener"><span class="party-dot" style="--c: var(--${k})"></span>${d.short}</a>`).join(""),
+    LOGO: tableArt(30, config.colors),
+    TABLE_ART: tableArt(150, config.colors),
+    HERO_ART: heroArt(config.colors, Object.fromEntries(Object.entries(desks).map(([k, d]) => [k, d.short]))),
     SAMPLES: samples.map((s) => `${ind(12)}${JSON.stringify(s)}`).join(",\n"),
     LINK_LABELS: Object.values(desks).map((d) => `${ind(8)}${JSON.stringify(d.network)}: ${JSON.stringify(`${d.short} desk`)}`).join(",\n"),
     TOOLS: Object.values(desks).map((d) => `${ind(16)}${JSON.stringify(d.network)}`).join(",\n"),
@@ -148,7 +165,7 @@ function buildTable() {
   writeFileSync(join(out, "index.html"), fill(readFileSync(join(T, "index.html"), "utf8"), vars));
   writeFileSync(join(out, "commontable.hocon"), fill(readFileSync(join(T, "table.hocon.tmpl"), "utf8"), vars));
   writeFileSync(join(out, "styles.css"), styles(config.colors.table) + "\n" + readFileSync(join(T, "table.css"), "utf8"));
-  writeFileSync(join(out, "favicon.svg"), favicon(config.colors.table, "C"));
+  writeFileSync(join(out, "favicon.svg"), tableArt(32, config.colors).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ') + "\n");
   writeFileSync(join(out, "site.js"), siteJs("Ask me to put a proposal, or your own term, to every party's desk. I'll ask each desk, then the Arbiter checks their quotes and fills the table."));
   writeFileSync(join(out, "links.json"), JSON.stringify({ version: 1, networks: { commontable: {} } }, null, 2) + "\n");
   const m = JSON.parse(manifest({

@@ -9,11 +9,11 @@
     }
   },
   "colors": {
-    "table": "#1d2a44",
-    "occ": "#8a3b12",
-    "bondholders": "#1f5f4a",
-    "ministry": "#5b3a8c",
-    "imf": "#1d4f91"
+    "table": "#14213d",
+    "occ": "#b4532a",
+    "bondholders": "#0f766e",
+    "ministry": "#6d3fc0",
+    "imf": "#1d4ed8"
   },
   "samples": {
     "occ": [

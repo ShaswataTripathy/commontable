@@ -28,39 +28,58 @@ export class App {
     return e;
   }
 
-  item(c, extra) {
-    const li = this.el("li", "condition");
-    const meta = this.el("p", "meta");
-    meta.append(this.el("span", "topic", c.topic), this.el("span", "date", `published ${c.published}`));
-    li.append(meta);
-    if (extra) li.append(this.el("p", "note", extra));
-    li.append(this.el("blockquote", "", c.text));
-    const cite = this.el("p", "cite");
-    const a = this.el("a", "", `${c.source.publisher}: ${c.source.title}`);
+  static fmt(date) {
+    const d = new Date(`${date}T00:00:00Z`);
+    return Number.isNaN(d.getTime()) ? date : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  }
+
+  item(c, note) {
+    const li = this.el("li");
+    const box = this.el("div", "cond");
+    const meta = this.el("div", "meta");
+    meta.append(this.el("span", "topic", c.topic), this.el("span", "when", `published ${App.fmt(c.published)}`), this.el("span", "id", c.id));
+    box.append(meta);
+    if (note) box.append(this.el("p", "note", note));
+    box.append(this.el("p", "quote", c.text));
+    const a = this.el("a", "src", `${c.source.publisher} · ${c.source.title}`);
     a.href = c.source.url;
+    a.target = "_blank";
     a.rel = "noopener";
-    cite.append(a);
-    li.append(cite);
+    box.append(a);
+    li.append(box);
     return li;
   }
 
   render() {
     const data = DeskCore.conditionsAsOf(this.asOf, "");
+    const all = DeskCore.conditionsAsOf("", "");
+    document.querySelector("#stat-published").textContent = all.conditions.length;
+    document.querySelector("#stat-missing").textContent = all.not_published.length;
+    document.querySelector("#stat-sources").textContent = Object.keys(DeskCore.DATA.sources).length;
+    document.querySelector("#asof-label").textContent = this.asOf ? `as public on ${App.fmt(this.asOf)}` : "all dates";
     const list = document.querySelector("#conditions");
-    const hidden = document.querySelector("#later");
-    const missing = document.querySelector("#unpublished");
     list.replaceChildren(...data.conditions.map((c) => this.item(c)));
-    if (!data.conditions.length) list.append(this.el("li", "empty", "Nothing published by this date."));
-    hidden.textContent = data.published_later
-      ? `${data.published_later} more published after ${this.asOf}.`
+    if (!data.conditions.length) list.append(this.el("li", "empty", "Nothing published by this date. A desk asked about this date can only answer \"can't decide\"."));
+    document.querySelector("#later").textContent = data.published_later
+      ? `${data.published_later} more published after ${App.fmt(this.asOf)}.`
       : "";
+    const missing = document.querySelector("#unpublished");
     missing.replaceChildren(...data.not_published.map((u) => this.item(u, u.note)));
     if (!data.not_published.length) missing.append(this.el("li", "empty", "None recorded."));
+    for (const b of document.querySelectorAll("#quick-dates button")) b.setAttribute("aria-pressed", String(b.dataset.date === this.asOf));
   }
 
   bind() {
-    const form = document.querySelector("#asof-form");
-    form.addEventListener("submit", (event) => {
+    const quick = document.querySelector("#quick-dates");
+    for (const k of DeskCore.DATA.key_dates || []) {
+      const b = this.el("button", "", App.fmt(k.date));
+      b.type = "button";
+      b.title = k.title;
+      b.dataset.date = k.date;
+      b.addEventListener("click", () => this.setAsOf(k.date));
+      quick.append(b);
+    }
+    document.querySelector("#asof-form").addEventListener("submit", (event) => {
       event.preventDefault();
       const input = document.querySelector("#asof");
       const result = this.setAsOf(input.value);
@@ -75,5 +94,5 @@ export class App {
 }
 
 App.page = new App();
-App.page.render();
 App.page.bind();
+App.page.render();

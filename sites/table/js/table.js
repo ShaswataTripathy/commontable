@@ -105,9 +105,15 @@ export class App {
     return e;
   }
 
+  static fmt(date) {
+    const d = new Date(`${date}T00:00:00Z`);
+    return Number.isNaN(d.getTime()) ? date : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  }
+
   link(source, label) {
-    const a = this.el("a", "", label || `${source.publisher}, ${source.date}`);
+    const a = this.el("a", "src", label || `${source.publisher} · ${App.fmt(source.date)}`);
     a.href = source.url;
+    a.target = "_blank";
     a.rel = "noopener";
     return a;
   }
@@ -115,63 +121,106 @@ export class App {
   renderTimeline() {
     const list = document.querySelector("#timeline");
     list.replaceChildren(...CASE.proposals.map((p) => {
-      const li = this.el("li", `proposal${this.selected?.id === p.id ? " selected" : ""}`);
-      const head = this.el("div", "phead");
-      head.append(this.el("span", "pdate", p.date), this.el("span", "pby", p.by));
-      li.append(head, this.el("h3", "", p.title), this.el("p", "pshort", p.short));
-      const btn = this.el("button", "", this.selected?.id === p.id ? "Selected" : "Put on the table");
-      btn.type = "button";
-      btn.addEventListener("click", () => this.select(p.id));
-      li.append(btn);
+      const li = this.el("li");
+      const b = this.el("button", "node");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(this.selected?.id === p.id));
+      b.append(this.el("span", "n-date", App.fmt(p.date)), this.el("span", "n-title", p.title), this.el("span", "n-by", `by ${p.by}`));
+      const out = this.el("span", "n-out");
+      for (const o of p.outcome) out.append(this.el("span", `mini ${o.result.replace(" ", "-")}`, `${CASE.desks[o.party].short}: ${o.result}`));
+      if (!p.outcome.length) out.append(this.el("span", "mini pending", "outcome pending"));
+      b.append(out);
+      b.addEventListener("click", () => {
+        this.select(p.id);
+        document.querySelector("#board").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      li.append(b);
       return li;
     }));
   }
 
-  renderTable() {
-    const box = document.querySelector("#table-box");
-    const target = this.target();
-    box.hidden = !target;
-    if (!target) return;
-    document.querySelector("#target-title").textContent = `${target.title} · ${target.date}`;
-    document.querySelector("#target-short").textContent = target.short;
-    const terms = document.querySelector("#target-terms");
-    terms.replaceChildren();
-    const p = CASE.proposals.find((x) => x.id === target.id);
-    for (const t of p ? p.terms : []) {
-      const li = this.el("li");
-      li.append(this.el("q", "", t.text), " ", this.link(CASE.sources[t.source]));
-      terms.append(li);
+  seat(r, proposal) {
+    const d = CASE.desks[r.party];
+    const s = this.el("article", "seat");
+    s.style.setProperty("--c", `var(--${r.party})`);
+    const head = this.el("div", "seat-head");
+    const who = this.el("div", "who");
+    const a = this.el("a", "", d.short);
+    a.href = d.page;
+    a.target = "_blank";
+    a.rel = "noopener";
+    who.append(a, this.el("small", "", `${d.party} · desk`));
+    head.append(this.el("span", "avatar", d.short[0]), who);
+    const v = this.el("span", `verdict v-${r.verdict.replace(" ", "-")}`);
+    v.append(this.el("span", "ic", MARK[r.verdict]), { "no answer": "Waiting for the desk", "cannot decide": "Can't decide", "no conflict": "No conflict", conflict: "Conflict" }[r.verdict]);
+    s.append(head, v);
+    if (r.claimed) s.append(this.el("span", "claimed", `The desk said "${r.claimed}", but the Arbiter could not verify it.`));
+    if (r.verdict === "no answer") {
+      s.append(this.el("p", "waiting", "Not asked yet."));
+    } else {
+      const rule = this.el("div", "rule");
+      if (r.quote) rule.append(this.el("p", "quote", r.quote));
+      if (r.source) rule.append(this.link(r.source));
+      if (r.reason) rule.append(this.el("p", "reason", r.reason));
+      s.append(rule);
+      const ok = r.check === "quote verified";
+      s.append(this.el("span", `check ${ok ? "good" : r.check === "no rule cited" ? "none" : "badq"}`, ok ? "✓ Quote verified" : r.check ? `✕ ${r.check}` : ""));
     }
-    const body = document.querySelector("#rows");
-    body.replaceChildren(...this.rows().map((r) => {
-      const tr = this.el("tr", `v-${r.verdict.replace(" ", "-")}`);
-      const v = this.el("td", "verdict");
-      v.append(this.el("span", "mark", MARK[r.verdict]), ` ${r.verdict}`);
-      if (r.claimed) v.append(this.el("small", "claimed", `desk said ${r.claimed}`));
-      const name = this.el("th", "", CASE.desks[r.party].short);
-      name.scope = "row";
-      const rule = this.el("td", "rule");
-      if (r.quote) rule.append(this.el("q", "", r.quote));
-      if (r.source) rule.append(" ", this.link(r.source));
-      if (r.reason) rule.append(this.el("small", "reason", r.reason));
-      const check = this.el("td", "check", r.check || "");
-      const actual = this.el("td", "actual");
-      for (const o of (p ? p.outcome : []).filter((x) => x.party === r.party)) {
-        actual.append(this.el("strong", "", o.result), " ", this.link(CASE.sources[o.source], CASE.sources[o.source].date));
-      }
-      if (!actual.childNodes.length) actual.textContent = p ? "nothing public" : "";
-      tr.append(name, v, rule, check, actual);
-      return tr;
+    if (proposal) {
+      const actual = this.el("div", "actual");
+      actual.append(this.el("span", "kicker", "What happened"));
+      const outs = proposal.outcome.filter((o) => o.party === r.party);
+      for (const o of outs) actual.append(this.el("span", `mini ${o.result.replace(" ", "-")}`, o.result), this.link(CASE.sources[o.source], App.fmt(CASE.sources[o.source].date)));
+      if (!outs.length) actual.append(this.el("span", "", "nothing public"));
+      s.append(actual);
+    }
+    return s;
+  }
+
+  renderBoard() {
+    const target = this.target();
+    document.querySelector("#board-empty").hidden = !!target;
+    document.querySelector("#board-full").hidden = !target;
+    if (!target) return;
+    const p = CASE.proposals.find((x) => x.id === target.id);
+    document.querySelector("#target-title").textContent = target.title;
+    document.querySelector("#target-date").textContent = `judged as of ${App.fmt(target.date)}`;
+    document.querySelector("#target-chips").replaceChildren(...target.short.split(/,\s*|;\s*/).filter(Boolean).map((t) => this.el("span", "chip", t)));
+    const terms = document.querySelector("#target-terms");
+    terms.replaceChildren(...(p ? p.terms : []).map((t) => {
+      const li = this.el("li");
+      li.append(this.el("p", "quote", t.text), this.link(CASE.sources[t.source]));
+      return li;
     }));
+    document.querySelector(".terms-box").hidden = !p;
+    document.querySelector("#seats").replaceChildren(...this.rows().map((r) => this.seat(r, p)));
     const verdict = Arbiter.combine(this.rows());
     const banner = document.querySelector("#arbiter");
-    banner.className = `arbiter a-${verdict.result}`;
-    banner.textContent = Object.keys(this.answers).length ? verdict.text : "No desk has answered yet. Ask the assistant below to put this term to every desk.";
+    const answered = Object.keys(this.answers).length > 0;
+    banner.className = `arbiter ${answered ? `a-${verdict.result}` : ""}`;
+    banner.replaceChildren(this.el("b", "", answered ? `Arbiter: ${verdict.result}` : "Arbiter"), answered ? verdict.text.replace(/^\w+: /, "") : "Waiting for the desks. Select \"Ask every desk\", or ask in the chat.");
   }
 
   render() {
     this.renderTimeline();
-    this.renderTable();
+    this.renderBoard();
+  }
+
+  // Sends a prepared request through the runtime's own chat box, as if typed.
+  askEveryDesk() {
+    const target = this.target();
+    const input = document.querySelector("#ns-input");
+    const send = document.querySelector("#ns-send");
+    if (!target || !input || !send) {
+      document.querySelector("#assistant").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    input.value = target.id === "custom"
+      ? `Put my term on the table to every desk: ${target.short}, as of ${target.date}.`
+      : `Put "${target.title}" (${target.id}) to every desk.`;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    send.click();
+    document.querySelector("#assistant").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   bind() {
@@ -186,9 +235,12 @@ export class App {
       if (!result.ok) {
         field.setCustomValidity(result.reason);
         field.reportValidity();
+      } else {
+        document.querySelector("#board").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
     document.querySelector("#clear").addEventListener("click", () => this.clear());
+    document.querySelector("#ask-all").addEventListener("click", () => this.askEveryDesk());
   }
 }
 

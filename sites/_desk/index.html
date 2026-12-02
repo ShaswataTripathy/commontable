@@ -10,49 +10,92 @@
   <script type="module" src="js/desk.js"></script>
   <script type="module" src="site.js"></script>
 </head>
-<body>
-  <p class="unofficial" role="note">Unofficial. Built by CommonTable from public documents. Not affiliated with, and not speaking for, the {{PARTY}}. Not advice.</p>
-  <header class="masthead">
-    <p class="kicker"><a href="{{TABLE_URL}}">CommonTable</a> · party desk</p>
-    <h1>{{SHORT}} desk</h1>
-    <p class="case">{{CASE_TITLE}}</p>
-    <p class="about">{{ABOUT}}</p>
+<body class="desk">
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./"><span class="avatar">{{INITIAL}}</span><span>{{SHORT}} desk <small>· a CommonTable party site</small></span></a>
+      <span class="spacer"></span>
+      <a class="pill" href="{{TABLE_URL}}">← Back to the table</a>
+      <span class="pill warn" title="Built from public documents.">Unofficial · not speaking for the {{PARTY}}</span>
+    </div>
   </header>
-  <main>
-    <section aria-labelledby="published-heading">
-      <h2 id="published-heading">Published conditions</h2>
-      <form id="asof-form" class="asof">
-        <label for="asof">Show what was public on</label>
-        <input id="asof" name="asof" type="date">
-        <button type="submit">Show</button>
-        <button type="button" id="asof-clear" class="quiet">All dates</button>
-      </form>
-      <ol id="conditions" class="conditions"></ol>
-      <p id="later" class="later"></p>
-    </section>
-    <section aria-labelledby="unpublished-heading">
-      <h2 id="unpublished-heading">Not published</h2>
-      <p>Rules we know exist but could not find in any public document. A desk cannot check a term against these, so it answers "can't decide".</p>
-      <ol id="unpublished" class="conditions unpublished"></ol>
-    </section>
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask the {{SHORT}} desk</h2>
-      <p>Describe a proposed term and its date. The desk checks it against what this party had published by then and quotes the exact rule, or says the rule is not public.</p>
-      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
-        </div>
-        <div data-ns-slot="settings"></div>
+
+  <div class="wrap">
+    <section class="hero desk-hero">
+      <p class="eyebrow">{{CASE_TITLE}}</p>
+      <h1>{{PARTY}}</h1>
+      <p class="lede">{{ABOUT}}</p>
+      <div class="stats">
+        <div><strong id="stat-published">0</strong><span>published conditions</span></div>
+        <div><strong id="stat-missing">0</strong><span>known but not published</span></div>
+        <div><strong id="stat-sources">0</strong><span>public sources</span></div>
       </div>
     </section>
-  </main>
-  <footer>
-    <p>Network URL for other agent sites: <code>{{NETWORK_URL_HINT}}</code>. Conditions as data: <a href="conditions.json">conditions.json</a>.</p>
-    <p>Quotes are copied from the linked documents and checked by script. If one is wrong, it is our mistake, not the party's.</p>
+
+    <div class="app">
+      <main>
+        <section class="card" aria-labelledby="published-heading">
+          <div class="card-head">
+            <h2 id="published-heading">Published conditions</h2>
+            <span class="kicker" id="asof-label">all dates</span>
+          </div>
+          <form id="asof-form" class="asof">
+            <span class="asof-label">What was public on</span>
+            <div id="quick-dates" class="quick-dates"></div>
+            <label class="sr" for="asof">Another date</label>
+            <input id="asof" name="asof" type="date">
+            <button type="submit" class="quiet">Show</button>
+            <button type="button" id="asof-clear" class="quiet">All dates</button>
+          </form>
+          <ol id="conditions" class="rail"></ol>
+          <p id="later" class="later"></p>
+        </section>
+
+        <section class="card" aria-labelledby="unpublished-heading">
+          <div class="card-head">
+            <h2 id="unpublished-heading">Not published</h2>
+            <span class="kicker">why a desk says "can't decide"</span>
+          </div>
+          <p class="hint">Rules we know exist but could not find in any public document. The desk will not guess them.</p>
+          <ol id="unpublished" class="rail missing"></ol>
+        </section>
+      </main>
+
+      <aside>
+        <section id="assistant" class="assistant card assistant-card" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask this desk</h2>
+          <p>Give a proposed term and its date. The desk checks it against what this party had published by then, and quotes the rule or says it is not public.</p>
+          <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below.</p>
+          <p id="assistant-status" role="status">Connecting the assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <h3>For other agent sites</h3>
+        <p>Network URL: <code>{{NETWORK_URL_HINT}}</code></p>
+        <p>Conditions as data: <a href="conditions.json">conditions.json</a></p>
+      </div>
+      <div>
+        <h3>How quotes are kept honest</h3>
+        <p>Every condition is copied word for word from the linked document, and a script checks each one against a saved copy. If one is wrong, it is our mistake, not the party's.</p>
+      </div>
+      <div>
+        <h3>About</h3>
+        <p>Unofficial. Built by CommonTable from public documents. Not affiliated with, and not speaking for, the {{PARTY}}. Not advice.</p>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

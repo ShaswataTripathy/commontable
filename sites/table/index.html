@@ -3,66 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CommonTable · {{CASE_TITLE}}</title>
-  <meta name="description" content="CommonTable asks each party to a sovereign debt restructuring, on its own agentic site, whether a proposed term meets its published conditions, and a fixed-rule Arbiter puts the answers in one table.">
+  <title>CommonTable · every party's conditions on one table</title>
+  <meta name="description" content="CommonTable puts a proposed term in a sovereign debt restructuring to each party's own agentic site, then a fixed-rule Arbiter checks every quote and fills one table.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/table.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <p class="unofficial" role="note">A learning tool built from public documents. Not affiliated with any government, creditor or the IMF. Not investment or legal advice.</p>
-  <header class="masthead">
-    <p class="kicker">CommonTable · open agentic web</p>
-    <h1>One table for every party's conditions</h1>
-    <p class="about">In a sovereign debt restructuring, the debtor, its official creditors, its bondholders and the IMF each set conditions, in different documents and at different times. Here each party has its own desk, an agentic site that quotes only what that party has published. CommonTable puts a term to every desk at once. A fixed-rule Arbiter checks every quote and fills one table. When a party has not published the rule that decides the term, the table says so instead of guessing.</p>
-    <p class="desks">Desks: {{DESK_LINKS}}</p>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">{{LOGO}}<span>CommonTable</span></a>
+      <span class="chip case-chip">{{CASE_TITLE}}</span>
+      <span class="spacer"></span>
+      <nav class="desk-links" aria-label="Party desks">{{DESK_LINKS}}</nav>
+      <span class="pill warn" title="Built from public documents. Not affiliated with any government, creditor or the IMF.">Unofficial · learning tool · not advice</span>
+    </div>
   </header>
-  <main>
-    <section aria-labelledby="case-heading">
-      <h2 id="case-heading">Case file: {{CASE_TITLE}}</h2>
-      <p>{{CASE_SUMMARY}} {{AS_OF_NOTE}}</p>
-      <ol id="timeline" class="timeline"></ol>
-      <form id="custom-form" class="custom">
-        <label for="custom-text">Or write your own term</label>
-        <input id="custom-text" name="text" maxlength="160" placeholder="e.g. 10% haircut, 7% coupon, no VRI">
-        <label for="custom-date">judged as of</label>
-        <input id="custom-date" name="date" type="date" value="2026-12-01">
-        <button type="submit">Put on the table</button>
-      </form>
-    </section>
-    <section id="table-box" aria-labelledby="table-heading" hidden>
-      <h2 id="table-heading">On the table</h2>
-      <h3 id="target-title"></h3>
-      <p id="target-short" class="pshort"></p>
-      <ul id="target-terms" class="terms"></ul>
-      <p id="arbiter" class="arbiter" role="status"></p>
-      <div class="scroll">
-        <table class="answers">
-          <thead><tr><th scope="col">Party</th><th scope="col">Desk's answer</th><th scope="col">Rule it quoted</th><th scope="col">Arbiter's check</th><th scope="col">What actually happened</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
+
+  <div class="wrap">
+    <section class="hero hero-grid">
+      <div>
+      <p class="eyebrow">Sovereign debt · open agentic web</p>
+      <h1>Every party's conditions, on one table.</h1>
+      <p class="lede">In a debt restructuring, the debtor, its official creditors, its bondholders and the IMF each publish conditions in different places, at different times. Each party here has its own desk, a separate agentic site that quotes only what that party has published. CommonTable asks all four at once.</p>
+      <ol class="steps">
+        <li><span>1</span><div><strong>Put a term on the table</strong>Pick a real proposal from the case file, or write your own.</div></li>
+        <li><span>2</span><div><strong>Every desk checks it</strong>Each party's site runs in your browser and cites its own published rule.</div></li>
+        <li><span>3</span><div><strong>The Arbiter checks the quotes</strong>A fixed rule, not a model: no exact quote, no verdict. Unpublished rules show as open.</div></li>
+      </ol>
       </div>
-      <button type="button" id="clear" class="quiet">Clear answers</button>
+      <div class="hero-art" aria-hidden="true">{{HERO_ART}}</div>
     </section>
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask the table</h2>
-      <p>Ask it to put a proposal or your own term to every desk. Each desk runs in your browser on your own AI key, after you allow it on a card, and reads only its own party's published rules.</p>
-      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
-        </div>
-        <div data-ns-slot="settings"></div>
+
+    <div class="app">
+      <main>
+        <section class="card" aria-labelledby="case-heading">
+          <div class="card-head">
+            <h2 id="case-heading">Case file</h2>
+            <span class="kicker">{{CASE_TITLE}}</span>
+          </div>
+          <p class="case-summary">{{CASE_SUMMARY}}</p>
+          <ol id="timeline" class="timeline" aria-label="Proposals, oldest first"></ol>
+          <details class="custom-box">
+            <summary>Try a term of your own</summary>
+            <form id="custom-form" class="custom">
+              <label class="sr" for="custom-text">Term</label>
+              <input id="custom-text" name="text" maxlength="160" placeholder="e.g. 10% haircut, 7% coupon, no VRI">
+              <label for="custom-date">judged as of</label>
+              <input id="custom-date" name="date" type="date" value="2026-12-01">
+              <button type="submit">Put on the table</button>
+            </form>
+          </details>
+        </section>
+
+        <section class="card board" id="board" aria-labelledby="board-heading">
+          <div id="board-empty" class="board-empty">
+            {{TABLE_ART}}
+            <h2 id="board-heading">The table is empty</h2>
+            <p>Pick a proposal from the case file to seat it here.</p>
+          </div>
+          <div id="board-full" hidden>
+            <div class="board-top">
+              <div>
+                <p class="kicker">On the table · <span id="target-date"></span></p>
+                <h2 id="target-title"></h2>
+                <div id="target-chips" class="term-chips"></div>
+              </div>
+              <div class="board-actions">
+                <button type="button" id="ask-all">Ask every desk</button>
+                <button type="button" id="clear" class="quiet">Clear</button>
+              </div>
+            </div>
+            <details class="terms-box">
+              <summary>Terms as published</summary>
+              <ul id="target-terms" class="terms"></ul>
+            </details>
+            <div id="arbiter" class="arbiter" role="status"></div>
+            <div id="seats" class="seats"></div>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <section id="assistant" class="assistant card assistant-card" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask the table</h2>
+          <p>The assistant puts the term to each desk. Each desk asks your permission on a card before it is contacted, and runs on your own AI key.</p>
+          <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below.</p>
+          <p id="assistant-status" role="status">Connecting the assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <h3>The Arbiter's rule</h3>
+        <p>A desk's answer counts only if its quote appears word for word in the rule it cites, and that rule was published by the proposal's date. Otherwise the answer becomes "can't decide".</p>
+        <p>Any conflict blocks the term. Any desk that can't decide leaves it open. Only four clear answers make it clear.</p>
       </div>
-    </section>
-  </main>
-  <footer>
-    <p>How the Arbiter works: a desk's answer counts only if its quote appears word for word in the rule it cites, published by the proposal's date. Any conflict blocks the term; any desk that cannot decide leaves it open.</p>
-    <p>Network URL: <code>{{NETWORK_URL_HINT}}</code>. Source, data and tests: <a href="https://github.com/ShaswataTripathy/commontable">github.com/ShaswataTripathy/commontable</a>.</p>
+      <div>
+        <h3>Open agentic web</h3>
+        <p>Five separate sites. Each desk publishes its own agent network, rules and data; CommonTable loads them with your consent, in your browser.</p>
+        <p>Network URL: <code>{{NETWORK_URL_HINT}}</code></p>
+      </div>
+      <div>
+        <h3>About</h3>
+        <p>A learning tool built from public documents. Not affiliated with, or speaking for, any government, creditor or the IMF. Not investment or legal advice.</p>
+        <p><a href="https://github.com/ShaswataTripathy/commontable">Source, data and tests</a></p>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
