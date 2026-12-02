@@ -56,21 +56,21 @@ function teaser(colors, desks, urls) {
   const deskBoxes = keys.map((k, i) => `
     <path d="M232 170 C 290 170, 300 ${ys[i] + 26}, 352 ${ys[i] + 26}" fill="none" stroke="${colors[k]}" stroke-width="2.5" stroke-dasharray="6 5"/>
     <g transform="translate(352 ${ys[i]})"><rect width="250" height="52" rx="12" fill="#fff" stroke="${colors[k]}" stroke-width="2"/><rect width="10" height="52" rx="5" fill="${colors[k]}"/>
-    <circle cx="34" cy="26" r="14" fill="${colors[k]}"/><text x="34" y="31" text-anchor="middle" class="t-white"${k === "occ" ? ' style="fill:#1f1418"' : ""}>${desks[k].short[0]}</text>
+    <circle cx="34" cy="26" r="14" fill="${colors[k]}"/><text x="34" y="31" text-anchor="middle" class="t-white"${k === "occ" ? ' style="fill:#16201c"' : ""}>${desks[k].short[0]}</text>
     <text x="58" y="23" class="t-lbl">${desks[k].short} desk</text><text x="58" y="40" class="t-sub">own site · ${host(k)}</text></g>
     <path d="M602 ${ys[i] + 26} C 640 ${ys[i] + 26}, 650 170, 690 170" fill="none" stroke="${colors[k]}" stroke-width="2.5"/>`).join("");
-  const rows = keys.map((k, i) => `<g transform="translate(838 ${108 + i * 30})"><circle cx="8" cy="8" r="7" fill="${colors[k]}"/><text x="22" y="13" class="t-sub" style="fill:#1f1418;font-weight:600">${desks[k].short}</text><circle cx="128" cy="8" r="9" fill="${mark[k][1]}"/><text x="128" y="12.5" text-anchor="middle" class="t-white" style="font-size:11px">${mark[k][0]}</text></g>`).join("");
+  const rows = keys.map((k, i) => `<g transform="translate(838 ${108 + i * 30})"><circle cx="8" cy="8" r="7" fill="${colors[k]}"/><text x="22" y="13" class="t-sub" style="fill:#16201c;font-weight:600">${desks[k].short}</text><circle cx="128" cy="8" r="9" fill="${mark[k][1]}"/><text x="128" y="12.5" text-anchor="middle" class="t-white" style="font-size:11px">${mark[k][0]}</text></g>`).join("");
   return `<svg viewBox="0 0 1000 330" role="img" aria-label="Diagram: a proposed term is sent to four party desks on separate sites; their quoted answers go to a fixed-rule Arbiter, which fills one table.">
-  <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2b0a2e"/><stop offset=".5" stop-color="#c2410c"/><stop offset="1" stop-color="#be185d"/></linearGradient></defs>
-  <g transform="translate(20 108)"><rect width="212" height="124" rx="14" fill="#fff3e8" stroke="#c2410c" stroke-width="2"/>
+  <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0b241e"/><stop offset=".5" stop-color="#123d32"/><stop offset="1" stop-color="#1d5747"/></linearGradient></defs>
+  <g transform="translate(20 108)"><rect width="212" height="124" rx="14" fill="#f2f5f1" stroke="#123d32" stroke-width="2"/>
     <text x="18" y="30" class="t-lbl">Proposed term</text><text x="18" y="50" class="t-sub">Jan 2026 agreement, as of 2 Jan 2026</text>
-    <g transform="translate(18 64)"><rect width="78" height="24" rx="12" fill="#fff" stroke="#dfcab8"/><text x="39" y="16" text-anchor="middle" class="t-sub" style="fill:#1f1418">15% haircut</text>
-    <rect x="84" width="92" height="24" rx="12" fill="#fff" stroke="#dfcab8"/><text x="130" y="16" text-anchor="middle" class="t-sub" style="fill:#1f1418">6.125% coupon</text>
-    <rect y="30" width="110" height="24" rx="12" fill="#fff" stroke="#dfcab8"/><text x="55" y="46" text-anchor="middle" class="t-sub" style="fill:#1f1418">VRI on exports</text></g></g>
+    <g transform="translate(18 64)"><rect width="78" height="24" rx="12" fill="#fff" stroke="#cfd4cc"/><text x="39" y="16" text-anchor="middle" class="t-sub" style="fill:#16201c">15% haircut</text>
+    <rect x="84" width="92" height="24" rx="12" fill="#fff" stroke="#cfd4cc"/><text x="130" y="16" text-anchor="middle" class="t-sub" style="fill:#16201c">6.125% coupon</text>
+    <rect y="30" width="110" height="24" rx="12" fill="#fff" stroke="#cfd4cc"/><text x="55" y="46" text-anchor="middle" class="t-sub" style="fill:#16201c">VRI on exports</text></g></g>
   ${deskBoxes}
   <g transform="translate(690 120)"><rect width="120" height="100" rx="16" fill="url(#g1)"/><text x="60" y="44" text-anchor="middle" style="font-size:26px">⚖</text><text x="60" y="68" text-anchor="middle" class="t-white">Arbiter</text><text x="60" y="85" text-anchor="middle" class="t-white" style="font-size:10px;font-weight:500">fixed rules · quote check</text></g>
-  <path d="M810 170 L 828 170" stroke="#c2410c" stroke-width="2.5"/>
-  <g><rect x="828" y="64" width="160" height="196" rx="14" fill="#fff" stroke="#dfcab8" stroke-width="2"/><rect x="828" y="64" width="160" height="32" rx="14" fill="#fff5e0"/><text x="908" y="85" text-anchor="middle" class="t-lbl" style="fill:#a15c07">OPEN</text>${rows}<text x="908" y="246" text-anchor="middle" class="t-sub">? = rule not published</text></g>
+  <path d="M810 170 L 828 170" stroke="#123d32" stroke-width="2.5"/>
+  <g><rect x="828" y="64" width="160" height="196" rx="14" fill="#fff" stroke="#cfd4cc" stroke-width="2"/><rect x="828" y="64" width="160" height="32" rx="14" fill="#fff5e0"/><text x="908" y="85" text-anchor="middle" class="t-lbl" style="fill:#a15c07">OPEN</text>${rows}<text x="908" y="246" text-anchor="middle" class="t-sub">? = rule not published</text></g>
 </svg>`;
 }
 
@@ -86,7 +86,7 @@ function resultsChart(r) {
 function heroArt(colors, names) {
   const seats = [["occ", 200, 58, "middle", 200, 30], ["bondholders", 330, 180, "start", 352, 184], ["ministry", 200, 302, "middle", 200, 340], ["imf", 70, 180, "end", 48, 184]];
   const seat = ([k, x, y, anchor, tx, ty]) => `<g><circle cx="${x}" cy="${y}" r="20" fill="${colors[k]}"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="16" font-weight="700">${names[k][0]}</text><text class="lbl" x="${tx}" y="${ty}" text-anchor="${anchor}" fill="${colors[k]}">${names[k].toUpperCase()}</text></g>`;
-  return `<svg viewBox="-40 0 480 360" role="img"><defs><radialGradient id="wood" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#efe8d8"/></radialGradient></defs><ellipse cx="200" cy="188" rx="118" ry="104" fill="#2b1530" opacity=".08"/><circle cx="200" cy="180" r="104" fill="url(#wood)" stroke="${colors.table}" stroke-width="6"/><circle cx="200" cy="180" r="74" fill="none" stroke="#b8862f" stroke-width="1.5" stroke-dasharray="3 6"/><g transform="translate(176 150)"><rect width="48" height="60" rx="4" fill="#fff" stroke="#2b1530" stroke-width="2"/><path d="M10 16h28M10 26h28M10 36h20" stroke="#b8862f" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="48" r="9" fill="#047857"/><path d="M31.5 48l3 3 5.5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>${seats.map(seat).join("")}</svg>`;
+  return `<svg viewBox="-40 0 480 360" role="img"><defs><radialGradient id="wood" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#efe8d8"/></radialGradient></defs><ellipse cx="200" cy="188" rx="118" ry="104" fill="#163029" opacity=".08"/><circle cx="200" cy="180" r="104" fill="url(#wood)" stroke="${colors.table}" stroke-width="6"/><circle cx="200" cy="180" r="74" fill="none" stroke="#b8862f" stroke-width="1.5" stroke-dasharray="3 6"/><g transform="translate(176 150)"><rect width="48" height="60" rx="4" fill="#fff" stroke="#163029" stroke-width="2"/><path d="M10 16h28M10 26h28M10 36h20" stroke="#b8862f" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="48" r="9" fill="#047857"/><path d="M31.5 48l3 3 5.5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>${seats.map(seat).join("")}</svg>`;
 }
 
 function favicon(color, letter) {

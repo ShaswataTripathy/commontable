@@ -258,7 +258,7 @@ export class App {
 
   renderTopo() {
     const pos = { occ: [150, 34], bondholders: [266, 120], ministry: [150, 206], imf: [34, 120] };
-    const col = { pass: "#047857", fail: "#b42318", open: "#a15c07", waiting: "#c9b8aa", asking: "#c2410c" };
+    const col = { pass: "#047857", fail: "#b42318", open: "#a15c07", waiting: "#c9b8aa", asking: "#9a7425" };
     const mark = { pass: "✓", fail: "✕", open: "?", waiting: "", asking: "…" };
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
@@ -271,8 +271,8 @@ export class App {
     };
     const defs = add("defs", {});
     const lg = add("linearGradient", { id: "tg", x1: 0, x2: 1, y1: 0, y2: 1 }, defs);
-    add("stop", { offset: 0, "stop-color": "#2b0a2e" }, lg);
-    add("stop", { offset: 1, "stop-color": "#c2410c" }, lg);
+    add("stop", { offset: 0, "stop-color": "#0b241e" }, lg);
+    add("stop", { offset: 1, "stop-color": "#1d5747" }, lg);
     for (const k of this.deskKeys()) {
       const st = this.state(k);
       const [x, y] = pos[k];
@@ -281,14 +281,14 @@ export class App {
     add("circle", { cx: 150, cy: 120, r: 36, fill: "url(#tg)" });
     const t = add("text", { x: 150, y: 117, "text-anchor": "middle", fill: "#fff", "font-size": 11, "font-weight": 700 });
     t.textContent = "Arbiter";
-    const t2 = add("text", { x: 150, y: 132, "text-anchor": "middle", fill: "#ffe9dc", "font-size": 8.5 });
+    const t2 = add("text", { x: 150, y: 132, "text-anchor": "middle", fill: "#e6efe9", "font-size": 8.5 });
     t2.textContent = "code, not a model";
     for (const k of this.deskKeys()) {
       const st = this.state(k);
       const [x, y] = pos[k];
       const g = add("g", { class: st === "asking" ? "pulse" : "" });
       add("circle", { cx: x, cy: y, r: 22, fill: `var(--${k})`, stroke: "#fff", "stroke-width": 3 }, g);
-      const l = add("text", { x, y: y + 5, "text-anchor": "middle", fill: k === "occ" ? "#1f1418" : "#fff", "font-size": 14, "font-weight": 700, "font-family": "Georgia, serif" }, g);
+      const l = add("text", { x, y: y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 14, "font-weight": 700, "font-family": "Georgia, serif" }, g);
       l.textContent = CASE.desks[k].short[0];
       if (mark[st]) {
         add("circle", { cx: x + 16, cy: y - 15, r: 9, fill: col[st], stroke: "#fff", "stroke-width": 2 }, g);

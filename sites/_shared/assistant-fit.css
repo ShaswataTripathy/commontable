@@ -3,11 +3,11 @@
 #agent-app {
   --ns-font: Inter, "Segoe UI", system-ui, sans-serif;
   --ns-bg: #ffffff;
-  --ns-fg: #1f1418;
-  --ns-border: #eedfd2;
+  --ns-fg: #16201c;
+  --ns-border: #e2e5df;
   --ns-panelbg: #ffffff;
-  --ns-msgbg: #fdf1e6;
-  --ns-muted: #7a6a6f;
+  --ns-msgbg: #f1f4ef;
+  --ns-muted: #6b7570;
   margin-top: 12px;
 }
 .assistant-panels { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }

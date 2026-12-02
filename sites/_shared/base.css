@@ -1,27 +1,27 @@
 /* CommonTable design system, shared by the table and the desks. --accent is set per site. */
 :root {
-  --bg: #fffaf3;
+  --bg: #fafaf7;
   --surface: #ffffff;
-  --surface-2: #fdf6ee;
-  --ink: #1f1418;
-  --ink-2: #4a3b40;
-  --muted: #7a6a6f;
-  --line: #eedfd2;
-  --line-2: #dfcab8;
-  --brand: #2b1530;
-  --gold: #b8862f;
-  --accent: #2b1530;
-  --occ: #f59e0b;
+  --surface-2: #f5f6f2;
+  --ink: #16201c;
+  --ink-2: #3d4844;
+  --muted: #6b7570;
+  --line: #e2e5df;
+  --line-2: #cfd4cc;
+  --brand: #123d32;
+  --gold: #9a7425;
+  --accent: #123d32;
+  --occ: #b7791f;
   --bondholders: #0d9488;
-  --ministry: #be185d;
+  --ministry: #9d174d;
   --imf: #6b21a8;
-  --violet: #9f1239;
-  --sky: #c2620a;
-  --grad: linear-gradient(120deg, #2b0a2e 0%, #7a1240 36%, #c2410c 72%, #f59e0b 100%);
+  --violet: #166534;
+  --sky: #b7791f;
+  --grad: linear-gradient(135deg, #0b241e 0%, #123d32 55%, #1d5747 100%);
   --ok: #047857;   --ok-bg: #e9f8f1;
   --bad: #b42318;  --bad-bg: #fdeeec;
   --open: #a15c07; --open-bg: #fff5e0;
-  --wait: #7a6a6f; --wait-bg: #f5eee8;
+  --wait: #6b7570; --wait-bg: #eef0ec;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(20, 24, 33, .05), 0 6px 20px rgba(20, 24, 33, .06);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -36,7 +36,7 @@ body { margin: 0; }
 a { color: var(--accent); text-underline-offset: 2px; }
 a:hover { text-decoration-thickness: 2px; }
 h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -.01em; }
-code { font: .85em ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f6e9dc; padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+code { font: .85em ui-monospace, "Cascadia Mono", Consolas, monospace; background: #eceee9; padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
 
 /* Top bar */
@@ -69,7 +69,7 @@ code { font: .85em ui-monospace, "Cascadia Mono", Consolas, monospace; backgroun
 
 /* Controls */
 button, .btn { font: 600 .92rem var(--sans); padding: 9px 16px; border-radius: 10px; border: 1px solid var(--brand); background: var(--brand); color: #fff; cursor: pointer; transition: transform .08s ease, box-shadow .15s ease, background .15s ease; }
-button:hover { box-shadow: 0 4px 14px rgba(43, 21, 48, .25); }
+button:hover { box-shadow: 0 4px 14px rgba(18, 61, 50, .25); }
 button:active { transform: translateY(1px); }
 button.quiet { background: transparent; color: var(--ink-2); border-color: var(--line-2); box-shadow: none; }
 button.quiet:hover { background: var(--surface-2); }

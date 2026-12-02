@@ -15,7 +15,7 @@
 .node { width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 36px 12px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-weight: 400; box-shadow: none; }
 .node:hover { background: #fff; border-color: var(--line-2); box-shadow: var(--shadow); }
 .node::before { content: counter(step); position: absolute; top: 9px; left: 12px; min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; font-size: .68rem; font-weight: 700; color: var(--muted); background: #fff; border: 2px solid var(--line-2); }
-.node[aria-pressed="true"] { background: #fff; border: 2px solid var(--brand); box-shadow: 0 8px 24px rgba(20, 33, 61, .14); }
+.node[aria-pressed="true"] { background: #fff; border: 2px solid var(--brand); box-shadow: 0 8px 24px rgba(18, 61, 50, .14); }
 .node[aria-pressed="true"]::before { border-color: var(--brand); background: var(--brand); color: #fff; }
 .node .n-date { position: absolute; top: 10px; left: 38px; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .node .n-title { font-family: var(--serif); font-weight: 600; font-size: 1rem; line-height: 1.25; }
@@ -91,4 +91,4 @@
 .hero-art .lbl { font: 700 11px Inter, "Segoe UI", system-ui, sans-serif; letter-spacing: .04em; }
 @media (max-width: 1080px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { max-width: 320px; } }
 
-.seat[data-party="occ"] .avatar { color: #1f1418; }
+.seat[data-party="occ"] .avatar { color: #16201c; }
