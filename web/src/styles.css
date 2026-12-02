@@ -1,0 +1,106 @@
+@import "@fontsource/albert-sans/500.css";
+@import "@fontsource/albert-sans/600.css";
+@import "@fontsource/albert-sans/700.css";
+@import "@fontsource/pt-sans/400.css";
+@import "@fontsource/pt-sans/700.css";
+@import "@fontsource/source-code-pro/400.css";
+@import "@fontsource/source-code-pro/500.css";
+@import "tailwindcss";
+
+/* Design tokens: "Crisp analytical minimalism" (stitch_commontable_design_system). */
+@theme {
+  --font-display: "Albert Sans", system-ui, sans-serif;
+  --font-body: "PT Sans", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+
+  --color-ink: #18181b;
+  --color-ink-2: #52525b;
+  --color-graphite: #27272a;
+  --color-canvas: #f8f8fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #f4f4f5;
+  --color-line: #e4e4e7;
+  --color-line-2: #d4d4d8;
+  --color-outline: #71717a;
+  --color-accent: #0d9488;
+  --color-accent-2: #0f766e;
+  --color-accent-soft: #ccfbf1;
+
+  --color-occ: #b7791f;
+  --color-occ-soft: #fef6e6;
+  --color-occ-ink: #78490a;
+  --color-bondholders: #0d9488;
+  --color-bondholders-soft: #f0fdfa;
+  --color-bondholders-ink: #115e59;
+  --color-ministry: #9d174d;
+  --color-ministry-soft: #fdf2f8;
+  --color-ministry-ink: #831843;
+  --color-imf: #6b21a8;
+  --color-imf-soft: #faf5ff;
+  --color-imf-ink: #581c87;
+
+  --color-pass: #15803d;
+  --color-pass-soft: #dcfce7;
+  --color-pass-ink: #14532d;
+  --color-fail: #b91c1c;
+  --color-fail-soft: #fee2e2;
+  --color-fail-ink: #7f1d1d;
+  --color-open: #b45309;
+  --color-open-soft: #fef3c7;
+  --color-open-ink: #78350f;
+  --color-wait: #52525b;
+  --color-wait-soft: #f4f4f5;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-overlay: 0 8px 24px rgba(24, 24, 27, 0.08);
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--font-body); color: var(--color-ink); background: var(--color-canvas); font-size: 15px; line-height: 22px; }
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---- The agent runtime's chat, styled through its variables and classes. ---- */
+#agent-app {
+  --ns-font: "PT Sans", system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #18181b;
+  --ns-primary: #27272a;
+  --ns-accent: #0f766e;
+  --ns-border: #e4e4e7;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f4f4f5;
+  --ns-muted: #52525b;
+  display: flex; flex-direction: column; min-height: 0; flex: 1;
+}
+#agent-app [data-ns-slot="header"] { flex: none; }
+#agent-app .assistant-panels { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+#agent-app [data-ns-slot="chat"] { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#agent-app [data-ns-slot="chat"] > .ns-chat { flex: 1; height: auto !important; min-height: 0 !important; max-height: none !important; border-radius: 8px; }
+#agent-app [data-ns-slot="agents"] { flex: none; max-height: 92px; overflow-y: auto; }
+#agent-app .ns-nodes { display: flex; flex-wrap: wrap; gap: 6px; }
+#agent-app .ns-node { flex: 1 1 120px; margin: 0; padding: 4px 8px; font-size: 12px; border-radius: 8px; }
+#agent-app .ns-agents { padding: 6px 8px; border-radius: 8px; }
+#agent-app .ns-header { flex-wrap: wrap; border-bottom-width: 1px; }
+#agent-app .ns-msg { border-radius: 8px; font-size: 14px; overflow-wrap: break-word; }
+#agent-app .ns-input { border-radius: 8px; }
+#agent-app button { margin: 0; }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em var(--font-display); }
+body > dialog button { margin-right: 8px; }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #d4d4d8; border-radius: 12px; padding: 24px; }

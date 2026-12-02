@@ -126,7 +126,7 @@ function buildDesk(key, desk) {
   const used = new Set([...desk.conditions, ...desk.unpublished].map((c) => c.source));
   const sources = Object.fromEntries(kase.sources.filter((s) => used.has(s.id)).map((s) => [s.id, { title: s.title, publisher: s.publisher, date: s.date, url: s.url }]));
   const key_dates = kase.proposals.map((p) => ({ date: p.date, title: p.title }));
-  const data = { case_id: kase.id, case_title: kase.title, party: desk.party, short: desk.short, about: desk.about, key_dates, sources, conditions: desk.conditions, unpublished: desk.unpublished };
+  const data = { case_id: kase.id, case_title: kase.title, party_key: key, party: desk.party, short: desk.short, about: desk.about, table_url: `${urls.table}/`, network_url: `${urls.desks[key]}/${key}_desk`, key_dates, sources, conditions: desk.conditions, unpublished: desk.unpublished };
   writeFileSync(join(out, "js/desk-data.js"), `// Generated from ${caseDir.replace(ROOT, "").replace(/\\/g, "/")}/case.json. Do not edit.\nexport const DESK = ${JSON.stringify(data, null, 2)};\n`);
   writeFileSync(join(out, "conditions.json"), JSON.stringify(data, null, 2) + "\n");
   const vars = {
@@ -181,7 +181,7 @@ function buildTable() {
     desks[key] = { party: d.party, short: d.short, network: `${urls.desks[key]}/${net}`, tool: net, page: `${urls.desks[key]}/`, conditions_url: `${urls.desks[key]}/conditions.json` };
   }
   const sources = Object.fromEntries(kase.sources.map((s) => [s.id, { title: s.title, publisher: s.publisher, date: s.date, url: s.url }]));
-  const data = { id: kase.id, title: kase.title, summary: kase.summary, as_of_note: kase.as_of_note, sources, desks, proposals: kase.proposals, tests: kase.tests || null };
+  const data = { id: kase.id, title: kase.title, short_title: kase.short_title || kase.title, summary: kase.summary, as_of_note: kase.as_of_note, sources, desks, proposals: kase.proposals, tests: kase.tests || null };
   const recFile = join(caseDir, "recorded.json");
   const recorded = existsSync(recFile) ? JSON.parse(readFileSync(recFile, "utf8")) : [];
   writeFileSync(join(out, "js/recorded-data.js"), `// Recorded live runs, replayed through the same Arbiter. Do not edit.
@@ -236,3 +236,22 @@ export const RECORDED = ${JSON.stringify(recorded, null, 2)};
 
 console.log("\n== table");
 buildTable();
+
+// ---------------- the React interface (web/dist) ----------------
+// The agent files above stay as built; only the pages and their styles are replaced.
+function applyReactUi() {
+  const DIST = join(ROOT, "web/dist");
+  if (!existsSync(join(DIST, "index.html"))) throw new Error("Build the interface first: cd web && npx vite build");
+  const swap = (out, pages) => {
+    for (const f of ["styles.css", "about.html", "js/table.js", "js/spec.js", "js/shell.js", "js/desk.js"]) rmSync(join(out, f), { force: true });
+    rmSync(join(out, "app"), { recursive: true, force: true });
+    cpSync(join(DIST, "app"), join(out, "app"), { recursive: true });
+    for (const [from, to] of pages) cpSync(join(DIST, from), join(out, to));
+  };
+  const table = join(OUT, "table");
+  swap(table, [["index.html", "index.html"], ["about.html", "about.html"]]);
+  cpSync(join(ROOT, "sites/table/js/store.js"), join(table, "js/store.js"));
+  for (const key of Object.keys(kase.desks)) swap(join(OUT, `desk-${key}`), [["desk.html", "index.html"]]);
+  console.log("React interface applied to all sites");
+}
+applyReactUi();

@@ -27,6 +27,19 @@ export class Arbiter {
     if (!cited) {
       return { ...base, verdict: "cannot decide", claimed: verdict, check: `no condition "${answer.condition_id}" on this desk` };
     }
+    // Citing a rule that is known but not published supports only "cannot decide".
+    // Its source date shows when the rule became known, so the "as of" check does not apply.
+    if (conditions.unpublished.some((u) => u.id === cited.id)) {
+      if (!quoteFound(answer.quote, cited.text)) {
+        return { ...base, verdict: "cannot decide", claimed: verdict === "cannot decide" ? undefined : verdict, check: "quote not found in the cited rule" };
+      }
+      const src = conditions.sources[cited.source];
+      const source = { title: src.title, publisher: src.publisher, date: src.date, url: src.url };
+      if (verdict !== "cannot decide") {
+        return { ...base, verdict: "cannot decide", claimed: verdict, check: "cited rule is marked not published", source };
+      }
+      return { ...base, check: "quote verified (rule not published)", rule_text: cited.text, source };
+    }
     const published = conditions.sources[cited.source]?.date || "";
     if (asOf && published > asOf) {
       return { ...base, verdict: "cannot decide", claimed: verdict, check: `cited rule was published ${published}, after the proposal` };

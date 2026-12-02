@@ -1,6 +1,6 @@
 // CommonTable's site actions. Only names in the manifest's actions.agentTools become
 // model tools, called website_<name>.
-import { App, VERDICTS } from "./js/table.js";
+import { App, VERDICTS } from "./js/store.js";
 
 export class SiteActions {
   static registerActions(actions) {
