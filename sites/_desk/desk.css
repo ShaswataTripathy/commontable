@@ -36,3 +36,16 @@
 .desk-hero > .eyebrow, .desk-hero > h1, .desk-hero > .lede { grid-column: 1; }
 .desk-hero .stats { grid-column: 2; grid-row: 1 / span 3; flex-direction: column; margin-top: 0; }
 @media (max-width: 900px) { .desk-hero { grid-template-columns: 1fr; } .desk-hero .stats { grid-column: 1; grid-row: auto; flex-direction: row; } }
+
+/* Colourful band in the party's colour */
+.desk-band { position: relative; overflow: hidden; color: #fff; background: linear-gradient(125deg, color-mix(in srgb, var(--accent) 70%, #0b0a1f) 0%, var(--accent) 55%, color-mix(in srgb, var(--accent) 55%, #fde68a) 100%); margin-bottom: 32px; }
+.desk-band::after { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -220px; border-radius: 50%; background: rgba(255, 255, 255, .14); }
+.desk-band .desk-hero { position: relative; z-index: 1; padding-top: 44px; padding-bottom: 40px; }
+.desk-band .desk-hero::before { display: none; }
+.desk-band .eyebrow { color: #fde68a; }
+.desk-band h1 { color: #fff; font: 800 clamp(2rem, 4vw, 3rem)/1.1 var(--sans); letter-spacing: -.02em; }
+.desk-band .lede { color: rgba(255, 255, 255, .9); }
+.desk-band .stats div { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); backdrop-filter: blur(6px); }
+.desk-band .stats strong { color: #fff; }
+.desk-band .stats span { color: rgba(255, 255, 255, .85); }
+.desk .card { border-top: 4px solid var(--accent); }

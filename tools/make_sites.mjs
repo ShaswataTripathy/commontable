@@ -46,6 +46,42 @@ function tableArt(size, colors) {
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="27" fill="#fff" stroke="${colors.table}" stroke-width="5"/><circle cx="50" cy="50" r="9" fill="#b8862f"/>${seats.map(([k, x, y]) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${colors[k]}"/>`).join("")}</svg>`;
 }
 
+
+// Figure 1: term -> four desks on their own sites -> Arbiter -> table.
+function teaser(colors, desks, urls) {
+  const keys = Object.keys(desks);
+  const ys = [40, 112, 184, 256];
+  const host = (k) => new URL(urls.desks[k]).host;
+  const mark = { occ: ["?", "#d97706"], bondholders: ["✓", "#047857"], ministry: ["✓", "#047857"], imf: ["?", "#d97706"] };
+  const deskBoxes = keys.map((k, i) => `
+    <path d="M232 170 C 290 170, 300 ${ys[i] + 26}, 352 ${ys[i] + 26}" fill="none" stroke="${colors[k]}" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <g transform="translate(352 ${ys[i]})"><rect width="250" height="52" rx="12" fill="#fff" stroke="${colors[k]}" stroke-width="2"/><rect width="10" height="52" rx="5" fill="${colors[k]}"/>
+    <circle cx="34" cy="26" r="14" fill="${colors[k]}"/><text x="34" y="31" text-anchor="middle" class="t-white">${desks[k].short[0]}</text>
+    <text x="58" y="23" class="t-lbl">${desks[k].short} desk</text><text x="58" y="40" class="t-sub">own site · ${host(k)}</text></g>
+    <path d="M602 ${ys[i] + 26} C 640 ${ys[i] + 26}, 650 170, 690 170" fill="none" stroke="${colors[k]}" stroke-width="2.5"/>`).join("");
+  const rows = keys.map((k, i) => `<g transform="translate(838 ${108 + i * 30})"><circle cx="8" cy="8" r="7" fill="${colors[k]}"/><text x="22" y="13" class="t-sub" style="fill:#141821;font-weight:600">${desks[k].short}</text><circle cx="128" cy="8" r="9" fill="${mark[k][1]}"/><text x="128" y="12.5" text-anchor="middle" class="t-white" style="font-size:11px">${mark[k][0]}</text></g>`).join("");
+  return `<svg viewBox="0 0 1000 330" role="img" aria-label="Diagram: a proposed term is sent to four party desks on separate sites; their quoted answers go to a fixed-rule Arbiter, which fills one table.">
+  <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".5" stop-color="#6d28d9"/><stop offset="1" stop-color="#be185d"/></linearGradient></defs>
+  <g transform="translate(20 108)"><rect width="212" height="124" rx="14" fill="#f6f4ff" stroke="#6d28d9" stroke-width="2"/>
+    <text x="18" y="30" class="t-lbl">Proposed term</text><text x="18" y="50" class="t-sub">Jan 2026 agreement, as of 2 Jan 2026</text>
+    <g transform="translate(18 64)"><rect width="78" height="24" rx="12" fill="#fff" stroke="#d3d0e0"/><text x="39" y="16" text-anchor="middle" class="t-sub" style="fill:#141821">15% haircut</text>
+    <rect x="84" width="92" height="24" rx="12" fill="#fff" stroke="#d3d0e0"/><text x="130" y="16" text-anchor="middle" class="t-sub" style="fill:#141821">6.125% coupon</text>
+    <rect y="30" width="110" height="24" rx="12" fill="#fff" stroke="#d3d0e0"/><text x="55" y="46" text-anchor="middle" class="t-sub" style="fill:#141821">VRI on exports</text></g></g>
+  ${deskBoxes}
+  <g transform="translate(690 120)"><rect width="120" height="100" rx="16" fill="url(#g1)"/><text x="60" y="44" text-anchor="middle" style="font-size:26px">⚖</text><text x="60" y="68" text-anchor="middle" class="t-white">Arbiter</text><text x="60" y="85" text-anchor="middle" class="t-white" style="font-size:10px;font-weight:500">fixed rules · quote check</text></g>
+  <path d="M810 170 L 828 170" stroke="#6d28d9" stroke-width="2.5"/>
+  <g><rect x="828" y="64" width="160" height="196" rx="14" fill="#fff" stroke="#d3d0e0" stroke-width="2"/><rect x="828" y="64" width="160" height="32" rx="14" fill="#fff5e0"/><text x="908" y="85" text-anchor="middle" class="t-lbl" style="fill:#a15c07">OPEN</text>${rows}<text x="908" y="246" text-anchor="middle" class="t-sub">? = rule not published</text></g>
+</svg>`;
+}
+
+// Results: grouped horizontal bars, one group per test, with a legend, tips and a table view.
+function resultsChart(r) {
+  const series = [["strong", "Strong model (Claude Sonnet, blind run)", "var(--violet)"], ["small", "Small model (Qwen3-VL 4B)", "var(--sky)"], ["baseline", "Best simple baseline", "#a3a8b8"]];
+  const groups = r.rows.map((row) => `<div class="c-group"><div class="c-label">${row.test}</div><div class="c-bars">${series.map(([k, name, c]) => `<div class="c-row" tabindex="0"><div class="c-bar" style="width:${row[k]}%;background:${c}"></div><span class="c-val">${row[k]}%</span><span class="tip">${name}: ${row[k]}%</span></div>`).join("")}</div></div>`).join("");
+  const table = `<table><thead><tr><th>Test</th>${series.map(([, n]) => `<th>${n}</th>`).join("")}</tr></thead><tbody>${r.rows.map((row) => `<tr><td>${row.test}</td>${series.map(([k]) => `<td>${row[k]}%</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  return `<div class="chart"><p class="chart-title">${r.title}</p><div class="legend">${series.map(([, n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("")}</div>${groups}<div class="c-axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div><details><summary>Show as a table</summary>${table}</details></div>`;
+}
+
 // A larger round table for the hero, with each party's seat labelled.
 function heroArt(colors, names) {
   const seats = [["occ", 200, 58, "middle", 200, 30], ["bondholders", 330, 180, "start", 352, 184], ["ministry", 200, 302, "middle", 200, 340], ["imf", 70, 180, "end", 48, 184]];
@@ -155,6 +191,9 @@ function buildTable() {
     DESK_LINKS: Object.entries(desks).map(([k, d]) => `<a class="pill" href="${d.page}" target="_blank" rel="noopener"><span class="party-dot" style="--c: var(--${k})"></span>${d.short}</a>`).join(""),
     LOGO: tableArt(30, config.colors),
     TABLE_ART: tableArt(150, config.colors),
+    TEASER: teaser(config.colors, desks, urls),
+    RESULTS: resultsChart(config.results),
+    REPO: config.repo,
     HERO_ART: heroArt(config.colors, Object.fromEntries(Object.entries(desks).map(([k, d]) => [k, d.short]))),
     SAMPLES: samples.map((s) => `${ind(12)}${JSON.stringify(s)}`).join(",\n"),
     LINK_LABELS: Object.values(desks).map((d) => `${ind(8)}${JSON.stringify(d.network)}: ${JSON.stringify(`${d.short} desk`)}`).join(",\n"),
@@ -164,7 +203,7 @@ function buildTable() {
   };
   writeFileSync(join(out, "index.html"), fill(readFileSync(join(T, "index.html"), "utf8"), vars));
   writeFileSync(join(out, "commontable.hocon"), fill(readFileSync(join(T, "table.hocon.tmpl"), "utf8"), vars));
-  writeFileSync(join(out, "styles.css"), styles(config.colors.table) + "\n" + readFileSync(join(T, "table.css"), "utf8"));
+  writeFileSync(join(out, "styles.css"), [styles(config.colors.table), readFileSync(join(T, "table.css"), "utf8"), readFileSync(join(T, "research.css"), "utf8")].join("\n"));
   writeFileSync(join(out, "favicon.svg"), tableArt(32, config.colors).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ') + "\n");
   writeFileSync(join(out, "site.js"), siteJs("Ask me to put a proposal, or your own term, to every party's desk. I'll ask each desk, then the Arbiter checks their quotes and fills the table."));
   writeFileSync(join(out, "links.json"), JSON.stringify({ version: 1, networks: { commontable: {} } }, null, 2) + "\n");

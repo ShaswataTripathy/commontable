@@ -9,11 +9,11 @@
     }
   },
   "colors": {
-    "table": "#14213d",
-    "occ": "#b4532a",
-    "bondholders": "#0f766e",
-    "ministry": "#6d3fc0",
-    "imf": "#1d4ed8"
+    "table": "#312e81",
+    "occ": "#d97706",
+    "bondholders": "#0d9488",
+    "ministry": "#be185d",
+    "imf": "#4f46e5"
   },
   "samples": {
     "occ": [
@@ -40,5 +40,23 @@
       "Is the relief bondholders must give published?",
       "Will the IMF approve the next review?"
     ]
-  }
+  },
+  "results": {
+    "title": "Accuracy at spotting conflicts between a term and a party's rule",
+    "rows": [
+      {
+        "test": "Gate set: 20 real clause pairs (labels by us)",
+        "strong": 90,
+        "small": 55,
+        "baseline": 55
+      },
+      {
+        "test": "Fresh set: 12 pairs labelled by the parties' own verdicts",
+        "strong": 83,
+        "small": 67,
+        "baseline": 50
+      }
+    ]
+  },
+  "repo": "https://github.com/ShaswataTripathy/commontable"
 }
