@@ -16,6 +16,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(import.meta.dirname, "index.html"),
+        workbench: resolve(import.meta.dirname, "workbench.html"),
         about: resolve(import.meta.dirname, "about.html"),
         desk: resolve(import.meta.dirname, "desk.html"),
       },

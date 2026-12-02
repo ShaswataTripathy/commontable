@@ -17,7 +17,8 @@ function TopBar({ store, drawerOpen, setDrawerOpen }) {
         </span>
       </a>
       <nav aria-label="Views" className="ml-2 hidden rounded-md border border-line bg-surface-2 p-0.5 md:flex">
-        <a href="./" aria-current="page" className="rounded-sm bg-surface px-3 py-1 font-display text-[13px] font-semibold text-ink shadow-sm">Workbench</a>
+        <a href="./" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">Home</a>
+        <a href="workbench.html" aria-current="page" className="rounded-sm bg-surface px-3 py-1 font-display text-[13px] font-semibold text-ink shadow-sm">Workbench</a>
         <a href="about.html" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">How it works</a>
       </nav>
       <div className="ml-auto hidden items-center gap-1.5 xl:flex">
