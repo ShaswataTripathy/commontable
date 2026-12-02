@@ -140,7 +140,7 @@ function ArbiterBanner({ store }) {
   const s = STATUS[state];
   const Icon = s.Icon;
   const title = !res ? (store.asking ? "Asking the desks…" : "Waiting for the desks") : { blocked: "Blocked", open: "Open", clear: "Clear" }[res.result];
-  const text = !res ? "Select “Ask every desk”, or ask in the chat." : res.text.replace(/^\w+: /, "");
+  const text = !res ? (store.runNote || "Select “Ask every desk”, or ask in the chat.") : res.text.replace(/^\w+: /, "");
   return (
     <div id="arbiter" role="status" className={`flex items-start gap-3 rounded-lg border p-4 ${s.cls}`}>
       <Scale className="mt-0.5 size-5 shrink-0" aria-hidden="true" />

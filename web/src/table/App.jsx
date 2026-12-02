@@ -92,6 +92,18 @@ export function App({ store }) {
     store.setAsking(true);
     send.click();
     setTab("assistant");
+    // Watch the runtime's turn. If it ends with no answers recorded (an error, a declined
+    // desk, a timeout), leave the "asking" state and say so instead of spinning forever.
+    let seenActive = false;
+    const watch = setInterval(() => {
+      const active = document.querySelector(".ns-inputbar")?.dataset.turnActive === "true";
+      if (active) seenActive = true;
+      else if (seenActive) {
+        clearInterval(watch);
+        store.endRunWithoutAnswers("The run ended without answers from the desks. The chat shows why; you can ask again.");
+      }
+    }, 600);
+    setTimeout(() => clearInterval(watch), 180000);
   };
 
   // Phones show one panel at a time; large screens show all three.

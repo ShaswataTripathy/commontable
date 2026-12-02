@@ -71,6 +71,7 @@ export function SettingsForm() {
   }, [inUse, providers, touched, name]);
 
   const isOther = name === OTHER;
+  const savedHere = !isOther && !!name && inUse.includes(name) && !/no key/i.test(inUse);
   const p = isOther ? { name: OTHER, router: router.trim(), model: model.trim(), keyPrefixes: [] } : providers.find((x) => x.name === name);
   const pick = (n) => {
     setTouched(true);
@@ -85,7 +86,9 @@ export function SettingsForm() {
   const save = (e) => {
     e.preventDefault();
     if (!p) return;
-    if (!key.trim()) {
+    // Same provider as the saved setup: an empty key field keeps the saved key.
+    const keepSaved = !key.trim() && savedHere && slot("#ns-key")?.value?.trim();
+    if (!key.trim() && !keepSaved) {
       setMessage("Paste your API key first.");
       return;
     }
@@ -93,7 +96,7 @@ export function SettingsForm() {
       setMessage("Give the provider's address and a model name.");
       return;
     }
-    const ok = setField("#ns-router", p.router) && setField("#ns-model", model.trim() || p.model) && setField("#ns-key", key.trim()) && setField("#ns-profile-name", p.name);
+    const ok = setField("#ns-router", p.router) && setField("#ns-model", model.trim() || p.model) && (keepSaved || setField("#ns-key", key.trim())) && setField("#ns-profile-name", p.name);
     if (!ok) {
       setMessage("The assistant has not finished loading. Try again in a moment.");
       return;
@@ -129,7 +132,7 @@ export function SettingsForm() {
         </label>
         <label className="grid gap-1">
           <span className="font-display text-sm font-semibold">API key</span>
-          <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Paste your key here" className="rounded-md border border-line-2 bg-surface px-3 py-2 font-mono text-sm" />
+          <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={savedHere ? "Leave empty to keep your saved key" : "Paste your key here"} className="rounded-md border border-line-2 bg-surface px-3 py-2 font-mono text-sm" />
           {!isOther && KEY_PAGE[name] && <span className="text-xs text-ink-2">Create one at {KEY_PAGE[name]} (links below).</span>}
         </label>
         {isOther ? (

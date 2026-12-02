@@ -15,6 +15,7 @@ export class App {
     this.asking = false;
     this.replayMeta = null;
     this.receipt = null;
+    this.runNote = null;
     this.listeners = new Set();
   }
 
@@ -97,6 +98,7 @@ export class App {
   }
 
   reset() {
+    this.runNote = null;
     this.answers = {};
     this.replayMeta = null;
     this.receipt = null;
@@ -107,6 +109,15 @@ export class App {
 
   setAsking(on) {
     this.asking = on;
+    if (on) this.runNote = null;
+    this.notify();
+  }
+
+  // Called when a run ends without any desk answer being recorded.
+  endRunWithoutAnswers(note) {
+    if (!this.asking) return;
+    this.asking = false;
+    this.runNote = note;
     this.notify();
   }
 
@@ -130,6 +141,7 @@ export class App {
       this.answers[a.party] = Arbiter.checkAnswer(a, await this.conditions(a.party), target.date);
     }
     this.asking = false;
+    this.runNote = null;
     await this.updateReceipt();
     this.notify();
     const rows = this.rows().map(({ rule_text, ...r }) => r);
@@ -137,6 +149,7 @@ export class App {
   }
 
   clear() {
+    this.runNote = null;
     this.answers = {};
     this.replayMeta = null;
     this.receipt = null;
