@@ -34,5 +34,6 @@ for (const p of kase.proposals) {
   p.terms.forEach((t, i) => check(`${p.id}/term${i}`, t));
   p.outcome.forEach((o, i) => check(`${p.id}/outcome${i}`, o));
 }
+for (const t of kase.tests?.items || []) check(`tests/${t.id}`, { source: kase.tests.source, text: t.text });
 console.log(`${count} quotes, ${bad} problems`);
 process.exit(bad ? 1 : 0);

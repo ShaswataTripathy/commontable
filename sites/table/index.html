@@ -9,13 +9,14 @@
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/table.js"></script>
   <script type="module" src="site.js"></script>
+  <script type="module" src="js/spec.js"></script>
 </head>
 <body class="research">
   <header class="topbar">
     <div class="topbar-in">
       <a class="brand" href="#top">{{LOGO}}<span>CommonTable</span></a>
       <nav class="toc" aria-label="Sections">
-        <a href="#abstract">Abstract</a><a href="#demo">Live demo</a><a href="#method">Method</a><a href="#results">Results</a><a href="#limits">Limitations</a>
+        <a href="#abstract">Abstract</a><a href="#demo">Live demo</a><a href="#method">Method</a><a href="#spec">Spec</a><a href="#results">Results</a><a href="#limits">Limitations</a>
       </nav>
       <span class="spacer"></span>
       <span class="pill warn" title="Built from public documents. Not affiliated with any government, creditor or the IMF.">Unofficial · not advice</span>
@@ -28,6 +29,7 @@
       <h1><span class="grad-text">CommonTable</span>: every party's conditions in a sovereign debt restructuring, on one table</h1>
       <p class="authors">Shaswata Tripathy</p>
       <p class="affil">Independent researcher</p>
+      <p class="tagline">The model reads. Code decides.</p>
       <div class="links">
         <a class="lbtn" href="#demo"><span aria-hidden="true">▶</span> Live demo</a>
         <a class="lbtn" href="{{REPO}}"><span aria-hidden="true">⌘</span> Code</a>
@@ -90,6 +92,7 @@
                 </div>
                 <div class="board-actions">
                   <button type="button" id="ask-all">Ask every desk</button>
+                  <button type="button" id="replay" class="quiet" hidden>Replay a recorded run</button>
                   <button type="button" id="clear" class="quiet">Clear</button>
                 </div>
               </div>
@@ -97,8 +100,24 @@
                 <summary>Terms as published</summary>
                 <ul id="target-terms" class="terms"></ul>
               </details>
+              <p id="replay-note" class="replay-note" hidden></p>
+              <div class="overview">
+                <div>
+                  <p class="kicker" id="tests-intro"></p>
+                  <div id="tests" class="tests"></div>
+                </div>
+                <div id="topo" class="topo" aria-hidden="true"></div>
+              </div>
               <div id="arbiter" class="arbiter" role="status"></div>
               <div id="seats" class="seats"></div>
+              <div id="receipt" class="receipt" hidden>
+                <div>
+                  <p class="kicker">Arbiter receipt</p>
+                  <p class="fp">sha256 <code id="fingerprint"></code></p>
+                  <p class="fp-note">A fingerprint of the term, every desk's verdict, quote, check and source, and the Arbiter's result. Anyone can recompute it from the downloaded file.</p>
+                </div>
+                <button type="button" id="download-receipt">Download receipt (.json)</button>
+              </div>
             </div>
           </section>
         </main>
@@ -140,6 +159,22 @@
           <h3>A fixed-rule Arbiter</h3>
           <p>Plain code, no model: a quote not found in the cited rule, a rule from the wrong desk or published after the date, all become "can't decide". Then any conflict blocks the term, any open desk leaves it open, and only four clear answers make it clear.</p>
         </article>
+      </div>
+    </section>
+
+    <section id="spec">
+      <h2>What each site publishes</h2>
+      <p class="sec-sub">Read live from the five sites, the way any other agent site would read them. Following the Worldwide Agentic Web MVP spec (profile 0.3).</p>
+      <div class="spec">
+        <ul id="spec-checks" class="spec-checks"></ul>
+        <div class="spec-view">
+          <div class="spec-bar">
+            <label for="spec-file" class="sr">File</label>
+            <select id="spec-file"></select>
+            <a id="spec-open" class="src" href="#" target="_blank" rel="noopener">open raw</a>
+          </div>
+          <pre class="code"><code id="spec-code">Loading…</code></pre>
+        </div>
       </div>
     </section>
 

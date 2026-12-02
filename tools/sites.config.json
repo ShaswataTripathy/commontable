@@ -9,11 +9,11 @@
     }
   },
   "colors": {
-    "table": "#312e81",
-    "occ": "#d97706",
+    "table": "#2b1530",
+    "occ": "#f59e0b",
     "bondholders": "#0d9488",
     "ministry": "#be185d",
-    "imf": "#4f46e5"
+    "imf": "#6b21a8"
   },
   "samples": {
     "occ": [
@@ -58,5 +58,8 @@
       }
     ]
   },
-  "repo": "https://github.com/ShaswataTripathy/commontable"
+  "repo": "https://github.com/ShaswataTripathy/commontable",
+  "ui": {
+    "occ": "#b45309"
+  }
 }

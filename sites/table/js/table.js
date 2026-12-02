@@ -1,6 +1,7 @@
 // CommonTable page: the case file, the proposals, and the table of desk answers.
 import { CASE } from "./case-data.js";
 import { Arbiter, VERDICTS } from "./arbiter.js";
+import { RECORDED } from "./recorded-data.js";
 
 const MARK = { "conflict": "✕", "no conflict": "✓", "cannot decide": "?", "no answer": "–" };
 
@@ -12,6 +13,9 @@ export class App {
     this.answers = {};
     this.version = 0;
     this.cache = {};
+    this.asking = false;
+    this.replayMeta = null;
+    this.receipt = null;
   }
 
   deskKeys() { return Object.keys(CASE.desks); }
@@ -50,6 +54,7 @@ export class App {
     if (!this.proposalIds().includes(id)) return { ok: false, reason: `Unknown proposal. Use one of: ${this.proposalIds().join(", ")}.`, field: "id" };
     this.selected = { kind: "proposal", id };
     this.answers = {};
+    this.replayMeta = null;
     this.version += 1;
     this.render();
     return { ok: true, selected: this.target(), version: this.version };
@@ -62,6 +67,7 @@ export class App {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return { ok: false, reason: "Give the date as YYYY-MM-DD.", field: "date" };
     this.selected = { kind: "custom", text: t, date };
     this.answers = {};
+    this.replayMeta = null;
     this.version += 1;
     this.render();
     return { ok: true, selected: this.target(), version: this.version };
@@ -86,13 +92,16 @@ export class App {
     for (const a of answers) {
       this.answers[a.party] = Arbiter.checkAnswer(a, await this.conditions(a.party), target.date);
     }
+    this.asking = false;
     this.render();
+    this.updateReceipt();
     const rows = this.rows().map(({ rule_text, ...r }) => r);
     return { ok: true, target, rows, arbiter: Arbiter.combine(this.rows()) };
   }
 
   clear() {
     this.answers = {};
+    this.replayMeta = null;
     this.render();
     return { ok: true };
   }
@@ -143,6 +152,7 @@ export class App {
     const d = CASE.desks[r.party];
     const s = this.el("article", "seat");
     s.style.setProperty("--c", `var(--${r.party})`);
+    s.dataset.party = r.party;
     const head = this.el("div", "seat-head");
     const who = this.el("div", "who");
     const a = this.el("a", "", d.short);
@@ -204,7 +214,144 @@ export class App {
   render() {
     this.renderTimeline();
     this.renderBoard();
+    if (this.target()) {
+      this.renderTests();
+      this.renderTopo();
+      const rec = RECORDED.find((r) => r.target === this.target().id);
+      document.querySelector("#replay").hidden = !rec;
+      const note = document.querySelector("#replay-note");
+      note.hidden = !this.replayMeta;
+      note.textContent = this.replayMeta ? `Replay of a recorded run: ${this.replayMeta.model}, ${App.fmt(this.replayMeta.date)}. The desks' answers go through the same Arbiter as a live run.` : "";
+      if (!Object.keys(this.answers).length) document.querySelector("#receipt").hidden = true;
+    }
   }
+
+  state(party) {
+    const a = this.answers[party];
+    if (!a) return this.asking ? "asking" : "waiting";
+    return { conflict: "fail", "no conflict": "pass", "cannot decide": "open" }[a.verdict];
+  }
+
+  renderTests() {
+    const tests = CASE.tests;
+    const box = document.querySelector("#tests");
+    document.querySelector("#tests-intro").textContent = tests ? tests.intro : "";
+    if (!tests) {
+      box.replaceChildren();
+      return;
+    }
+    const words = { pass: "Pass", fail: "Fail", open: "Open", waiting: "Waiting", asking: "Asking…" };
+    const icons = { pass: "✓", fail: "✕", open: "?", waiting: "·", asking: "…" };
+    box.replaceChildren(...tests.items.map((t) => {
+      const st = this.state(t.desk);
+      const g = this.el("article", `gauge g-${st}`);
+      const ring = this.el("div", "ring");
+      ring.append(this.el("span", "", icons[st]));
+      const body = this.el("div", "g-body");
+      body.append(this.el("p", "g-label", t.label), this.el("p", "g-word", `${words[st]} · ${CASE.desks[t.desk].short} desk`), this.el("p", "quote g-quote", t.text));
+      g.append(ring, body);
+      return g;
+    }));
+    const src = CASE.sources[tests.source];
+    box.append(this.link(src, `Source: ${src.publisher}, ${App.fmt(src.date)}`));
+  }
+
+  renderTopo() {
+    const pos = { occ: [150, 34], bondholders: [266, 120], ministry: [150, 206], imf: [34, 120] };
+    const col = { pass: "#047857", fail: "#b42318", open: "#a15c07", waiting: "#c9b8aa", asking: "#c2410c" };
+    const mark = { pass: "✓", fail: "✕", open: "?", waiting: "", asking: "…" };
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 300 240");
+    const add = (tag, attrs, parent = svg) => {
+      const e = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      parent.append(e);
+      return e;
+    };
+    const defs = add("defs", {});
+    const lg = add("linearGradient", { id: "tg", x1: 0, x2: 1, y1: 0, y2: 1 }, defs);
+    add("stop", { offset: 0, "stop-color": "#2b0a2e" }, lg);
+    add("stop", { offset: 1, "stop-color": "#c2410c" }, lg);
+    for (const k of this.deskKeys()) {
+      const st = this.state(k);
+      const [x, y] = pos[k];
+      add("line", { x1: 150, y1: 120, x2: x, y2: y, stroke: col[st], "stroke-width": st === "waiting" ? 2 : 3.5, "stroke-dasharray": st === "waiting" || st === "asking" ? "5 5" : "none", class: st === "asking" ? "flow" : "" });
+    }
+    add("circle", { cx: 150, cy: 120, r: 36, fill: "url(#tg)" });
+    const t = add("text", { x: 150, y: 117, "text-anchor": "middle", fill: "#fff", "font-size": 11, "font-weight": 700 });
+    t.textContent = "Arbiter";
+    const t2 = add("text", { x: 150, y: 132, "text-anchor": "middle", fill: "#ffe9dc", "font-size": 8.5 });
+    t2.textContent = "code, not a model";
+    for (const k of this.deskKeys()) {
+      const st = this.state(k);
+      const [x, y] = pos[k];
+      const g = add("g", { class: st === "asking" ? "pulse" : "" });
+      add("circle", { cx: x, cy: y, r: 22, fill: `var(--${k})`, stroke: "#fff", "stroke-width": 3 }, g);
+      const l = add("text", { x, y: y + 5, "text-anchor": "middle", fill: k === "occ" ? "#1f1418" : "#fff", "font-size": 14, "font-weight": 700, "font-family": "Georgia, serif" }, g);
+      l.textContent = CASE.desks[k].short[0];
+      if (mark[st]) {
+        add("circle", { cx: x + 16, cy: y - 15, r: 9, fill: col[st], stroke: "#fff", "stroke-width": 2 }, g);
+        const m = add("text", { x: x + 16, y: y - 11.5, "text-anchor": "middle", fill: "#fff", "font-size": 10, "font-weight": 700 }, g);
+        m.textContent = mark[st];
+      }
+    }
+    document.querySelector("#topo").replaceChildren(svg);
+  }
+
+  // The receipt covers everything the table shows, so anyone can recompute it.
+  async updateReceipt() {
+    const target = this.target();
+    if (!target || !Object.keys(this.answers).length) return;
+    const body = {
+      kind: "commontable-arbiter-receipt",
+      version: 1,
+      case: CASE.id,
+      target,
+      replay: this.replayMeta,
+      rows: this.rows().map((r) => ({ party: r.party, verdict: r.verdict, claimed: r.claimed || null, condition_id: r.condition_id || null, quote: r.quote || null, check: r.check || null, source: r.source ? r.source.url : null })),
+      arbiter: Arbiter.combine(this.rows()),
+      rule: "An answer counts only if its quote is found word for word in the cited rule, published by the target date. Any conflict blocks; any cannot decide or missing answer leaves it open.",
+    };
+    const text = JSON.stringify(body, null, 2);
+    let hash = "unavailable (needs a secure context)";
+    if (globalThis.crypto?.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      hash = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    this.receipt = { text, hash };
+    document.querySelector("#fingerprint").textContent = hash;
+    document.querySelector("#receipt").hidden = false;
+  }
+
+  downloadReceipt() {
+    if (!this.receipt) return;
+    const file = { sha256_of_receipt_text: this.receipt.hash, receipt_text: this.receipt.text };
+    const blob = new Blob([JSON.stringify(file, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `commontable-receipt-${this.target().id}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  // Replays a recorded live run's desk answers, one desk at a time, through the Arbiter.
+  async replay() {
+    const target = this.target();
+    const rec = RECORDED.find((r) => r.target === target?.id);
+    if (!rec) return;
+    this.answers = {};
+    this.replayMeta = { model: rec.model, date: rec.date };
+    this.asking = true;
+    this.render();
+    for (let i = 0; i < rec.answers.length; i += 1) {
+      await new Promise((r) => setTimeout(r, 900));
+      await this.record(target.id, [rec.answers[i]]);
+      this.asking = i < rec.answers.length - 1;
+      this.render();
+    }
+  }
+
 
   // Sends a prepared request through the runtime's own chat box, as if typed.
   askEveryDesk() {
@@ -219,6 +366,8 @@ export class App {
       ? `Put my term on the table to every desk: ${target.short}, as of ${target.date}.`
       : `Put "${target.title}" (${target.id}) to every desk.`;
     input.dispatchEvent(new Event("input", { bubbles: true }));
+    this.asking = true;
+    this.render();
     send.click();
     document.querySelector("#assistant").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -241,6 +390,8 @@ export class App {
     });
     document.querySelector("#clear").addEventListener("click", () => this.clear());
     document.querySelector("#ask-all").addEventListener("click", () => this.askEveryDesk());
+    document.querySelector("#replay").addEventListener("click", () => this.replay());
+    document.querySelector("#download-receipt").addEventListener("click", () => this.downloadReceipt());
   }
 }
 

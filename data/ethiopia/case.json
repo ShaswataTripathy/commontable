@@ -4,19 +4,110 @@
   "summary": "Ethiopia defaulted on this bond in December 2023. Between 2025 and 2026 it negotiated new terms with a committee of bondholders, while its official creditors and the IMF set conditions of their own. Every quote below is copied from a public document.",
   "as_of_note": "Each party is judged only on what it had published by the date of the proposal.",
   "sources": [
-    {"id": "mof_2025_10_14", "file": "et_cleanse.txt", "publisher": "Ethiopia Ministry of Finance", "date": "2025-10-14", "title": "Unsuccessful conclusion of restricted discussions (cleansing statement)", "url": "https://www.mofed.gov.et/media/filer_public/ce/a8/cea89033-e2af-4da6-9fe8-3241301b9b8e/ethiopia_-_cleansing_statement_october_2025_14_october.pdf"},
-    {"id": "mof_2026_01_02", "file": "et_aip_jan26.txt", "publisher": "Ethiopia Ministry of Finance", "date": "2026-01-02", "title": "Agreement in principle with the Ad Hoc Committee (January 2026)", "url": "https://www.mofed.gov.et/blog/ethiopia-reaches-agreement-in-principle-with-ad-hoc-committee-of-bondholders-on-principal-financial-terms-of-restructuring-of-2024-notes/"},
-    {"id": "mof_2026_01_29", "file": "et_occ_no.txt", "publisher": "Ethiopia Ministry of Finance", "date": "2026-01-29", "title": "Official Creditor Committee assessment: AIP noncompliant", "url": "https://www.mofed.gov.et/blog/ethiopia-announces-assessment-of-official-creditor-committee-that-published-terms-of-eurobond-restructuring-are-noncompliant-with-the-comparability-of-treatment-principle/"},
-    {"id": "mof_2026_05_20", "file": "et_cot_statement.txt", "publisher": "Ethiopia Ministry of Finance", "date": "2026-05-20", "title": "Official statement on comparability of treatment", "url": "https://www.mofed.gov.et/blog/ethiopias-official-statement-on-comparability-of-treatment-external-debt-restructuring/"},
-    {"id": "mof_2026_05_27", "file": "et_update.txt", "publisher": "Ethiopia Ministry of Finance", "date": "2026-05-27", "title": "Update on the restructuring (revised proposal)", "url": "https://www.mofed.gov.et/blog/update-on-the-restructuring-of-ethiopias-6625-notes-due-2024/"},
-    {"id": "mof_2026_06_29", "file": "et_aip_jun26.txt", "publisher": "Ethiopia Ministry of Finance", "date": "2026-06-29", "title": "Agreement in principle with the Ad Hoc Committee (June 2026)", "url": "https://www.mofed.gov.et/blog/ethiopia-reaches-agreement-in-principle-with-ad-hoc-committee-of-bondholders-on-principal-financial-terms-of-restructuring-of-2024-notes/"},
-    {"id": "mof_2026_08_20", "file": "et_occ_yes.txt", "publisher": "Ethiopia Ministry of Finance, with the OCC co-chairs' letter", "date": "2026-08-20", "title": "Favourable comparability of treatment assessment", "url": "https://www.mofed.gov.et/blog/ethiopia-announces-favourable-comparability-of-treatment-assessment-of-official-creditor-committee-regarding-agreed-terms-of-eurobond-restructuring/"},
-    {"id": "mof_2026_11_25", "file": "et_exchange_launch.txt", "publisher": "Ethiopia Ministry of Finance", "date": "2026-11-25", "title": "Launch of exchange offer and consent solicitation", "url": "https://www.mofed.gov.et/blog/launch-on-exchange-offer-and-consent-solicitation-in-respect-of-ethiopias-usd-1bn-eurobond/"},
-    {"id": "ahg_2026_06_29", "file": "ahg_jun26.txt", "publisher": "Ethiopia Ad Hoc Bondholder Committee (PR Newswire)", "date": "2026-06-29", "title": "Statement on the conclusion of restricted discussions", "url": "https://www.prnewswire.com/news-releases/ethiopia-ad-hoc-bondholder-committee-statement-on-the-conclusion-of-restricted-discussions-with-ethiopia-regarding-the-defaulted-2024-notes-302813708.html"},
-    {"id": "imf_2025_01_17", "file": "imf_pr25006_2nd.txt", "publisher": "IMF", "date": "2025-01-17", "title": "Press Release 25/006, second ECF review", "url": "https://www.imf.org/en/News/Articles/2025/01/17/pr25006-ethiopia-imf-executive-board-completes-second-review-ecf-arrangement"},
-    {"id": "imf_2025_07_02", "file": "imf_pr25234_3rd.txt", "publisher": "IMF", "date": "2025-07-02", "title": "Press Release 25/234, third ECF review", "url": "https://www.imf.org/en/news/articles/2025/07/02/pr-25234-ethiopia-imf-completes-3rd-rev-under-ecf-arrang-and-2025-art-iv-consult"},
-    {"id": "imf_2026_01_16", "file": "imf_pr26009_4th.txt", "publisher": "IMF", "date": "2026-01-16", "title": "Press Release 26/009, fourth ECF review", "url": "https://www.imf.org/en/News/Articles/2026/01/16/pr-26009-ethiopia-imf-completes-4th-rev-under-ecf-arrangement"},
-    {"id": "imf_2026_07_01", "file": "imf_pr26235_5th.txt", "publisher": "IMF", "date": "2026-07-01", "title": "Press Release 26/235, fifth ECF review", "url": "https://www.imf.org/en/news/articles/2026/07/01/pr26235-ethiopia-imf-completes-5th-review-under-ecf-arrangement"}
+    {
+      "id": "mof_2025_10_14",
+      "file": "et_cleanse.txt",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2025-10-14",
+      "title": "Unsuccessful conclusion of restricted discussions (cleansing statement)",
+      "url": "https://www.mofed.gov.et/media/filer_public/ce/a8/cea89033-e2af-4da6-9fe8-3241301b9b8e/ethiopia_-_cleansing_statement_october_2025_14_october.pdf"
+    },
+    {
+      "id": "mof_2026_01_02",
+      "file": "et_aip_jan26.txt",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-01-02",
+      "title": "Agreement in principle with the Ad Hoc Committee (January 2026)",
+      "url": "https://www.mofed.gov.et/blog/ethiopia-reaches-agreement-in-principle-with-ad-hoc-committee-of-bondholders-on-principal-financial-terms-of-restructuring-of-2024-notes/"
+    },
+    {
+      "id": "mof_2026_01_29",
+      "file": "et_occ_no.txt",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-01-29",
+      "title": "Official Creditor Committee assessment: AIP noncompliant",
+      "url": "https://www.mofed.gov.et/blog/ethiopia-announces-assessment-of-official-creditor-committee-that-published-terms-of-eurobond-restructuring-are-noncompliant-with-the-comparability-of-treatment-principle/"
+    },
+    {
+      "id": "mof_2026_05_20",
+      "file": "et_cot_statement.txt",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-05-20",
+      "title": "Official statement on comparability of treatment",
+      "url": "https://www.mofed.gov.et/blog/ethiopias-official-statement-on-comparability-of-treatment-external-debt-restructuring/"
+    },
+    {
+      "id": "mof_2026_05_27",
+      "file": "et_update.txt",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-05-27",
+      "title": "Update on the restructuring (revised proposal)",
+      "url": "https://www.mofed.gov.et/blog/update-on-the-restructuring-of-ethiopias-6625-notes-due-2024/"
+    },
+    {
+      "id": "mof_2026_06_29",
+      "file": "et_aip_jun26.txt",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-06-29",
+      "title": "Agreement in principle with the Ad Hoc Committee (June 2026)",
+      "url": "https://www.mofed.gov.et/blog/ethiopia-reaches-agreement-in-principle-with-ad-hoc-committee-of-bondholders-on-principal-financial-terms-of-restructuring-of-2024-notes/"
+    },
+    {
+      "id": "mof_2026_08_20",
+      "file": "et_occ_yes.txt",
+      "publisher": "Ethiopia Ministry of Finance, with the OCC co-chairs' letter",
+      "date": "2026-08-20",
+      "title": "Favourable comparability of treatment assessment",
+      "url": "https://www.mofed.gov.et/blog/ethiopia-announces-favourable-comparability-of-treatment-assessment-of-official-creditor-committee-regarding-agreed-terms-of-eurobond-restructuring/"
+    },
+    {
+      "id": "mof_2026_11_25",
+      "file": "et_exchange_launch.txt",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-11-25",
+      "title": "Launch of exchange offer and consent solicitation",
+      "url": "https://www.mofed.gov.et/blog/launch-on-exchange-offer-and-consent-solicitation-in-respect-of-ethiopias-usd-1bn-eurobond/"
+    },
+    {
+      "id": "ahg_2026_06_29",
+      "file": "ahg_jun26.txt",
+      "publisher": "Ethiopia Ad Hoc Bondholder Committee (PR Newswire)",
+      "date": "2026-06-29",
+      "title": "Statement on the conclusion of restricted discussions",
+      "url": "https://www.prnewswire.com/news-releases/ethiopia-ad-hoc-bondholder-committee-statement-on-the-conclusion-of-restricted-discussions-with-ethiopia-regarding-the-defaulted-2024-notes-302813708.html"
+    },
+    {
+      "id": "imf_2025_01_17",
+      "file": "imf_pr25006_2nd.txt",
+      "publisher": "IMF",
+      "date": "2025-01-17",
+      "title": "Press Release 25/006, second ECF review",
+      "url": "https://www.imf.org/en/News/Articles/2025/01/17/pr25006-ethiopia-imf-executive-board-completes-second-review-ecf-arrangement"
+    },
+    {
+      "id": "imf_2025_07_02",
+      "file": "imf_pr25234_3rd.txt",
+      "publisher": "IMF",
+      "date": "2025-07-02",
+      "title": "Press Release 25/234, third ECF review",
+      "url": "https://www.imf.org/en/news/articles/2025/07/02/pr-25234-ethiopia-imf-completes-3rd-rev-under-ecf-arrang-and-2025-art-iv-consult"
+    },
+    {
+      "id": "imf_2026_01_16",
+      "file": "imf_pr26009_4th.txt",
+      "publisher": "IMF",
+      "date": "2026-01-16",
+      "title": "Press Release 26/009, fourth ECF review",
+      "url": "https://www.imf.org/en/News/Articles/2026/01/16/pr-26009-ethiopia-imf-completes-4th-rev-under-ecf-arrangement"
+    },
+    {
+      "id": "imf_2026_07_01",
+      "file": "imf_pr26235_5th.txt",
+      "publisher": "IMF",
+      "date": "2026-07-01",
+      "title": "Press Release 26/235, fifth ECF review",
+      "url": "https://www.imf.org/en/news/articles/2026/07/01/pr26235-ethiopia-imf-completes-5th-review-under-ecf-arrangement"
+    }
   ],
   "desks": {
     "occ": {
@@ -24,13 +115,39 @@
       "short": "Official creditors",
       "about": "Ethiopia's official bilateral creditors under the G20 Common Framework, co-chaired by China and France. They publish little: most of what is public is in letters the Ministry of Finance attached to its announcements.",
       "conditions": [
-        {"id": "occ-vri", "topic": "value recovery instrument", "source": "mof_2026_05_27", "text": "The OCC subsequently stressed that the fast-evolving macroeconomic environment is not conducive to the use of a VRI."},
-        {"id": "occ-indicators", "topic": "comparability indicators", "source": "mof_2026_05_27", "text": "Comparability of Treatment indicators Δ NPV Δ Duration Δ DS over program period OCC -12.5% 3.0 -33.5%"},
-        {"id": "occ-principle", "topic": "comparability of treatment", "source": "mof_2026_08_20", "text": "comparability of treatment is a fundamental principle underlying the debt treatments provided by the Common Framework's OCCs. It ensures that the efforts undertaken by the OCC in support of the launch and implementation of the IMF program do not in effect subsidize other creditors seeking to reap the benefits from the financial assistance provided by the international community. In line with this principle, all creditors are expected to contribute fairly to restoring Ethiopia's financial and economic situation."},
-        {"id": "occ-warrant", "topic": "new money warrant", "source": "mof_2026_08_20", "text": "should the New Money Warrant be shown to grant excessive benefits to bondholders, such as through repurchase or redemption of the instrument, the OCC would consider the implications for the comparability of treatment, which would lead to an adjustment of its own debt treatment to remedy the situation through a proportionate compensation for the OCC, as provided for by the Memorandum of Understanding."}
+        {
+          "id": "occ-vri",
+          "topic": "value recovery instrument",
+          "source": "mof_2026_05_27",
+          "text": "The OCC subsequently stressed that the fast-evolving macroeconomic environment is not conducive to the use of a VRI."
+        },
+        {
+          "id": "occ-indicators",
+          "topic": "comparability indicators",
+          "source": "mof_2026_05_27",
+          "text": "Comparability of Treatment indicators Δ NPV Δ Duration Δ DS over program period OCC -12.5% 3.0 -33.5%"
+        },
+        {
+          "id": "occ-principle",
+          "topic": "comparability of treatment",
+          "source": "mof_2026_08_20",
+          "text": "comparability of treatment is a fundamental principle underlying the debt treatments provided by the Common Framework's OCCs. It ensures that the efforts undertaken by the OCC in support of the launch and implementation of the IMF program do not in effect subsidize other creditors seeking to reap the benefits from the financial assistance provided by the international community. In line with this principle, all creditors are expected to contribute fairly to restoring Ethiopia's financial and economic situation."
+        },
+        {
+          "id": "occ-warrant",
+          "topic": "new money warrant",
+          "source": "mof_2026_08_20",
+          "text": "should the New Money Warrant be shown to grant excessive benefits to bondholders, such as through repurchase or redemption of the instrument, the OCC would consider the implications for the comparability of treatment, which would lead to an adjustment of its own debt treatment to remedy the situation through a proportionate compensation for the OCC, as provided for by the Memorandum of Understanding."
+        }
       ],
       "unpublished": [
-        {"id": "occ-mou", "topic": "terms of the official creditors' deal", "source": "imf_2026_01_16", "text": "including the recent completion of the signing of the Official Creditor Committee Memorandum of Understanding", "note": "The Memorandum of Understanding that sets the official creditors' terms has been signed but not published."}
+        {
+          "id": "occ-mou",
+          "topic": "terms of the official creditors' deal",
+          "source": "imf_2026_01_16",
+          "text": "including the recent completion of the signing of the Official Creditor Committee Memorandum of Understanding",
+          "note": "The Memorandum of Understanding that sets the official creditors' terms has been signed but not published."
+        }
       ]
     },
     "bondholders": {
@@ -38,16 +155,57 @@
       "short": "Bondholders",
       "about": "A committee of institutional holders controlling about 45% of the 2024 Notes. Its proposals appear in Ethiopia's announcements; its own statements are paid press releases.",
       "conditions": [
-        {"id": "ahg-initial", "topic": "initial proposal (October 2025)", "source": "mof_2025_10_14", "text": "Issue Amount: • US$900 million (10% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"},
-        {"id": "ahg-initial-vri", "topic": "initial proposal (October 2025)", "source": "mof_2025_10_14", "text": "Percentage Payment is 5.0% of the Additional Exports in each year from Fiscal Year 2024/25 to Fiscal Year 2027/28 (inclusive), and 2.0% in each year thereafter"},
-        {"id": "ahg-final", "topic": "final proposal (October 2025)", "source": "mof_2025_10_14", "text": "Issue Amount: • US$850 million (15% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"},
-        {"id": "ahg-final-vri", "topic": "final proposal (October 2025)", "source": "mof_2025_10_14", "text": "Percentage Payment: is 4.75% of the Additional Exports in each year from Fiscal Year 2024/25 to Fiscal Year 2027/28 (inclusive), and 2.0% in each year thereafter"},
-        {"id": "ahg-dsa", "topic": "IMF projections", "source": "ahg_2026_06_29", "text": "Under the ECF, the IMF produced a debt sustainability analysis (\" DSA \") based on wildly erroneous estimates."},
-        {"id": "ahg-jan", "topic": "January 2026 agreement", "source": "ahg_2026_06_29", "text": "This agreement was acceptable to both Ethiopia and its bondholders. Moreover, both parties considered that it met the OCC's stated CoT principles."},
-        {"id": "bond-cac", "topic": "bond terms: votes needed", "source": "mof_2026_11_25", "text": "The Written Resolution requires valid Participation Instructions or Consent Only Instructions (as applicable) from Holders of at least 75 per cent. of the outstanding principal amount of Existing Notes"}
+        {
+          "id": "ahg-initial",
+          "topic": "initial proposal (October 2025)",
+          "source": "mof_2025_10_14",
+          "text": "Issue Amount: • US$900 million (10% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"
+        },
+        {
+          "id": "ahg-initial-vri",
+          "topic": "initial proposal (October 2025)",
+          "source": "mof_2025_10_14",
+          "text": "Percentage Payment is 5.0% of the Additional Exports in each year from Fiscal Year 2024/25 to Fiscal Year 2027/28 (inclusive), and 2.0% in each year thereafter"
+        },
+        {
+          "id": "ahg-final",
+          "topic": "final proposal (October 2025)",
+          "source": "mof_2025_10_14",
+          "text": "Issue Amount: • US$850 million (15% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"
+        },
+        {
+          "id": "ahg-final-vri",
+          "topic": "final proposal (October 2025)",
+          "source": "mof_2025_10_14",
+          "text": "Percentage Payment: is 4.75% of the Additional Exports in each year from Fiscal Year 2024/25 to Fiscal Year 2027/28 (inclusive), and 2.0% in each year thereafter"
+        },
+        {
+          "id": "ahg-dsa",
+          "topic": "IMF projections",
+          "source": "ahg_2026_06_29",
+          "text": "Under the ECF, the IMF produced a debt sustainability analysis (\" DSA \") based on wildly erroneous estimates."
+        },
+        {
+          "id": "ahg-jan",
+          "topic": "January 2026 agreement",
+          "source": "ahg_2026_06_29",
+          "text": "This agreement was acceptable to both Ethiopia and its bondholders. Moreover, both parties considered that it met the OCC's stated CoT principles."
+        },
+        {
+          "id": "bond-cac",
+          "topic": "bond terms: votes needed",
+          "source": "mof_2026_11_25",
+          "text": "The Written Resolution requires valid Participation Instructions or Consent Only Instructions (as applicable) from Holders of at least 75 per cent. of the outstanding principal amount of Existing Notes"
+        }
       ],
       "unpublished": [
-        {"id": "ahg-floor", "topic": "minimum terms the committee will accept", "source": "mof_2026_05_27", "text": "The Ad Hoc Committee rejected the Revised Proposal", "note": "The committee's minimum terms are not published. Its rejection of the May 2026 proposal was announced by Ethiopia without the committee's reasons."}
+        {
+          "id": "ahg-floor",
+          "topic": "minimum terms the committee will accept",
+          "source": "mof_2026_05_27",
+          "text": "The Ad Hoc Committee rejected the Revised Proposal",
+          "note": "The committee's minimum terms are not published. Its rejection of the May 2026 proposal was announced by Ethiopia without the committee's reasons."
+        }
       ]
     },
     "ministry": {
@@ -55,11 +213,36 @@
       "short": "Ethiopia",
       "about": "The debtor. It publishes its proposals, the outcome of each round of talks and the commitments it made to its official creditors.",
       "conditions": [
-        {"id": "mof-cot", "topic": "comparability of treatment", "source": "mof_2025_10_14", "text": "Throughout the period of negotiations, Ethiopia strongly reiterated its commitment to the comparability of treatment principle."},
-        {"id": "mof-initial", "topic": "initial proposal (September 2025)", "source": "mof_2025_10_14", "text": "Nominal Haircut 16% of the nominal value of the bond (excluding PDIs)"},
-        {"id": "mof-final-vri", "topic": "final proposal (October 2025)", "source": "mof_2025_10_14", "text": "Percentage Payment: is 1.5% of the Additional Exports in each year • Total payment in each Fiscal Year is capped at US$30million"},
-        {"id": "mof-three-tests", "topic": "what any deal must meet", "source": "mof_2026_01_29", "text": "consistent with the Comparability of Treatment principle, ensuring fair burden sharing among Ethiopia's creditors, (ii) compatible with Ethiopia's commitments under its IMF programme, and (iii) capable of commanding the support of the Ad Hoc Committee and the broader market."},
-        {"id": "mof-arrears", "topic": "commitment under the official creditors' MoU", "source": "mof_2026_05_20", "text": "In accordance with the terms of the MoU, the Government of Ethiopia formally commits to remaining in arrears towards those external creditors within the scope of the debt treatment with whom it has not reached a debt restructuring arrangement on terms considered by the OCC to be at least as favourable to Ethiopia as those set forth in the MoU."}
+        {
+          "id": "mof-cot",
+          "topic": "comparability of treatment",
+          "source": "mof_2025_10_14",
+          "text": "Throughout the period of negotiations, Ethiopia strongly reiterated its commitment to the comparability of treatment principle."
+        },
+        {
+          "id": "mof-initial",
+          "topic": "initial proposal (September 2025)",
+          "source": "mof_2025_10_14",
+          "text": "Nominal Haircut 16% of the nominal value of the bond (excluding PDIs)"
+        },
+        {
+          "id": "mof-final-vri",
+          "topic": "final proposal (October 2025)",
+          "source": "mof_2025_10_14",
+          "text": "Percentage Payment: is 1.5% of the Additional Exports in each year • Total payment in each Fiscal Year is capped at US$30million"
+        },
+        {
+          "id": "mof-three-tests",
+          "topic": "what any deal must meet",
+          "source": "mof_2026_01_29",
+          "text": "consistent with the Comparability of Treatment principle, ensuring fair burden sharing among Ethiopia's creditors, (ii) compatible with Ethiopia's commitments under its IMF programme, and (iii) capable of commanding the support of the Ad Hoc Committee and the broader market."
+        },
+        {
+          "id": "mof-arrears",
+          "topic": "commitment under the official creditors' MoU",
+          "source": "mof_2026_05_20",
+          "text": "In accordance with the terms of the MoU, the Government of Ethiopia formally commits to remaining in arrears towards those external creditors within the scope of the debt treatment with whom it has not reached a debt restructuring arrangement on terms considered by the OCC to be at least as favourable to Ethiopia as those set forth in the MoU."
+        }
       ],
       "unpublished": []
     },
@@ -68,33 +251,211 @@
       "short": "IMF",
       "about": "Ethiopia's four-year Extended Credit Facility, approved in July 2024. The IMF publishes press releases after each review; its debt sustainability targets for each creditor group are not published.",
       "conditions": [
-        {"id": "imf-eurobond", "topic": "commercial creditors", "source": "imf_2025_01_17", "text": "The authorities are working on having an agreed Memorandum of Understanding by the time of third review, while also making progress on a comparable treatment with Eurobond holders and other external commercial creditors."},
-        {"id": "imf-comparable", "topic": "commercial creditors", "source": "imf_2025_07_02", "text": "The authorities are making good faith efforts to reach an agreement with their external commercial creditors on terms comparable to the OCC terms, and consistent with program parameters."},
-        {"id": "imf-exports", "topic": "IMF export projections", "source": "mof_2025_10_14", "text": "Exports of goods and services – in USDm (Source: IMF) 2024/25 2025/26 2026/27 2027/28 2028/29 2029/30 2030/31 2031/32 14,638 14,973 16,514 19,356 22,048 25,021 28,330 32,097"}
+        {
+          "id": "imf-eurobond",
+          "topic": "commercial creditors",
+          "source": "imf_2025_01_17",
+          "text": "The authorities are working on having an agreed Memorandum of Understanding by the time of third review, while also making progress on a comparable treatment with Eurobond holders and other external commercial creditors."
+        },
+        {
+          "id": "imf-comparable",
+          "topic": "commercial creditors",
+          "source": "imf_2025_07_02",
+          "text": "The authorities are making good faith efforts to reach an agreement with their external commercial creditors on terms comparable to the OCC terms, and consistent with program parameters."
+        },
+        {
+          "id": "imf-exports",
+          "topic": "IMF export projections",
+          "source": "mof_2025_10_14",
+          "text": "Exports of goods and services – in USDm (Source: IMF) 2024/25 2025/26 2026/27 2027/28 2028/29 2029/30 2030/31 2031/32 14,638 14,973 16,514 19,356 22,048 25,021 28,330 32,097"
+        }
       ],
       "unpublished": [
-        {"id": "imf-targets", "topic": "debt relief needed from bondholders", "source": "mof_2026_01_29", "text": "the targets and parameters of Ethiopia's IMF programme", "note": "The programme's debt targets are referred to in announcements, but the relief each creditor group must give is not published."}
+        {
+          "id": "imf-targets",
+          "topic": "debt relief needed from bondholders",
+          "source": "mof_2026_01_29",
+          "text": "the targets and parameters of Ethiopia's IMF programme",
+          "note": "The programme's debt targets are referred to in announcements, but the relief each creditor group must give is not published."
+        }
       ]
     }
   },
   "proposals": [
-    {"id": "p1", "date": "2025-09-25", "by": "Ethiopia", "title": "Ethiopia's initial proposal", "short": "16% haircut, 4.75% coupon, no VRI",
-     "terms": [{"source": "mof_2025_10_14", "text": "Nominal Haircut 16% of the nominal value of the bond (excluding PDIs)"}, {"source": "mof_2025_10_14", "text": "Coupon 4.75% fully paid in cash, on 11 June and 11 December"}],
-     "outcome": [{"party": "bondholders", "result": "rejected", "source": "mof_2025_10_14", "text": "The Ad Hoc Committee did not accept Ethiopia's Initial Proposal"}]},
-    {"id": "p4", "date": "2025-10-13", "by": "Bondholders", "title": "Bondholders' final proposal", "short": "15% haircut, 6.125% coupon, VRI paying 4.75% of extra exports",
-     "terms": [{"source": "mof_2025_10_14", "text": "Issue Amount: • US$850 million (15% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"}, {"source": "mof_2025_10_14", "text": "Percentage Payment: is 4.75% of the Additional Exports in each year from Fiscal Year 2024/25 to Fiscal Year 2027/28 (inclusive), and 2.0% in each year thereafter"}],
-     "outcome": [{"party": "ministry", "result": "no agreement", "source": "mof_2025_10_14", "text": "The Parties have jointly decided to terminate the restricted discussions without reaching final agreement"}]},
-    {"id": "p5", "date": "2026-01-02", "by": "Ethiopia and bondholders", "title": "January 2026 agreement in principle", "short": "15% haircut, 6.125% coupon, VRI paying 2.5% of extra exports (cap US$35m a year)",
-     "terms": [{"source": "mof_2026_01_02", "text": "US$850 million (15% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"}, {"source": "mof_2026_01_02", "text": "Percentage Payment: is 2.5% of the Additional Exports in each fiscal year, payable in US Dollars"}],
-     "outcome": [{"party": "occ", "result": "rejected", "source": "mof_2026_01_29", "text": "the OCC, through its Co-chairs, has informed Ethiopia of its assessment that the AIP does not fully meet the requirements of the Comparability of Treatment principle"}]},
-    {"id": "p6", "date": "2026-05-27", "by": "Ethiopia", "title": "Revised proposal without a VRI", "short": "12% haircut, 6.15% coupon, no VRI",
-     "terms": [{"source": "mof_2026_05_27", "text": "USD 880m (12% haircut)"}, {"source": "mof_2026_05_27", "text": "Ethiopia prepared an alternative restructuring proposal for the 2024 Notes (the \" Revised Proposal \") which does not include a VRI."}],
-     "outcome": [{"party": "occ", "result": "accepted", "source": "mof_2026_05_27", "text": "who confirmed that in their view it satisfied the CoT principle"}, {"party": "bondholders", "result": "rejected", "source": "mof_2026_05_27", "text": "The Ad Hoc Committee rejected the Revised Proposal"}]},
-    {"id": "p7", "date": "2026-06-29", "by": "Ethiopia and bondholders", "title": "June 2026 agreement with a New Money Warrant", "short": "12% haircut, 6.15% coupon, plus a warrant to buy a future bond",
-     "terms": [{"source": "mof_2026_06_29", "text": "6.15%, payable on 15 January and 15 July of each year until maturity"}, {"source": "mof_2026_06_29", "text": "The Parties discussed and agreed that such instrument would be in the form of a detachable warrant providing holders certain subscription rights for a new international bond to be issued by Ethiopia in the future on agreed commercial terms"}],
-     "outcome": [{"party": "imf", "result": "accepted", "source": "mof_2026_06_29", "text": "The terms of the New Money Warrant have been shared with the IMF for review, which confirmed that it would be consistent with the IMF's debt sustainability targets and parameters for Ethiopia"}, {"party": "occ", "result": "accepted", "source": "mof_2026_08_20", "text": "the OCC, through its Co-Chairs, has informed Ethiopia that it considers the AIP at this stage to be compliant with the Comparability of Treatment principle"}]},
-    {"id": "p8", "date": "2026-11-25", "by": "Ethiopia", "title": "Exchange offer (open now)", "short": "the June terms, offered to all holders; needs 75% of holders",
-     "terms": [{"source": "mof_2026_11_25", "text": "The Written Resolution requires valid Participation Instructions or Consent Only Instructions (as applicable) from Holders of at least 75 per cent. of the outstanding principal amount of Existing Notes"}],
-     "outcome": []}
-  ]
+    {
+      "id": "p1",
+      "date": "2025-09-25",
+      "by": "Ethiopia",
+      "title": "Ethiopia's initial proposal",
+      "short": "16% haircut, 4.75% coupon, no VRI",
+      "terms": [
+        {
+          "source": "mof_2025_10_14",
+          "text": "Nominal Haircut 16% of the nominal value of the bond (excluding PDIs)"
+        },
+        {
+          "source": "mof_2025_10_14",
+          "text": "Coupon 4.75% fully paid in cash, on 11 June and 11 December"
+        }
+      ],
+      "outcome": [
+        {
+          "party": "bondholders",
+          "result": "rejected",
+          "source": "mof_2025_10_14",
+          "text": "The Ad Hoc Committee did not accept Ethiopia's Initial Proposal"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "date": "2025-10-13",
+      "by": "Bondholders",
+      "title": "Bondholders' final proposal",
+      "short": "15% haircut, 6.125% coupon, VRI paying 4.75% of extra exports",
+      "terms": [
+        {
+          "source": "mof_2025_10_14",
+          "text": "Issue Amount: • US$850 million (15% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"
+        },
+        {
+          "source": "mof_2025_10_14",
+          "text": "Percentage Payment: is 4.75% of the Additional Exports in each year from Fiscal Year 2024/25 to Fiscal Year 2027/28 (inclusive), and 2.0% in each year thereafter"
+        }
+      ],
+      "outcome": [
+        {
+          "party": "ministry",
+          "result": "no agreement",
+          "source": "mof_2025_10_14",
+          "text": "The Parties have jointly decided to terminate the restricted discussions without reaching final agreement"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "date": "2026-01-02",
+      "by": "Ethiopia and bondholders",
+      "title": "January 2026 agreement in principle",
+      "short": "15% haircut, 6.125% coupon, VRI paying 2.5% of extra exports (cap US$35m a year)",
+      "terms": [
+        {
+          "source": "mof_2026_01_02",
+          "text": "US$850 million (15% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"
+        },
+        {
+          "source": "mof_2026_01_02",
+          "text": "Percentage Payment: is 2.5% of the Additional Exports in each fiscal year, payable in US Dollars"
+        }
+      ],
+      "outcome": [
+        {
+          "party": "occ",
+          "result": "rejected",
+          "source": "mof_2026_01_29",
+          "text": "the OCC, through its Co-chairs, has informed Ethiopia of its assessment that the AIP does not fully meet the requirements of the Comparability of Treatment principle"
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "date": "2026-05-27",
+      "by": "Ethiopia",
+      "title": "Revised proposal without a VRI",
+      "short": "12% haircut, 6.15% coupon, no VRI",
+      "terms": [
+        {
+          "source": "mof_2026_05_27",
+          "text": "USD 880m (12% haircut)"
+        },
+        {
+          "source": "mof_2026_05_27",
+          "text": "Ethiopia prepared an alternative restructuring proposal for the 2024 Notes (the \" Revised Proposal \") which does not include a VRI."
+        }
+      ],
+      "outcome": [
+        {
+          "party": "occ",
+          "result": "accepted",
+          "source": "mof_2026_05_27",
+          "text": "who confirmed that in their view it satisfied the CoT principle"
+        },
+        {
+          "party": "bondholders",
+          "result": "rejected",
+          "source": "mof_2026_05_27",
+          "text": "The Ad Hoc Committee rejected the Revised Proposal"
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "date": "2026-06-29",
+      "by": "Ethiopia and bondholders",
+      "title": "June 2026 agreement with a New Money Warrant",
+      "short": "12% haircut, 6.15% coupon, plus a warrant to buy a future bond",
+      "terms": [
+        {
+          "source": "mof_2026_06_29",
+          "text": "6.15%, payable on 15 January and 15 July of each year until maturity"
+        },
+        {
+          "source": "mof_2026_06_29",
+          "text": "The Parties discussed and agreed that such instrument would be in the form of a detachable warrant providing holders certain subscription rights for a new international bond to be issued by Ethiopia in the future on agreed commercial terms"
+        }
+      ],
+      "outcome": [
+        {
+          "party": "imf",
+          "result": "accepted",
+          "source": "mof_2026_06_29",
+          "text": "The terms of the New Money Warrant have been shared with the IMF for review, which confirmed that it would be consistent with the IMF's debt sustainability targets and parameters for Ethiopia"
+        },
+        {
+          "party": "occ",
+          "result": "accepted",
+          "source": "mof_2026_08_20",
+          "text": "the OCC, through its Co-Chairs, has informed Ethiopia that it considers the AIP at this stage to be compliant with the Comparability of Treatment principle"
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "date": "2026-11-25",
+      "by": "Ethiopia",
+      "title": "Exchange offer (open now)",
+      "short": "the June terms, offered to all holders; needs 75% of holders",
+      "terms": [
+        {
+          "source": "mof_2026_11_25",
+          "text": "The Written Resolution requires valid Participation Instructions or Consent Only Instructions (as applicable) from Holders of at least 75 per cent. of the outstanding principal amount of Existing Notes"
+        }
+      ],
+      "outcome": []
+    }
+  ],
+  "tests": {
+    "intro": "Ethiopia said any deal must be:",
+    "source": "mof_2026_01_29",
+    "items": [
+      {
+        "id": "fair",
+        "label": "Fair to every creditor",
+        "desk": "occ",
+        "text": "consistent with the Comparability of Treatment principle, ensuring fair burden sharing among Ethiopia's creditors"
+      },
+      {
+        "id": "imf",
+        "label": "Inside the IMF programme",
+        "desk": "imf",
+        "text": "compatible with Ethiopia's commitments under its IMF programme"
+      },
+      {
+        "id": "vote",
+        "label": "Backed by bondholders",
+        "desk": "bondholders",
+        "text": "capable of commanding the support of the Ad Hoc Committee and the broader market"
+      }
+    ]
+  }
 }
