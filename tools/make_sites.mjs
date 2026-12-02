@@ -249,9 +249,9 @@ function applyReactUi() {
     for (const [from, to] of pages) cpSync(join(DIST, from), join(out, to));
   };
   const table = join(OUT, "table");
-  swap(table, [["index.html", "index.html"], ["workbench.html", "workbench.html"], ["about.html", "about.html"]]);
+  swap(table, [["index.html", "index.html"], ["workbench.html", "workbench.html"], ["about.html", "about.html"], ["settings.html", "settings.html"]]);
   cpSync(join(ROOT, "sites/table/js/store.js"), join(table, "js/store.js"));
-  for (const key of Object.keys(kase.desks)) swap(join(OUT, `desk-${key}`), [["desk.html", "index.html"]]);
+  for (const key of Object.keys(kase.desks)) swap(join(OUT, `desk-${key}`), [["desk.html", "index.html"], ["settings.html", "settings.html"]]);
   console.log("React interface applied to all sites");
 }
 applyReactUi();

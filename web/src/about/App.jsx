@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { BookOpen, Code2, Database, FileJson, Github, LayoutDashboard, CheckCircle2, XCircle } from "lucide-react";
 import { PARTIES } from "../shared/core.js";
-import { Logo, PartyDot, Kicker } from "../shared/ui.jsx";
+import { PartyDot, Kicker } from "../shared/ui.jsx";
+import { SiteHeader } from "../shared/SiteHeader.jsx";
 
 const REPO = "https://github.com/ShaswataTripathy/commontable";
 const SPEC = "https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md";
@@ -141,15 +142,7 @@ export function App({ c }) {
   const toc = [["abstract", "Abstract"], ["figure", "Figure"], ["method", "Method"], ["spec", "What each site publishes"], ["results", "Results"], ["limits", "Limitations"], ["cite", "Cite"]];
   return (
     <div className="min-h-dvh bg-canvas">
-      <header className="sticky top-0 z-20 flex h-14 items-center gap-4 border-b border-line bg-surface px-4">
-        <a href="./" className="flex items-center gap-2.5"><Logo /><span className="font-display text-[15px] font-bold">CommonTable</span></a>
-        <nav aria-label="Views" className="ml-auto flex rounded-md border border-line bg-surface-2 p-0.5 sm:ml-2 [&>a]:whitespace-nowrap">
-          <a href="./" className="hidden rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink sm:block">Home</a>
-          <a href="workbench.html" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">Workbench</a>
-          <a href="about.html" aria-current="page" className="rounded-sm bg-surface px-3 py-1 font-display text-[13px] font-semibold text-ink shadow-sm">How it works</a>
-        </nav>
-        <span className="ml-auto hidden rounded-sm border border-line bg-surface-2 px-2 py-1 font-display text-xs text-ink-2 lg:inline">Unofficial · learning tool · not advice</span>
-      </header>
+      <SiteHeader current="about" />
       <div className="mx-auto grid max-w-6xl gap-8 px-4 lg:grid-cols-[200px_minmax(0,1fr)] lg:px-6">
         <nav aria-label="Sections" className="sticky top-14 hidden self-start py-10 lg:block">
           <Kicker className="mb-2">On this page</Kicker>

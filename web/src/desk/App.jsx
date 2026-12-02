@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, CalendarDays } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import { fmtDate } from "../shared/core.js";
 import { PARTY, Quote, SourceLink, Kicker } from "../shared/ui.jsx";
-import { AssistantDock, KeyPill } from "../shared/Assistant.jsx";
+import { AssistantDock } from "../shared/Assistant.jsx";
+import { SiteHeader } from "../shared/SiteHeader.jsx";
 
 function Condition({ item, missing }) {
   return (
@@ -23,32 +24,22 @@ export function App({ core }) {
   const data = core.DATA;
   const party = data.party_key;
   const [asOf, setAsOf] = useState("");
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const [tab, setTab] = useState("conditions");
   const view = useMemo(() => core.conditionsAsOf(asOf, ""), [asOf, core]);
   const all = useMemo(() => core.conditionsAsOf("", ""), [core]);
   const p = PARTY[party] || PARTY.occ;
   const zone = (name) => (tab === name ? "flex" : "hidden lg:flex");
   return (
-    <div className="flex h-dvh flex-col overflow-hidden">
-      <header className={`z-20 flex h-14 flex-none items-center gap-3 border-t-[3px] border-b border-line bg-surface px-4 ${p.top}`}>
-        <span className={`size-3 rounded-full ${p.dot}`} aria-hidden="true" />
-        <div className="min-w-0 leading-tight">
-          <p className="truncate font-display text-[15px] font-bold">{data.short} desk <span className={`ml-1 hidden rounded-sm px-1.5 py-0.5 text-[11px] font-semibold sm:inline ${p.soft} ${p.ink}`}>a CommonTable party site</span></p>
-          <p className="hidden font-display text-[11px] text-ink-2 sm:block">{data.party}</p>
-        </div>
-        <span className="ml-auto hidden rounded-sm border border-line bg-surface-2 px-2 py-1 font-display text-xs text-ink-2 lg:inline">Unofficial · not speaking for the {data.party}</span>
-        <a href={data.table_url} className="inline-flex items-center gap-1 rounded-md border border-line-2 px-2.5 py-1.5 font-display text-[13px] font-semibold hover:bg-surface-2 max-lg:ml-auto"><ArrowLeft className="size-4" aria-hidden="true" /><span className="hidden sm:inline">Back to CommonTable</span></a>
-        <KeyPill onClick={() => setDrawerOpen(!drawerOpen)} expanded={drawerOpen} />
-      </header>
-      <nav aria-label="Panels" className="flex flex-none border-b border-line bg-surface lg:hidden">
+    <div className="min-h-dvh bg-canvas">
+      <SiteHeader current="desk" tableBase={data.table_url} desk={{ party, short: data.short }} />
+      <nav aria-label="Panels" className="sticky top-14 z-10 flex border-b border-line bg-surface lg:hidden">
         {[["conditions", "Conditions"], ["assistant", "Ask this desk"]].map(([k, l]) => (
           <button key={k} type="button" onClick={() => setTab(k)} aria-pressed={tab === k} className={`flex-1 border-b-2 py-2 font-display text-[13px] font-semibold ${tab === k ? "border-graphite text-ink" : "border-transparent text-ink-2"}`}>{l}</button>
         ))}
       </nav>
-      <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <main className={`${zone("conditions")} min-h-0 flex-col overflow-y-auto bg-canvas`}>
-          <div className="mx-auto grid w-full max-w-3xl gap-4 p-4 lg:p-6">
+      <div className="mx-auto grid w-full max-w-[1400px] items-start gap-5 px-4 py-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-6">
+        <main className={`${zone("conditions")} min-w-0 flex-col`}>
+          <div className="grid w-full gap-4">
             <section className="rounded-lg border border-line bg-surface p-5">
               <Kicker>{data.case_title}</Kicker>
               <h1 className="mt-1 font-display text-[28px] leading-[34px] font-bold tracking-[-0.25px] lg:text-4xl lg:leading-[42px]">{data.party}</h1>
@@ -101,12 +92,10 @@ export function App({ core }) {
             </footer>
           </div>
         </main>
-        <aside className={`${zone("assistant")} min-h-0 flex-col border-l border-line`} aria-label="Ask this desk">
+        <aside className={`${zone("assistant")} h-[calc(100dvh-130px)] flex-col overflow-hidden rounded-lg border border-line bg-surface lg:sticky lg:top-[76px] lg:h-[calc(100dvh-96px)]`} aria-label="Ask this desk">
           <AssistantDock
             title={`Ask the ${data.short} desk`}
             intro="Connect your own AI key to ask this desk. Give a term and a date; it checks what this party had published by then and quotes the rule, or says it is not public."
-            drawerOpen={drawerOpen}
-            setDrawerOpen={setDrawerOpen}
           />
         </aside>
       </div>

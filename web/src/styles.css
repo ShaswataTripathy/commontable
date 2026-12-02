@@ -104,3 +104,21 @@
 body > dialog h2 { margin: 0 0 12px; font: 700 1.25em var(--font-display); }
 body > dialog button { margin-right: 8px; }
 .assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #d4d4d8; border-radius: 12px; padding: 24px; }
+
+/* ---- Chat panel refinements: our panel header replaces the runtime's. ---- */
+#agent-app .ns-header { display: none; }
+#agent-app .ns-action-status { display: none; }
+#agent-app .ns-chat { border: 0; border-radius: 0; background: transparent; }
+#agent-app .ns-msgs { padding: 8px 2px; }
+#agent-app .ns-msg.bot { background: var(--color-surface-2); color: var(--color-ink); }
+#agent-app .ns-inputbar { border-top: 1px solid var(--color-line); padding-top: 8px; }
+/* Agents: one compact row of chips under the chat. */
+#agent-app [data-ns-slot="agents"] { max-height: none; overflow: visible; }
+#agent-app .ns-agents { border: 0; padding: 6px 0 0; background: transparent; border-top: 1px solid var(--color-line); }
+#agent-app .ns-agents > :first-child:not(.ns-nodes) { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-ink-2); margin: 0 0 4px; }
+#agent-app .ns-nodes, #agent-app .ns-agents { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+#agent-app .ns-agents { flex-direction: column; }
+#agent-app .ns-anode { flex: none; display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 3px 8px; border: 1px solid var(--color-line); border-radius: 999px; font-size: 12px; background: var(--color-surface); }
+#agent-app .ns-arole, #agent-app .ns-aaddr { display: none; }
+#agent-app .ns-aicon { width: 16px; height: 16px; font-size: 12px; }
+#agent-app .ns-ameta { display: inline-flex; gap: 4px; }

@@ -7,6 +7,25 @@ import { ExternalLink, KeyRound, LogIn, Trash2 } from "lucide-react";
 import { loadModule } from "./core.js";
 
 const OTHER = "Other (OpenAI-compatible)";
+const CUSTOM = "__custom__";
+const MODELS = {
+  Otari: [["alibaba/qwen3.8-flash", "recommended"]],
+  "Google Gemini (AI Studio)": [["models/gemini-3.8-flash", "recommended"], ["models/gemini-4-argon", "most capable"], ["models/gemini-3.5-flash-lite", "cheapest"]],
+  Groq: [["openai/gpt-oss-120b", "recommended"], ["openai/gpt-oss-20b", "faster"]],
+  OpenRouter: [["google/gemma-4-31b-it:free", "free"]],
+  OpenAI: [["gpt-5.5", "recommended"], ["gpt-5.5-pro", "most capable"]],
+  Anthropic: [["claude-sonnet-5-5", "recommended"], ["claude-opus-5-5", "most capable"], ["claude-haiku-5-5", "fastest"]],
+  "xAI Grok": [["grok-4.7", "most capable"], ["grok-4.3", "cheaper"], ["grok-4.20-0309-non-reasoning", "fast"]],
+};
+const KEY_PAGE = {
+  Otari: "otari.ai → Dashboard → Keys",
+  "Google Gemini (AI Studio)": "Google AI Studio → Get API key",
+  Groq: "console.groq.com → API Keys",
+  OpenRouter: "openrouter.ai → Settings → Keys",
+  OpenAI: "platform.openai.com → API keys",
+  Anthropic: "console.anthropic.com → API Keys",
+  "xAI Grok": "console.x.ai → API Keys",
+};
 
 const slot = (sel) => document.querySelector(`[data-ns-slot="settings"] ${sel}`);
 
@@ -25,7 +44,7 @@ export function SettingsForm() {
   const [key, setKey] = useState("");
   const [model, setModel] = useState("");
   const [router, setRouter] = useState("");
-  const [showModel, setShowModel] = useState(false);
+  const [customModel, setCustomModel] = useState(false);
   const [message, setMessage] = useState("");
   const [inUse, setInUse] = useState("");
 
@@ -34,7 +53,7 @@ export function SettingsForm() {
       const list = m.API_KEY_PROVIDERS.filter((p) => p.button !== false);
       setProviders(list);
       setName((n) => n || list[0]?.name || "");
-      setModel((v) => v || list[0]?.model || "");
+      setModel((v) => v || MODELS[list[0]?.name]?.[0]?.[0] || list[0]?.model || "");
     });
     const t = setInterval(() => setInUse(slot("#ns-in-use")?.textContent?.trim() || ""), 700);
     return () => clearInterval(t);
@@ -47,7 +66,7 @@ export function SettingsForm() {
     const match = providers.find((x) => inUse.includes(x.name));
     if (match && match.name !== name) {
       setName(match.name);
-      setModel(match.model);
+      setModel(MODELS[match.name]?.[0]?.[0] || match.model);
     }
   }, [inUse, providers, touched, name]);
 
@@ -56,7 +75,8 @@ export function SettingsForm() {
   const pick = (n) => {
     setTouched(true);
     setName(n);
-    setModel(n === OTHER ? "" : providers.find((x) => x.name === n)?.model || "");
+    setModel(n === OTHER ? "" : MODELS[n]?.[0]?.[0] || providers.find((x) => x.name === n)?.model || "");
+    setCustomModel(n === OTHER);
     setMessage("");
   };
   const signIn = { Otari: "#ns-connect-otari", OpenRouter: "#ns-connect-openrouter" };
@@ -109,7 +129,8 @@ export function SettingsForm() {
         </label>
         <label className="grid gap-1">
           <span className="font-display text-sm font-semibold">API key</span>
-          <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={p?.keyPrefixes?.[0] ? `Starts with ${p.keyPrefixes[0]}` : "Paste your API key"} className="rounded-md border border-line-2 bg-surface px-3 py-2 font-mono text-sm" />
+          <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Paste your key here" className="rounded-md border border-line-2 bg-surface px-3 py-2 font-mono text-sm" />
+          {!isOther && KEY_PAGE[name] && <span className="text-xs text-ink-2">Create one at {KEY_PAGE[name]} (links below).</span>}
         </label>
         {isOther ? (
           <div className="grid gap-3">
@@ -124,10 +145,16 @@ export function SettingsForm() {
             <p className="text-xs text-ink-2">The address must accept calls from a web page (CORS).</p>
           </div>
         ) : (
-          <div className="rounded-md bg-surface-2 px-3 py-2 text-xs text-ink-2">
-            <p>Model: <span className="font-mono text-ink">{model || p?.model}</span> <button type="button" onClick={() => setShowModel(!showModel)} className="ml-1 font-semibold text-accent-2 hover:underline">{showModel ? "Done" : "Change model"}</button></p>
-            {showModel && <input value={model} onChange={(e) => setModel(e.target.value)} className="mt-2 w-full rounded-sm border border-line-2 bg-surface px-2 py-1 font-mono text-xs" aria-label="Model" />}
-            <p className="mt-1">Address: <span className="font-mono">{p?.router}</span></p>
+          <div className="grid gap-3">
+            <label className="grid gap-1">
+              <span className="font-display text-sm font-semibold">Model</span>
+              <select value={customModel ? CUSTOM : model} onChange={(e) => { if (e.target.value === CUSTOM) { setCustomModel(true); setModel(""); } else { setCustomModel(false); setModel(e.target.value); } }} className="rounded-md border border-line-2 bg-surface px-3 py-2 text-sm">
+                {(MODELS[name] || [[p?.model, "default"]]).map(([id, note]) => <option key={id} value={id}>{id} · {note}</option>)}
+                <option value={CUSTOM}>Custom model… (type its exact name)</option>
+              </select>
+            </label>
+            {customModel && <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="exact model name, e.g. from the provider's docs" aria-label="Custom model name" className="rounded-md border border-line-2 bg-surface px-3 py-2 font-mono text-sm" />}
+            <p className="text-xs text-ink-2">The model is checked with the provider when you save. Address: <span className="font-mono">{p?.router}</span></p>
           </div>
         )}
         <div className="flex flex-wrap gap-2">

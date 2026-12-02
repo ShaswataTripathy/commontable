@@ -1,28 +1,10 @@
 import { ArrowRight, BookOpen, FileText, Gavel, LayoutDashboard, Scale, Split, CalendarClock, Quote as QuoteIcon } from "lucide-react";
 import { fmtDate, PARTIES } from "../shared/core.js";
-import { Logo, PartyDot, PARTY, Kicker } from "../shared/ui.jsx";
+import { PartyDot, PARTY, Kicker } from "../shared/ui.jsx";
+import { SiteHeader } from "../shared/SiteHeader.jsx";
 
 const CGD = "https://www.cgdev.org/sites/default/files/comparability-treatment-where-do-we-stand.pdf";
 
-function TopBar({ c }) {
-  return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-4 border-b border-line bg-surface/95 px-4 backdrop-blur">
-      <a href="./" className="flex items-center gap-2.5">
-        <Logo />
-        <span className="leading-tight">
-          <span className="block font-display text-[15px] font-bold">CommonTable</span>
-          <span className="hidden font-display text-[11px] text-ink-2 sm:block">The model reads. Code decides.</span>
-        </span>
-      </a>
-      <nav aria-label="Views" className="ml-auto flex rounded-md border border-line bg-surface-2 p-0.5 sm:ml-2 [&>a]:whitespace-nowrap">
-        <a href="./" aria-current="page" className="hidden rounded-sm bg-surface px-3 py-1 font-display text-[13px] font-semibold text-ink shadow-sm sm:block">Home</a>
-        <a href="workbench.html" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">Workbench</a>
-        <a href="about.html" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">How it works</a>
-      </nav>
-      <span className="ml-auto hidden rounded-sm border border-line bg-surface-2 px-2 py-1 font-display text-xs text-ink-2 sm:inline">Unofficial · learning tool · not advice</span>
-    </header>
-  );
-}
 
 function Section({ kicker, title, children, id }) {
   return (
@@ -44,7 +26,7 @@ const DESK_LINE = {
 export function App({ c }) {
   return (
     <div className="min-h-dvh bg-canvas">
-      <TopBar c={c} />
+      <SiteHeader current="home" />
       <main className="mx-auto max-w-6xl px-4 lg:px-6">
         <section className="grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_420px] lg:py-20">
           <div>

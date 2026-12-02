@@ -19,6 +19,7 @@ export default defineConfig({
         workbench: resolve(import.meta.dirname, "workbench.html"),
         about: resolve(import.meta.dirname, "about.html"),
         desk: resolve(import.meta.dirname, "desk.html"),
+        settings: resolve(import.meta.dirname, "settings.html"),
       },
     },
   },
