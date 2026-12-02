@@ -1,32 +1,28 @@
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { fmtDate, useStore, PARTIES } from "../shared/core.js";
-import { Logo, PartyChip, Kicker } from "../shared/ui.jsx";
+import { Logo, Kicker } from "../shared/ui.jsx";
 import { AssistantDock, KeyPill, useKeyStatus } from "../shared/Assistant.jsx";
 import { Workbench } from "./Workbench.jsx";
 
 function TopBar({ store, drawerOpen, setDrawerOpen }) {
   const c = store.case;
   return (
-    <header className="z-20 flex h-14 flex-none items-center gap-4 border-b border-line bg-surface px-4">
+    <header className="z-20 flex h-14 flex-none items-center gap-2 border-b sm:gap-4 border-line bg-surface px-4">
       <a href="./" className="flex items-center gap-2.5">
         <Logo />
-        <span className="leading-tight">
+        <span className="hidden leading-tight sm:block">
           <span className="block font-display text-[15px] font-bold text-ink">CommonTable</span>
           <span className="hidden font-display text-[11px] text-ink-2 sm:block">The model reads. Code decides.</span>
         </span>
       </a>
-      <nav aria-label="Views" className="ml-2 hidden rounded-md border border-line bg-surface-2 p-0.5 md:flex">
-        <a href="./" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">Home</a>
+      <nav aria-label="Views" className="ml-auto flex rounded-md border border-line bg-surface-2 p-0.5 sm:ml-2 [&>a]:whitespace-nowrap">
+        <a href="./" className="hidden rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink sm:block">Home</a>
         <a href="workbench.html" aria-current="page" className="rounded-sm bg-surface px-3 py-1 font-display text-[13px] font-semibold text-ink shadow-sm">Workbench</a>
         <a href="about.html" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">How it works</a>
       </nav>
-      <div className="ml-auto hidden items-center gap-1.5 xl:flex">
-        <span className="mr-1 font-display text-xs text-ink-2">Desks:</span>
-        {PARTIES.map((k) => <PartyChip key={k} party={k} label={c.desks[k].short} href={c.desks[k].page} small />)}
-      </div>
-      <span className="ml-auto hidden rounded-sm border border-line bg-surface-2 px-2 py-1 font-display text-xs text-ink-2 lg:inline xl:ml-0" title="A learning tool built from public documents. Not affiliated with, or speaking for, any government, creditor or the IMF.">Unofficial · learning tool · not advice</span>
-      <span className="lg:hidden ml-auto" />
+      <span className="ml-auto hidden rounded-sm border border-line bg-surface-2 px-2 py-1 font-display text-xs text-ink-2 lg:inline" title="A learning tool built from public documents. Not affiliated with, or speaking for, any government, creditor or the IMF.">Unofficial · learning tool · not advice</span>
+      <span className="ml-auto lg:hidden" />
       <KeyPill onClick={() => setDrawerOpen(!drawerOpen)} expanded={drawerOpen} />
     </header>
   );

@@ -33,9 +33,9 @@ export function App({ core }) {
     <div className="flex h-dvh flex-col overflow-hidden">
       <header className={`z-20 flex h-14 flex-none items-center gap-3 border-t-[3px] border-b border-line bg-surface px-4 ${p.top}`}>
         <span className={`size-3 rounded-full ${p.dot}`} aria-hidden="true" />
-        <div className="leading-tight">
-          <p className="font-display text-[15px] font-bold">{data.short} desk <span className={`ml-1 rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${p.soft} ${p.ink}`}>a CommonTable party site</span></p>
-          <p className="font-display text-[11px] text-ink-2">{data.party}</p>
+        <div className="min-w-0 leading-tight">
+          <p className="truncate font-display text-[15px] font-bold">{data.short} desk <span className={`ml-1 hidden rounded-sm px-1.5 py-0.5 text-[11px] font-semibold sm:inline ${p.soft} ${p.ink}`}>a CommonTable party site</span></p>
+          <p className="hidden font-display text-[11px] text-ink-2 sm:block">{data.party}</p>
         </div>
         <span className="ml-auto hidden rounded-sm border border-line bg-surface-2 px-2 py-1 font-display text-xs text-ink-2 lg:inline">Unofficial · not speaking for the {data.party}</span>
         <a href={data.table_url} className="inline-flex items-center gap-1 rounded-md border border-line-2 px-2.5 py-1.5 font-display text-[13px] font-semibold hover:bg-surface-2 max-lg:ml-auto"><ArrowLeft className="size-4" aria-hidden="true" /><span className="hidden sm:inline">Back to CommonTable</span></a>

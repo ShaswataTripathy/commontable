@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { BookOpen, Code2, Database, FileJson, Github, LayoutDashboard, CheckCircle2, XCircle } from "lucide-react";
 import { PARTIES } from "../shared/core.js";
-import { Logo, PartyChip, PartyDot, Kicker } from "../shared/ui.jsx";
+import { Logo, PartyDot, Kicker } from "../shared/ui.jsx";
 
 const REPO = "https://github.com/ShaswataTripathy/commontable";
 const SPEC = "https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md";
@@ -143,13 +143,12 @@ export function App({ c }) {
     <div className="min-h-dvh bg-canvas">
       <header className="sticky top-0 z-20 flex h-14 items-center gap-4 border-b border-line bg-surface px-4">
         <a href="./" className="flex items-center gap-2.5"><Logo /><span className="font-display text-[15px] font-bold">CommonTable</span></a>
-        <nav aria-label="Views" className="ml-2 hidden rounded-md border border-line bg-surface-2 p-0.5 md:flex">
-          <a href="./" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">Home</a>
+        <nav aria-label="Views" className="ml-auto flex rounded-md border border-line bg-surface-2 p-0.5 sm:ml-2 [&>a]:whitespace-nowrap">
+          <a href="./" className="hidden rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink sm:block">Home</a>
           <a href="workbench.html" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">Workbench</a>
           <a href="about.html" aria-current="page" className="rounded-sm bg-surface px-3 py-1 font-display text-[13px] font-semibold text-ink shadow-sm">How it works</a>
         </nav>
         <span className="ml-auto hidden rounded-sm border border-line bg-surface-2 px-2 py-1 font-display text-xs text-ink-2 lg:inline">Unofficial · learning tool · not advice</span>
-        <a href="workbench.html" className="inline-flex items-center gap-1.5 rounded-md bg-graphite px-3 py-1.5 font-display text-[13px] font-semibold text-white hover:bg-ink max-lg:ml-auto"><LayoutDashboard className="size-4" aria-hidden="true" />Open the workbench</a>
       </header>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 lg:grid-cols-[200px_minmax(0,1fr)] lg:px-6">
         <nav aria-label="Sections" className="sticky top-14 hidden self-start py-10 lg:block">
@@ -163,12 +162,10 @@ export function App({ c }) {
             <p className="mt-3 font-display font-semibold">Shaswata Tripathy <span className="font-normal text-ink-2">· Independent researcher</span></p>
             <p className="mt-1 font-display text-sm font-semibold text-accent-2">The model reads. Code decides.</p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <a href="workbench.html" className="inline-flex items-center gap-1.5 rounded-md bg-graphite px-3 py-2 font-display text-sm font-semibold text-white hover:bg-ink"><LayoutDashboard className="size-4" aria-hidden="true" />Open the workbench</a>
               <a href={REPO} className="inline-flex items-center gap-1.5 rounded-md border border-line-2 bg-surface px-3 py-2 font-display text-sm font-semibold hover:bg-surface-2"><Github className="size-4" aria-hidden="true" />Code</a>
               <a href={`${REPO}/tree/main/data`} className="inline-flex items-center gap-1.5 rounded-md border border-line-2 bg-surface px-3 py-2 font-display text-sm font-semibold hover:bg-surface-2"><Database className="size-4" aria-hidden="true" />Data &amp; test sets</a>
               <a href={SPEC} className="inline-flex items-center gap-1.5 rounded-md border border-line-2 bg-surface px-3 py-2 font-display text-sm font-semibold hover:bg-surface-2"><BookOpen className="size-4" aria-hidden="true" />Spec it follows</a>
             </div>
-            <div className="mt-4 flex flex-wrap gap-1.5">{PARTIES.map((k) => <PartyChip key={k} party={k} label={`${c.desks[k].short} desk`} href={c.desks[k].page} small />)}</div>
           </section>
 
           <Section id="abstract" title="Abstract">

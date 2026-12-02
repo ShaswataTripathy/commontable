@@ -41,6 +41,7 @@ const MountPoint = memo(function MountPoint({ drawerOpen, onClose }) {
         role="dialog"
         aria-labelledby="settings-title"
         aria-hidden={!drawerOpen}
+        inert={!drawerOpen}
         className={`fixed top-14 right-0 bottom-0 z-40 w-[min(440px,100vw)] overflow-y-auto border-l border-line bg-surface p-5 shadow-overlay transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] ${drawerOpen ? "translate-x-0" : "translate-x-[105%]"}`}
       >
         <div className="mb-3 flex items-center justify-between">
@@ -97,7 +98,7 @@ export function KeyPill({ onClick, expanded }) {
   return (
     <button type="button" onClick={onClick} aria-expanded={expanded} aria-controls="settings-drawer" className="inline-flex items-center gap-2 rounded-md border border-line-2 bg-surface px-3 py-1.5 font-display text-[13px] font-semibold text-ink hover:bg-surface-2">
       <span className={`size-2 rounded-full ${on ? "bg-pass" : "bg-open"}`} aria-hidden="true" />
-      {on ? "AI key: connected" : "AI key: not set"}
+      <span className="whitespace-nowrap"><span className="hidden sm:inline">AI key: </span>{on ? "connected" : "not set"}</span>
       <Settings2 className="size-4 text-ink-2" aria-hidden="true" />
     </button>
   );

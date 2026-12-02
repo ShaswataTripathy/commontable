@@ -1,6 +1,6 @@
 import { ArrowRight, BookOpen, FileText, Gavel, LayoutDashboard, Scale, Split, CalendarClock, Quote as QuoteIcon } from "lucide-react";
 import { fmtDate, PARTIES } from "../shared/core.js";
-import { Logo, PartyChip, PartyDot, PARTY, Kicker } from "../shared/ui.jsx";
+import { Logo, PartyDot, PARTY, Kicker } from "../shared/ui.jsx";
 
 const CGD = "https://www.cgdev.org/sites/default/files/comparability-treatment-where-do-we-stand.pdf";
 
@@ -14,16 +14,12 @@ function TopBar({ c }) {
           <span className="hidden font-display text-[11px] text-ink-2 sm:block">The model reads. Code decides.</span>
         </span>
       </a>
-      <nav aria-label="Views" className="ml-2 hidden rounded-md border border-line bg-surface-2 p-0.5 md:flex">
-        <a href="./" aria-current="page" className="rounded-sm bg-surface px-3 py-1 font-display text-[13px] font-semibold text-ink shadow-sm">Home</a>
+      <nav aria-label="Views" className="ml-auto flex rounded-md border border-line bg-surface-2 p-0.5 sm:ml-2 [&>a]:whitespace-nowrap">
+        <a href="./" aria-current="page" className="hidden rounded-sm bg-surface px-3 py-1 font-display text-[13px] font-semibold text-ink shadow-sm sm:block">Home</a>
         <a href="workbench.html" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">Workbench</a>
         <a href="about.html" className="rounded-sm px-3 py-1 font-display text-[13px] font-semibold text-ink-2 hover:text-ink">How it works</a>
       </nav>
-      <div className="ml-auto hidden items-center gap-1.5 xl:flex">
-        {PARTIES.map((k) => <PartyChip key={k} party={k} label={c.desks[k].short} href={c.desks[k].page} small />)}
-      </div>
-      <span className="ml-auto hidden rounded-sm border border-line bg-surface-2 px-2 py-1 font-display text-xs text-ink-2 lg:inline xl:ml-0">Unofficial · learning tool · not advice</span>
-      <a href="workbench.html" className="inline-flex items-center gap-1.5 rounded-md bg-graphite px-3 py-1.5 font-display text-[13px] font-semibold text-white hover:bg-ink max-lg:ml-auto"><LayoutDashboard className="size-4" aria-hidden="true" />Open the workbench</a>
+      <span className="ml-auto hidden rounded-sm border border-line bg-surface-2 px-2 py-1 font-display text-xs text-ink-2 sm:inline">Unofficial · learning tool · not advice</span>
     </header>
   );
 }
@@ -170,7 +166,6 @@ export function App({ c }) {
             <p className="font-display text-xl font-bold">Put a term on the table</p>
             <p className="mt-1 text-sm text-zinc-300">Bring your own AI key, or explore the case file and the desks without one.</p>
           </div>
-          <a href="workbench.html" className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 font-display text-[15px] font-semibold text-ink hover:bg-zinc-100">Open the workbench<ArrowRight className="size-4" aria-hidden="true" /></a>
         </section>
 
         <footer className="border-t border-line py-8 text-xs text-ink-2">A learning tool built from public documents. Not affiliated with, or speaking for, any government, creditor or the IMF. Not investment or legal advice.</footer>
