@@ -136,3 +136,21 @@ body.research { background: #fff; }
 .code { margin: 0; padding: 14px 16px; max-height: 420px; overflow: auto; color: #e6efe9; font-size: .8rem; line-height: 1.5; }
 .code code { background: none; padding: 0; color: inherit; }
 @media (max-width: 900px) { .overview, .spec { grid-template-columns: 1fr; } .topo { max-width: 240px; margin: 0 auto; } }
+
+/* How it works page: sticky app bar and section bar */
+body.research .appbar { position: sticky; top: 0; }
+.toc-bar { position: sticky; top: 56px; z-index: 25; display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; padding: 6px 12px; background: rgba(250, 250, 247, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.toc-bar a { text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: .85rem; padding: 5px 10px; border-radius: 8px; }
+.toc-bar a:hover { background: var(--surface-2); color: var(--brand); }
+body.research section[id] { scroll-margin-top: 110px; }
+.lbtn.primary-link { background: #fff; color: var(--brand); }
+
+/* Workspace refinements */
+.col-left .timeline { grid-template-columns: 1fr; }
+.col-left .custom-box { border-top: 1px dashed var(--line-2); }
+.col-left .custom label { font-size: .8rem; font-weight: 700; color: var(--ink-2); width: 100%; margin-top: 4px; }
+.col-left .custom input { width: 100%; }
+.col-left .custom button { width: 100%; margin-top: 4px; }
+.col-center .board-empty { margin-top: 8vh; }
+.col-center .board-empty p { max-width: 52ch; margin: 8px auto 0; }
+button.primary { background: var(--brand); }

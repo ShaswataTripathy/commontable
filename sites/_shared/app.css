@@ -1,0 +1,74 @@
+/* App shell: a full-screen workspace with columns that scroll on their own. */
+body.app-page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+
+.appbar { flex: none; height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--brand); color: #fff; position: relative; z-index: 30; }
+.appbar .brand { color: #fff; }
+.appbar .brand svg circle[fill="#fff"] { fill: #f5f6f2; }
+.case-chip { font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.appnav { display: flex; align-items: center; gap: 2px; margin-left: 8px; }
+.appnav > a, .menu > summary { color: rgba(255, 255, 255, .82); text-decoration: none; font-weight: 600; font-size: .9rem; padding: 7px 12px; border-radius: 8px; cursor: pointer; list-style: none; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary::after { content: " ▾"; font-size: .75em; }
+.appnav > a:hover, .menu > summary:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.appnav > a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, .14); }
+.menu { position: relative; }
+.menu-list { position: absolute; top: 40px; left: 0; min-width: 260px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .15); padding: 6px; display: grid; }
+.menu-list a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: .9rem; }
+.menu-list a:hover { background: var(--surface-2); }
+.menu-list small { display: block; color: var(--muted); font-weight: 500; font-size: .76rem; }
+.appbar .pill.warn { background: rgba(233, 214, 160, .14); color: #e9d6a0; border-color: rgba(233, 214, 160, .35); }
+.settings-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--brand); border: 0; font-weight: 700; padding: 8px 14px; }
+.settings-btn:hover { box-shadow: 0 0 0 3px rgba(255, 255, 255, .25); }
+.key-dot { width: 9px; height: 9px; border-radius: 50%; background: #c9cfc8; }
+.key-dot.off { background: var(--open); box-shadow: 0 0 0 3px rgba(161, 92, 7, .2); }
+.key-dot.on { background: var(--ok); }
+
+.workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: 310px minmax(0, 1fr) 430px; }
+.col { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.col-left { background: var(--surface-2); border-right: 1px solid var(--line); padding: 18px 16px 24px; }
+.col-center { padding: 22px 28px 40px; }
+.col-right { background: #fff; border-left: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.col-head .case-title { font: 700 1.15rem/1.3 var(--sans); margin: 2px 0 6px; }
+.col-head .case-summary { font-size: .84rem; color: var(--ink-2); margin: 0 0 14px; }
+
+/* The chat fills the right column. */
+.chat-head { flex: none; padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+.chat-head h2 { font: 700 1rem var(--sans); margin: 0; }
+.chat-head #assistant-status { margin: 2px 0 0; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.needs-key .chat-head #assistant-status { color: var(--open); }
+.connect-card { flex: none; margin: 12px 14px 0; padding: 12px 14px; border-radius: 12px; background: var(--open-bg); border: 1px solid #ecd29b; font-size: .86rem; }
+.connect-card p { margin: 0 0 8px; }
+.col-right #agent-app { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0; padding: 10px 14px 12px; }
+.col-right #agent-app > [data-ns-slot="header"] { flex: none; }
+.col-right .assistant-panels { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.col-right #agent-app.ns-composed-app [data-ns-slot="chat"] { flex: 1; min-height: 0; height: auto; }
+.col-right [data-ns-slot="agents"] { flex: none; max-height: 120px; overflow-y: auto; }
+
+/* Settings drawer slides in over the right side. */
+.settings-drawer { position: fixed; top: 56px; right: 0; bottom: 0; width: min(440px, 100vw); background: #fff; border-left: 1px solid var(--line); box-shadow: -18px 0 40px rgba(0, 0, 0, .12); padding: 16px 18px 24px; overflow-y: auto; transform: translateX(105%); transition: transform .22s ease; z-index: 40; }
+.settings-open .settings-drawer { transform: none; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; }
+.drawer-head h2 { font: 700 1.1rem var(--sans); margin: 0; }
+.drawer-head button { padding: 4px 10px; }
+.drawer-note { font-size: .82rem; color: var(--ink-2); background: var(--surface-2); border-radius: 10px; padding: 10px 12px; margin: 10px 0 12px; }
+.scrim { position: fixed; inset: 56px 0 0 0; background: rgba(10, 20, 16, .25); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 35; }
+.settings-open .scrim { opacity: 1; pointer-events: auto; }
+
+@media (max-width: 1180px) {
+  .workspace { grid-template-columns: 260px minmax(0, 1fr) 380px; }
+  .case-chip, .appbar .pill.warn { display: none; }
+}
+@media (max-width: 900px) {
+  body.app-page { height: auto; overflow: visible; }
+  .workspace { grid-template-columns: 1fr; }
+  .col { overflow: visible; }
+  .col-right { height: 85vh; }
+  .appnav > a:not([aria-current]) { display: none; }
+}
+
+/* The runtime sets its own chat height; make it follow the column instead. */
+.col-right [data-ns-slot="chat"] { display: flex; flex-direction: column; }
+.col-right [data-ns-slot="chat"] > .ns-chat { flex: 1; height: auto !important; min-height: 0 !important; max-height: none !important; }
+.col-right [data-ns-slot="agents"] { max-height: 84px; }
+.col-right [data-ns-slot="agents"] .ns-agents { padding: 6px 8px; }
+.col-right [data-ns-slot="agents"] .ns-node { flex: 1 1 120px; padding: 4px 8px; }

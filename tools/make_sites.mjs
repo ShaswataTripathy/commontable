@@ -27,7 +27,7 @@ function styles(color) {
     .replace(/--ns-accent: [^;]+;/, `--ns-accent: ${color};`)
     .replace(/--ns-bg: [^;]+;/, "--ns-bg: #ffffff;")
     .replace(/--ns-msgbg: [^;]+;/, "--ns-msgbg: #f3f1ea;");
-  return `${readFileSync(join(ROOT, "sites/_shared/base.css"), "utf8")}\n:root { --accent: ${color}; }\n\n${assistant}\n${readFileSync(join(ROOT, "sites/_shared/assistant-fit.css"), "utf8")}`;
+  return `${readFileSync(join(ROOT, "sites/_shared/base.css"), "utf8")}\n:root { --accent: ${color}; }\n\n${assistant}\n${readFileSync(join(ROOT, "sites/_shared/assistant-fit.css"), "utf8")}\n${readFileSync(join(ROOT, "sites/_shared/app.css"), "utf8")}`;
 }
 
 function siteJs(greeting) {
@@ -117,6 +117,7 @@ function buildDesk(key, desk) {
     cpSync(join(T, p), join(out, p));
   }
   cpSync(join(SKILL, "runtime"), join(out, "runtime"), { recursive: true });
+  cpSync(join(ROOT, "sites/_shared/shell.js"), join(out, "js/shell.js"));
   const network = `${key}_desk`;
   const used = new Set([...desk.conditions, ...desk.unpublished].map((c) => c.source));
   const sources = Object.fromEntries(kase.sources.filter((s) => used.has(s.id)).map((s) => [s.id, { title: s.title, publisher: s.publisher, date: s.date, url: s.url }]));
@@ -167,6 +168,7 @@ function buildTable() {
     cpSync(join(T, p), join(out, p));
   }
   cpSync(join(ROOT, "lib/quote-check.js"), join(out, "js/quote-check.js"));
+  cpSync(join(ROOT, "sites/_shared/shell.js"), join(out, "js/shell.js"));
   cpSync(join(SKILL, "runtime"), join(out, "runtime"), { recursive: true });
   const desks = {};
   for (const [key, d] of Object.entries(kase.desks)) {
@@ -196,6 +198,8 @@ export const RECORDED = ${JSON.stringify(recorded, null, 2)};
     DESK_LINKS: Object.entries(desks).map(([k, d]) => `<a class="pill" href="${d.page}" target="_blank" rel="noopener"><span class="party-dot" style="--c: var(--${k})"></span>${d.short}</a>`).join(""),
     LOGO: tableArt(30, config.colors),
     TABLE_ART: tableArt(150, config.colors),
+    CASE_SHORT: kase.short_title || kase.title,
+    DESK_MENU: Object.entries(desks).map(([k, d]) => `<a href="${d.page}"><span class="party-dot" style="--c: var(--${k})"></span><span>${d.short} desk<small>${d.party}</small></span></a>`).join(""),
     TEASER: teaser(config.colors, desks, urls),
     RESULTS: resultsChart(config.results),
     REPO: config.repo,
@@ -207,6 +211,7 @@ export const RECORDED = ${JSON.stringify(recorded, null, 2)};
     PARTNER_RULES: partnerRules(),
   };
   writeFileSync(join(out, "index.html"), fill(readFileSync(join(T, "index.html"), "utf8"), vars));
+  writeFileSync(join(out, "about.html"), fill(readFileSync(join(T, "about.html"), "utf8"), vars));
   writeFileSync(join(out, "commontable.hocon"), fill(readFileSync(join(T, "table.hocon.tmpl"), "utf8"), vars));
   writeFileSync(join(out, "styles.css"), [styles(config.colors.table), readFileSync(join(T, "table.css"), "utf8"), readFileSync(join(T, "research.css"), "utf8")].join("\n"));
   writeFileSync(join(out, "favicon.svg"), tableArt(32, config.colors).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ') + "\n");

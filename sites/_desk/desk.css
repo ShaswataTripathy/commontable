@@ -49,3 +49,23 @@
 .desk-band .stats strong { color: #fff; }
 .desk-band .stats span { color: rgba(255, 255, 255, .85); }
 .desk .card { border-top: 4px solid var(--accent); }
+
+/* Desk app layout */
+.desk-workspace { grid-template-columns: minmax(0, 1fr) 430px; }
+.desk .appbar { background: color-mix(in srgb, var(--accent) 55%, #0b1a16); }
+.desk .appbar .brand .avatar { background: #fff; color: var(--accent); }
+.desk-head { position: relative; overflow: hidden; border-radius: 16px; padding: 22px 24px; color: #fff; background: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(135deg, color-mix(in srgb, var(--accent) 50%, #0b1a16), color-mix(in srgb, var(--accent) 88%, #0b1a16)); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; align-items: end; }
+.desk-head .kicker { color: #e9d6a0; grid-column: 1; margin: 0; }
+.desk-head h1 { grid-column: 1; margin: 0; font: 800 clamp(1.5rem, 2.6vw, 2.1rem)/1.15 var(--sans); }
+.desk-head .about { grid-column: 1; margin: 0; color: rgba(255, 255, 255, .88); font-size: .93rem; max-width: 70ch; }
+.desk-head .stats { grid-column: 2; grid-row: 1 / span 3; display: flex; gap: 8px; margin: 0; }
+.desk-head .stats div { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px; padding: 8px 12px; min-width: 96px; }
+.desk-head .stats strong { display: block; font: 800 1.5rem/1.1 var(--sans); color: #fff; }
+.desk-head .stats span { font-size: .72rem; color: rgba(255, 255, 255, .8); }
+.panel { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 14px; padding: 16px 18px; margin-top: 16px; }
+.panel-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.panel-head h2 { font: 700 1.1rem var(--sans); margin: 0; }
+.desk-foot { margin-top: 18px; font-size: .8rem; color: var(--muted); }
+.desk-foot p { margin: 0 0 4px; }
+@media (max-width: 1180px) { .desk-workspace { grid-template-columns: minmax(0, 1fr) 380px; } .desk-head { grid-template-columns: 1fr; } .desk-head .stats { grid-column: 1; grid-row: auto; } }
+@media (max-width: 900px) { .desk-workspace { grid-template-columns: 1fr; } }
