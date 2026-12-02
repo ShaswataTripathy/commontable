@@ -51,10 +51,7 @@ const MountPoint = memo(function MountPoint({ drawerOpen, onClose }) {
         </div>
         <p className="mb-4 rounded-md bg-surface-2 p-3 text-[13px] leading-[19px] text-ink-2">Your messages and this page's data go to the AI provider you choose. Your key stays in this browser and is sent only to that provider, never to the desks.</p>
         <SettingsForm />
-        <details className="mt-4 border-t border-line pt-3">
-          <summary className="cursor-pointer font-display text-[13px] font-semibold text-ink-2">All options (saved setups, provider address, export)</summary>
-          <div className="mt-2"><div data-ns-slot="settings" /></div>
-        </details>
+        <div hidden><div data-ns-slot="settings" /></div>
       </div>
     </div>
   );

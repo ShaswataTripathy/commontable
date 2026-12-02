@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { ExternalLink, KeyRound, LogIn, Trash2 } from "lucide-react";
 import { loadModule } from "./core.js";
 
+const OTHER = "Other (OpenAI-compatible)";
+
 const slot = (sel) => document.querySelector(`[data-ns-slot="settings"] ${sel}`);
 
 function setField(sel, value) {
@@ -22,6 +24,7 @@ export function SettingsForm() {
   const [name, setName] = useState("");
   const [key, setKey] = useState("");
   const [model, setModel] = useState("");
+  const [router, setRouter] = useState("");
   const [showModel, setShowModel] = useState(false);
   const [message, setMessage] = useState("");
   const [inUse, setInUse] = useState("");
@@ -48,11 +51,12 @@ export function SettingsForm() {
     }
   }, [inUse, providers, touched, name]);
 
-  const p = providers.find((x) => x.name === name);
+  const isOther = name === OTHER;
+  const p = isOther ? { name: OTHER, router: router.trim(), model: model.trim(), keyPrefixes: [] } : providers.find((x) => x.name === name);
   const pick = (n) => {
     setTouched(true);
     setName(n);
-    setModel(providers.find((x) => x.name === n)?.model || "");
+    setModel(n === OTHER ? "" : providers.find((x) => x.name === n)?.model || "");
     setMessage("");
   };
   const signIn = { Otari: "#ns-connect-otari", OpenRouter: "#ns-connect-openrouter" };
@@ -63,6 +67,10 @@ export function SettingsForm() {
     if (!p) return;
     if (!key.trim()) {
       setMessage("Paste your API key first.");
+      return;
+    }
+    if (isOther && (!p.router || !p.model)) {
+      setMessage("Give the provider's address and a model name.");
       return;
     }
     const ok = setField("#ns-router", p.router) && setField("#ns-model", model.trim() || p.model) && setField("#ns-key", key.trim()) && setField("#ns-profile-name", p.name);
@@ -96,17 +104,32 @@ export function SettingsForm() {
           <span className="font-display text-sm font-semibold">Provider</span>
           <select value={name} onChange={(e) => pick(e.target.value)} className="rounded-md border border-line-2 bg-surface px-3 py-2 text-sm">
             {providers.map((x) => <option key={x.name} value={x.name}>{x.name} · {x.accessNote}</option>)}
+            <option value={OTHER}>{OTHER} · your own address</option>
           </select>
         </label>
         <label className="grid gap-1">
           <span className="font-display text-sm font-semibold">API key</span>
           <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={p?.keyPrefixes?.[0] ? `Starts with ${p.keyPrefixes[0]}` : "Paste your API key"} className="rounded-md border border-line-2 bg-surface px-3 py-2 font-mono text-sm" />
         </label>
-        <div className="rounded-md bg-surface-2 px-3 py-2 text-xs text-ink-2">
-          <p>Model: <span className="font-mono text-ink">{model || p?.model}</span> <button type="button" onClick={() => setShowModel(!showModel)} className="ml-1 font-semibold text-accent-2 hover:underline">{showModel ? "Done" : "Change model"}</button></p>
-          {showModel && <input value={model} onChange={(e) => setModel(e.target.value)} className="mt-2 w-full rounded-sm border border-line-2 bg-surface px-2 py-1 font-mono text-xs" aria-label="Model" />}
-          <p className="mt-1">Address: <span className="font-mono">{p?.router}</span></p>
-        </div>
+        {isOther ? (
+          <div className="grid gap-3">
+            <label className="grid gap-1">
+              <span className="font-display text-sm font-semibold">Provider address</span>
+              <input value={router} onChange={(e) => setRouter(e.target.value)} placeholder="https://… /v1" className="rounded-md border border-line-2 bg-surface px-3 py-2 font-mono text-sm" />
+            </label>
+            <label className="grid gap-1">
+              <span className="font-display text-sm font-semibold">Model</span>
+              <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="model name" className="rounded-md border border-line-2 bg-surface px-3 py-2 font-mono text-sm" />
+            </label>
+            <p className="text-xs text-ink-2">The address must accept calls from a web page (CORS).</p>
+          </div>
+        ) : (
+          <div className="rounded-md bg-surface-2 px-3 py-2 text-xs text-ink-2">
+            <p>Model: <span className="font-mono text-ink">{model || p?.model}</span> <button type="button" onClick={() => setShowModel(!showModel)} className="ml-1 font-semibold text-accent-2 hover:underline">{showModel ? "Done" : "Change model"}</button></p>
+            {showModel && <input value={model} onChange={(e) => setModel(e.target.value)} className="mt-2 w-full rounded-sm border border-line-2 bg-surface px-2 py-1 font-mono text-xs" aria-label="Model" />}
+            <p className="mt-1">Address: <span className="font-mono">{p?.router}</span></p>
+          </div>
+        )}
         <div className="flex flex-wrap gap-2">
           <button type="submit" className="inline-flex items-center gap-1.5 rounded-md bg-graphite px-4 py-2 font-display text-sm font-semibold text-white hover:bg-ink"><KeyRound className="size-4" aria-hidden="true" />Save and start</button>
           {signInSel && slot(signInSel) && <button type="button" onClick={() => slot(signInSel).click()} className="inline-flex items-center gap-1.5 rounded-md border border-line-2 px-3 py-2 font-display text-sm font-semibold hover:bg-surface-2"><LogIn className="size-4" aria-hidden="true" />Sign in instead</button>}
