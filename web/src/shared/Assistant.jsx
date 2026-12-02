@@ -3,6 +3,7 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { KeyRound, PlayCircle, Settings2, X } from "lucide-react";
 import { bootAssistant } from "./core.js";
+import { SettingsForm } from "./Settings.jsx";
 
 // Watches the status line site.js writes, to know whether a key is connected.
 export function useKeyStatus() {
@@ -48,8 +49,12 @@ const MountPoint = memo(function MountPoint({ drawerOpen, onClose }) {
           <h2 id="settings-title" className="flex items-center gap-2 font-display text-lg font-bold"><Settings2 className="size-5" aria-hidden="true" />AI settings</h2>
           <button type="button" onClick={onClose} className="rounded-md border border-line p-1.5 hover:bg-surface-2" aria-label="Close settings"><X className="size-4" /></button>
         </div>
-        <p className="mb-4 rounded-md bg-surface-2 p-3 text-[13px] leading-[19px] text-ink-2">Your messages and this page's data go to the AI provider you choose. Your key stays in this browser and is sent only to that provider, never to the desks. Use a key with a low spending limit.</p>
-        <div data-ns-slot="settings" />
+        <p className="mb-4 rounded-md bg-surface-2 p-3 text-[13px] leading-[19px] text-ink-2">Your messages and this page's data go to the AI provider you choose. Your key stays in this browser and is sent only to that provider, never to the desks.</p>
+        <SettingsForm />
+        <details className="mt-4 border-t border-line pt-3">
+          <summary className="cursor-pointer font-display text-[13px] font-semibold text-ink-2">All options (saved setups, provider address, export)</summary>
+          <div className="mt-2"><div data-ns-slot="settings" /></div>
+        </details>
       </div>
     </div>
   );
@@ -62,12 +67,6 @@ export function AssistantDock({ title, intro, drawerOpen, setDrawerOpen, onRepla
     if (statusRef.current && !statusRef.current.textContent) statusRef.current.textContent = "Connecting the assistant…";
     bootAssistant();
   }, []);
-  useEffect(() => {
-    if (drawerOpen) {
-      const d = document.querySelector('[data-ns-slot="settings"] details');
-      if (d) d.open = true;
-    }
-  }, [drawerOpen]);
   return (
     <section id="assistant" aria-labelledby="assistant-heading" className="flex h-full min-h-0 flex-col bg-surface">
       <div className="flex-none border-b border-line px-4 pt-3 pb-2">
