@@ -36,6 +36,9 @@ function siteJs(greeting) {
   js = js.replace(/^import \{ App \} from "\.\/script\.js";\n/m, "");
   js = js.replace(/static GREETING = "[^"]*";/, `static GREETING = ${JSON.stringify(greeting)};`);
   js = js.replace(/static DIALOGS = \{[\s\S]*?\n  \};/, "static DIALOGS = {};");
+  // Extra providers (Gemini label, xAI Grok) must load before the runtime builds its panel.
+  js = js.replace('      const { boot } = await import("./runtime/index.js");', '      await import("./js/providers.js");\n      const { boot } = await import("./runtime/index.js");');
+  if (!js.includes("./js/providers.js")) throw new Error("site.js template changed: providers hook not added");
   if (js === before || /TODO: one or two plain|"<irreversible_action>": \{|from "\.\/script\.js"/.test(js)) throw new Error("site.js template changed; update make_sites.mjs");
   return js;
 }
@@ -118,6 +121,7 @@ function buildDesk(key, desk) {
   }
   cpSync(join(SKILL, "runtime"), join(out, "runtime"), { recursive: true });
   cpSync(join(ROOT, "sites/_shared/shell.js"), join(out, "js/shell.js"));
+  cpSync(join(ROOT, "sites/_shared/providers.js"), join(out, "js/providers.js"));
   const network = `${key}_desk`;
   const used = new Set([...desk.conditions, ...desk.unpublished].map((c) => c.source));
   const sources = Object.fromEntries(kase.sources.filter((s) => used.has(s.id)).map((s) => [s.id, { title: s.title, publisher: s.publisher, date: s.date, url: s.url }]));
@@ -169,6 +173,7 @@ function buildTable() {
   }
   cpSync(join(ROOT, "lib/quote-check.js"), join(out, "js/quote-check.js"));
   cpSync(join(ROOT, "sites/_shared/shell.js"), join(out, "js/shell.js"));
+  cpSync(join(ROOT, "sites/_shared/providers.js"), join(out, "js/providers.js"));
   cpSync(join(SKILL, "runtime"), join(out, "runtime"), { recursive: true });
   const desks = {};
   for (const [key, d] of Object.entries(kase.desks)) {
