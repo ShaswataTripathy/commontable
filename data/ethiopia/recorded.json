@@ -1,0 +1,13 @@
+[
+  {
+    "target": "p5",
+    "model": "Google Gemini · models/gemini-3.5-flash-lite",
+    "date": "2026-12-02",
+    "answers": [
+      { "party": "occ", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published conditions are available as of 2026-01-02." },
+      { "party": "bondholders", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the coupon or the VRI percentage payment and cap terms." },
+      { "party": "ministry", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the coupon or the exact haircut and VRI parameters." },
+      { "party": "imf", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the specific terms of the proposed restructuring." }
+    ]
+  }
+]

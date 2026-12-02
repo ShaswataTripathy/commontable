@@ -179,7 +179,7 @@ function PartyCard({ store, row }) {
             {row.condition_id && <span className="font-mono text-[11px] text-ink-2">{row.condition_id}</span>}
           </div>
           {row.reason && <p className="text-[13px] text-ink-2">{row.reason}</p>}
-          {row.check && <span className={`self-start rounded-sm border px-2 py-0.5 font-display text-xs font-semibold ${verified ? "border-pass/30 bg-pass-soft text-pass-ink" : row.check === "no rule cited" ? "border-line bg-wait-soft text-wait" : "border-fail/30 bg-fail-soft text-fail-ink"}`}>{verified ? `✓ ${row.check[0].toUpperCase()}${row.check.slice(1)}` : `✕ ${row.check}`}</span>}
+          {row.check && <span className={`self-start rounded-sm border px-2 py-0.5 font-display text-xs font-semibold ${verified ? "border-pass/30 bg-pass-soft text-pass-ink" : row.check === "no rule cited" ? "border-line bg-wait-soft text-wait" : "border-fail/30 bg-fail-soft text-fail-ink"}`}>{verified ? `✓ ${row.check[0].toUpperCase()}${row.check.slice(1)}` : row.check === "no rule cited" ? "— No rule cited" : `✕ ${row.check}`}</span>}
         </div>
       )}
       {p && (
