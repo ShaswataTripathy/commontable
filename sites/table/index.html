@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CommonTable · {{CASE_TITLE}}</title>
+  <meta name="description" content="CommonTable asks each party to a sovereign debt restructuring, on its own agentic site, whether a proposed term meets its published conditions, and a fixed-rule Arbiter puts the answers in one table.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/table.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <p class="unofficial" role="note">A learning tool built from public documents. Not affiliated with any government, creditor or the IMF. Not investment or legal advice.</p>
+  <header class="masthead">
+    <p class="kicker">CommonTable · open agentic web</p>
+    <h1>One table for every party's conditions</h1>
+    <p class="about">In a sovereign debt restructuring, the debtor, its official creditors, its bondholders and the IMF each set conditions, in different documents and at different times. Here each party has its own desk, an agentic site that quotes only what that party has published. CommonTable puts a term to every desk at once. A fixed-rule Arbiter checks every quote and fills one table. When a party has not published the rule that decides the term, the table says so instead of guessing.</p>
+    <p class="desks">Desks: {{DESK_LINKS}}</p>
+  </header>
+  <main>
+    <section aria-labelledby="case-heading">
+      <h2 id="case-heading">Case file: {{CASE_TITLE}}</h2>
+      <p>{{CASE_SUMMARY}} {{AS_OF_NOTE}}</p>
+      <ol id="timeline" class="timeline"></ol>
+      <form id="custom-form" class="custom">
+        <label for="custom-text">Or write your own term</label>
+        <input id="custom-text" name="text" maxlength="160" placeholder="e.g. 10% haircut, 7% coupon, no VRI">
+        <label for="custom-date">judged as of</label>
+        <input id="custom-date" name="date" type="date" value="2026-12-01">
+        <button type="submit">Put on the table</button>
+      </form>
+    </section>
+    <section id="table-box" aria-labelledby="table-heading" hidden>
+      <h2 id="table-heading">On the table</h2>
+      <h3 id="target-title"></h3>
+      <p id="target-short" class="pshort"></p>
+      <ul id="target-terms" class="terms"></ul>
+      <p id="arbiter" class="arbiter" role="status"></p>
+      <div class="scroll">
+        <table class="answers">
+          <thead><tr><th scope="col">Party</th><th scope="col">Desk's answer</th><th scope="col">Rule it quoted</th><th scope="col">Arbiter's check</th><th scope="col">What actually happened</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <button type="button" id="clear" class="quiet">Clear answers</button>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the table</h2>
+      <p>Ask it to put a proposal or your own term to every desk. Each desk runs in your browser on your own AI key, after you allow it on a card, and reads only its own party's published rules.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>How the Arbiter works: a desk's answer counts only if its quote appears word for word in the rule it cites, published by the proposal's date. Any conflict blocks the term; any desk that cannot decide leaves it open.</p>
+    <p>Network URL: <code>{{NETWORK_URL_HINT}}</code>. Source, data and tests: <a href="https://github.com/ShaswataTripathy/commontable">github.com/ShaswataTripathy/commontable</a>.</p>
+  </footer>
+</body>
+</html>

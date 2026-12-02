@@ -1,0 +1,7 @@
+build/
+node_modules/
+# Full copies of third-party documents stay local; case.json keeps short quotes and links.
+data/*/src/
+fresh/src/
+gate/src/
+__pycache__/

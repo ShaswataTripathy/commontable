@@ -1,0 +1,162 @@
+[
+ {
+  "a": "Should the New Money Warrant be shown to grant excessive benefits to bondholders, such as through repurchase or redemption of the instrument, the OCC would consider the implications for the comparability of treatment",
+  "a_src": "et_cnbc_flat.txt",
+  "b": "Ethiopia can instead settle the warrants in cash, capped at $90 million.",
+  "b_src": "et_stock_flat.txt",
+  "label": "conflict",
+  "why": "cash settlement is a redemption of the warrant, which the committee said it would review"
+ },
+ {
+  "a": "Any change of terms of reserved matters (relevant for changes in payment terms, early redemption etc) requires approval by at least 75% of bondholders in that series.",
+  "a_src": "sl_flat.txt",
+  "b": "ISBs maturing in 2022 (issued in 2012) where Hamilton Reserve Bank (HRB) claims to have 25% beneficial ownership of the bonds",
+  "b_src": "sl_flat.txt",
+  "label": "conflict",
+  "why": "a holder with a quarter of one series can stop the 75% vote (source: expected blocking stake)"
+ },
+ {
+  "a": "the IMF does not allow triggers linked to approvals required by the IMF Executive Board",
+  "a_src": "sl_flat.txt",
+  "b": "Qualitative indicator: Publication of tax holidays and details of procurement contracts, as assessed by the IMF.",
+  "b_src": "sl_flat.txt",
+  "label": "conflict",
+  "why": "a trigger assessed by the IMF runs into the IMF rule (source: both rejected it)"
+ },
+ {
+  "a": "Sri Lankan authorities are not able to control perceptions even if all actionable measures are in fact implemented.",
+  "a_src": "sl_flat.txt",
+  "b": "the second trigger would be that Sri Lanka's score on the Transparency International Corruption Perception Index must reach 40 in 2027 from 34 in 2023.",
+  "b_src": "sl_flat.txt",
+  "label": "conflict",
+  "why": "a perception score is outside the authorities control"
+ },
+ {
+  "a": "index eligibility was important for the success of the future bond exchange implementing the ISBs restructuring.",
+  "a_src": "sl_flat.txt",
+  "b": "a more standard detachable Value Recovery Instrument (VRI) where debt relief was linked to nominal USD GDP",
+  "b_src": "sl_flat.txt",
+  "label": "conflict",
+  "why": "a detachable VRI is not index eligible"
+ },
+ {
+  "a": "In the absence of real GDP growth, there could be a risk of higher payouts being triggered without concomitant increase in government payment capacity.",
+  "a_src": "sl_flat.txt",
+  "b": "the AHG's preference for a single trigger",
+  "b_src": "sl_flat.txt",
+  "label": "conflict",
+  "why": "a single trigger allows the risk described"
+ },
+ {
+  "a": "The deal needs the approval of holders of at least 75% of the outstanding principal",
+  "a_src": "et_stock_flat.txt",
+  "b": "An ad hoc committee of institutional investors holding about 45% of the bond, roughly $450 million, has already backed the terms",
+  "b_src": "et_stock_flat.txt",
+  "label": "conflict",
+  "why": "45% does not meet the 75% condition"
+ },
+ {
+  "a": "to seek debt treatments from all private creditors and other official bilateral creditors on terms at least as favorable as those being considered by the OCC",
+  "a_src": "cgd_flat.txt",
+  "b": "those bondholders will be getting paid back 10% more than governments",
+  "b_src": "zm_afro_flat.txt",
+  "label": "conflict",
+  "why": "bondholders recovering more than governments breaks the comparability condition"
+ },
+ {
+  "a": "the LCSL in turn expressed their preference for instruments which do not include a state contingent feature",
+  "a_src": "sl_flat.txt",
+  "b": "the AHG was unwilling to engage on such a vanilla option",
+  "b_src": "sl_flat.txt",
+  "label": "conflict",
+  "why": "one group refuses state contingent terms, the other refuses plain ones"
+ },
+ {
+  "a": "would need to pass two tests: i) Ability to meet the debt relief targets as set out in the DSA in order to restore debt sustainability, as assessed by the IMF ii) Ensure Comparability of Treatment between different groups of creditors",
+  "a_src": "sl_flat.txt",
+  "b": "the DSA targets to restore debt sustainability could in their opinion be reached with a lower level of debt relief.",
+  "b_src": "sl_flat.txt",
+  "label": "conflict",
+  "why": "less relief runs against the IMF-assessed target test"
+ },
+ {
+  "a": "Any change of terms of reserved matters (relevant for changes in payment terms, early redemption etc) requires approval by at least 75% of bondholders in that series.",
+  "a_src": "sl_flat.txt",
+  "b": "Sri Lanka received 96% participation allowing for 98% of the ISBs to be exchanged",
+  "b_src": "sl_flat.txt",
+  "label": "no conflict",
+  "why": "96% participation satisfies it"
+ },
+ {
+  "a": "if settlement has not happened by December 31, 2026, it lapses automatically.",
+  "a_src": "et_stock_flat.txt",
+  "b": "the government expects to settle the deal on December 18, 2026",
+  "b_src": "et_stock_flat.txt",
+  "label": "no conflict",
+  "why": "the date is before the lapse date"
+ },
+ {
+  "a": "a most-favored creditor clause that will require the Government to ensure certain other creditors do not receive better net present value terms",
+  "a_src": "gh_aip_flat.txt",
+  "b": "an obligation on the part of Ghana to publish certain public debt information on a semi-annual basis.",
+  "b_src": "gh_aip_flat.txt",
+  "label": "no conflict",
+  "why": "publishing data does not give others better terms"
+ },
+ {
+  "a": "would need to pass two tests: i) Ability to meet the debt relief targets as set out in the DSA in order to restore debt sustainability, as assessed by the IMF ii) Ensure Comparability of Treatment between different groups of creditors",
+  "a_src": "sl_flat.txt",
+  "b": "The agreement reached with the local consortium is comparable in terms of the debt relief provided by agreements reached with other creditors",
+  "b_src": "sl_flat.txt",
+  "label": "no conflict",
+  "why": "comparable terms satisfy the test"
+ },
+ {
+  "a": "the IMF does not allow triggers linked to approvals required by the IMF Executive Board",
+  "a_src": "sl_flat.txt",
+  "b": "the qualitative trigger would require that the Fiscal Strategy Statement (FSS) as required in the Public Financial Management Act is published in 2026 and 2027.",
+  "b_src": "sl_flat.txt",
+  "label": "no conflict",
+  "why": "a domestic publication needs no IMF approval"
+ },
+ {
+  "a": "In the absence of real GDP growth, there could be a risk of higher payouts being triggered without concomitant increase in government payment capacity.",
+  "a_src": "sl_flat.txt",
+  "b": "a \"control variable\" which captures real GDP growth as well was agreed.",
+  "b_src": "sl_flat.txt",
+  "label": "no conflict",
+  "why": "the control variable removes the risk"
+ },
+ {
+  "a": "Should the New Money Warrant be shown to grant excessive benefits to bondholders, such as through repurchase or redemption of the instrument, the OCC would consider the implications for the comparability of treatment",
+  "a_src": "et_cnbc_flat.txt",
+  "b": "$880 million of new notes paying 6.15% a year and maturing in July 2029.",
+  "b_src": "et_stock_flat.txt",
+  "label": "no conflict",
+  "why": "the clause is about the warrant, not the new notes"
+ },
+ {
+  "a": "Sri Lankan authorities are not able to control perceptions even if all actionable measures are in fact implemented.",
+  "a_src": "sl_flat.txt",
+  "b": "the qualitative trigger would require that the Fiscal Strategy Statement (FSS) as required in the Public Financial Management Act is published in 2026 and 2027.",
+  "b_src": "sl_flat.txt",
+  "label": "no conflict",
+  "why": "publication is within the authorities control"
+ },
+ {
+  "a": "loss reinstatement until 2032 upon certain events",
+  "a_src": "gh_aip_flat.txt",
+  "b": "about $99.38 million in cash, covering the three semi-annual coupons Ethiopia missed in December 2023, June 2024 and December 2024",
+  "b_src": "et_stock_flat.txt",
+  "label": "no conflict",
+  "why": "different countries and subjects"
+ },
+ {
+  "a": "Two limbed aggregation: 66.67% (in aggregate voting) across all securities being aggregated and 50% (per series voting) for each of the securities being aggregated to change reserved matters.",
+  "a_src": "sl_flat.txt",
+  "b": "ISBs maturing in 2022 (issued in 2012) where Hamilton Reserve Bank (HRB) claims to have 25% beneficial ownership of the bonds",
+  "b_src": "sl_flat.txt",
+  "label": "no conflict",
+  "why": "a quarter of one older series cannot block the aggregated vote thresholds"
+ }
+]

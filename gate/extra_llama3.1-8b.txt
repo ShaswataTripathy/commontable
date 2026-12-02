@@ -1,0 +1,25 @@
+0 want conflict | model no conflict WRONG | kw conflict | calc no conflict | quotes ok | Passage B describes a settlement option, while Passage A describes a condition for granting benefits.
+1 want conflict | model conflict  | kw no conflict | calc no conflict | quotes BAD | HRB's claim of 25% beneficial ownership exceeds the 75% threshold
+2 want conflict | model conflict  | kw no conflict | calc no conflict | quotes ok | Passage A prohibits triggers linked to IMF approvals, while Passage B involves IMF assessment
+3 want conflict | model conflict  | kw no conflict | calc no conflict | quotes ok | Passage B describes a condition that Passage A states is unachievable.
+4 want conflict | model conflict  | kw no conflict | calc no conflict | quotes ok | Passage B links debt relief to nominal USD GDP, while Passage A focuses on index eligibility.
+5 want conflict | model no conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage B describes a preference, not a condition
+6 want conflict | model conflict  | kw no conflict | calc no conflict | quotes ok | B's 45% is below A's 75% requirement
+7 want conflict | model conflict  | kw no conflict | calc no conflict | quotes ok | Passage B offers more favorable terms than Passage A
+8 want conflict | model conflict  | kw no conflict | calc no conflict | quotes ok | Passage B describes a position that Passage A is against
+9 want conflict | model conflict  | kw no conflict | calc no conflict | quotes ok | Passage B suggests a lower level of debt relief, which contradicts Passage A's requirement for meeting debt re
+10 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage B describes a participation rate, which is not relevant to Passage A's condition.
+11 want no conflict | model conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage B's date is later than Passage A's date
+12 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage B requires publication of debt information, which doesn't affect creditor terms.
+13 want no conflict | model conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage B does not guarantee debt relief targets
+14 want no conflict | model conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage B describes a specific publication requirement, while Passage A prohibits triggers linked to IMF appro
+15 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage B introduces a variable that captures real GDP growth
+16 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage B describes a specific financial transaction, while Passage A is a condition for a broader financial i
+17 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage B describes a specific requirement for publication, while Passage A mentions controlling perceptions
+18 want no conflict | model conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage B describes a payment, which could break the condition in Passage A
+19 want no conflict | model conflict WRONG | kw no conflict | calc no conflict | quotes BAD | Passage B describes a specific case where HRB claims 25% beneficial ownership, but Passage A requires 50% bene
+model       65%
+keywords    55%
+calculator  50%
+majority 50% | best baseline 55% | quotes not verbatim 2
+FAIL

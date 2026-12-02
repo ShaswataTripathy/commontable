@@ -1,0 +1,15 @@
+keywords 33% | calculator 50% | majority 50% | best 50%
+0 want conflict | no conflict WRONG | quotes ok | B gives a payment formula with no comparison to OCC terms, so it does not show a comparability breac
+1 want conflict | conflict  | quotes ok | A fixes a 10% haircut while B applies a 16% haircut, so B does not match A's position.
+2 want conflict | conflict  | quotes ok | A sets 4.75% then 2.0% of Additional Exports, while B sets only 1.5% with a cap, so B falls below A.
+3 want conflict | conflict  | quotes ok | A says the AIP included a value recovery instrument, while B's revised proposal omits a VRI.
+4 want conflict | conflict  | quotes ok | A concerns consistency with the IMF-Supported Program baseline, but B calibrates to a different alte
+5 want conflict | no conflict WRONG | quotes BAD | B offers more relief than the OCC, which satisfies comparability rather than breaching it.
+6 want no conflict | no conflict  | quotes ok | B describes bond terms with no OCC comparison, so no breach of comparability is shown.
+7 want no conflict | no conflict  | quotes ok | B describes a warrant for a future bond, which is a different matter from the comparability principl
+8 want no conflict | no conflict  | quotes ok | B states a haircut figure and does not contradict the IMF staff assessment in A.
+9 want no conflict | no conflict  | quotes ok | B describes relief offered under the AIP and does not breach any IMF threshold stated in A.
+10 want no conflict | no conflict  | quotes ok | B adds more debt reduction and NPV relief, so it goes beyond rather than against comparability.
+11 want no conflict | no conflict  | quotes ok | B gives bond tenor terms and does not conflict with the need for IMF and OCC non-objection.
+strong model: 83% (10/12), bad quotes 1
+FRESH FAIL

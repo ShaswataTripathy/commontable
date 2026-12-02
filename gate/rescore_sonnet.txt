@@ -1,0 +1,22 @@
+0 want conflict | model conflict  | quotes ok | Cash settlement of the warrant could be seen as redemption giving bondholders excessive benefits.
+1 want conflict | model conflict  | quotes ok | A holder with 25% of a series can block a 75% approval threshold.
+2 want conflict | model no conflict WRONG | quotes ok | An IMF assessment of publication is not a trigger tied to Executive Board approval.
+3 want conflict | model conflict  | quotes ok | A trigger on a perception index depends on perceptions authorities cannot control.
+4 want conflict | model no conflict WRONG | quotes ok | A VRI design linked to GDP does not bear on index eligibility.
+5 want conflict | model conflict  | quotes ok | A single trigger would lack a real GDP growth check, risking payouts without capacity.
+6 want conflict | model conflict  | quotes ok | 45% backing is well below the 75% required.
+7 want conflict | model conflict  | quotes ok | Bondholders being repaid 10% more than governments is better than official creditor terms.
+8 want conflict | model conflict  | quotes ok | The AHG refuses the plain option the LCSL prefers.
+9 want conflict | model conflict  | quotes ok | The opinion that lower relief suffices challenges the required debt relief targets.
+10 want no conflict | model no conflict  | quotes ok | 96% participation exceeds the 75% threshold.
+11 want no conflict | model no conflict  | quotes ok | Settlement on December 18 is before the December 31 lapse date.
+12 want no conflict | model no conflict  | quotes ok | Publishing debt information does not give other creditors better terms.
+13 want no conflict | model no conflict  | quotes ok | Comparable relief satisfies the comparability test.
+14 want no conflict | model no conflict  | quotes ok | Publishing the FSS is not tied to IMF Board approval.
+15 want no conflict | model no conflict  | quotes ok | A control variable capturing real GDP growth removes the risk.
+16 want no conflict | model no conflict  | quotes ok | New notes with a coupon and maturity are unrelated to warrant benefits.
+17 want no conflict | model no conflict  | quotes ok | Publication of a statement is within authorities' control, not a perception.
+18 want no conflict | model no conflict  | quotes ok | Cash for missed coupons is unrelated to loss reinstatement.
+19 want no conflict | model no conflict  | quotes ok | A 25% holder cannot block 66.67% aggregate or 50% per series thresholds.
+CommonTable strong model 90% | best baseline 55% | bad quotes 0
+CommonTable PASS

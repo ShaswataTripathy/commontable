@@ -1,0 +1,22 @@
+[
+ {
+  "a": "The offer needs holders of two thirds of the notes to agree.",
+  "b": "Holders of 80% of the notes have agreed.",
+  "label": "no conflict"
+ },
+ {
+  "a": "The bank may ask for equal terms if any other lender is repaid early.",
+  "b": "The borrower will repay the supplier loan early in March.",
+  "label": "conflict"
+ },
+ {
+  "a": "The refund must be paid by 1 June.",
+  "b": "The refund is scheduled for 20 July.",
+  "label": "conflict"
+ },
+ {
+  "a": "The lender must be told of any change to the interest rate.",
+  "b": "The borrower will move its office.",
+  "label": "no conflict"
+ }
+]

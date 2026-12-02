@@ -1,0 +1,14 @@
+keywords 33% | calculator 50% | majority 50% | best 50%
+0 want conflict | no conflict WRONG | quotes ok | Passage A concerns debt treatment fairness; Passage B is a payment schedule.
+1 want conflict | no conflict WRONG | quotes ok | Passage A specifies a 10% haircut on $1,000M, yielding $900M; Passage B’s $840M bond + $132.5M PDIs 
+2 want conflict | conflict  | quotes ok | Passage B caps payments at $30M, which may be exceeded by Passage A’s annual payments.
+3 want conflict | conflict  | quotes ok | Passage A requires a VRI; Passage B excludes it — direct contradiction.
+4 want conflict | conflict  | quotes BAD | Passage A references IMF program parameters; Passage B uses a different baseline.
+5 want conflict | no conflict WRONG | quotes BAD | Passage A refers to comparability of treatment provisions, while Passage B describes debt relief amo
+6 want no conflict | no conflict  | quotes ok | Passage A ensures fair treatment among creditors; Passage B details repayment terms without violatin
+7 want no conflict | no conflict  | quotes ok | Passage A concerns debt treatment fairness; Passage B is about a future bond issuance.
+8 want no conflict | no conflict  | quotes BAD | Passage A refers to IMF program parameters; Passage B is a debt haircut percentage.
+9 want no conflict | no conflict  | quotes ok | Passage A refers to IMF constraints; Passage B describes bondholder concessions — unrelated conditio
+10 want no conflict | conflict WRONG | quotes ok | Passage B describes enhanced terms that may contradict Passage A’s comparability condition.
+11 want no conflict | no conflict  | quotes ok | Passage A refers to IMF/OCC non-objection; Passage B describes payment terms — unrelated topics.
+qwen3-vl:4b (reported only): 67% (8/12), bad quotes 3

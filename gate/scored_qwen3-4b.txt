@@ -1,0 +1,25 @@
+0 want conflict | model no conflict WRONG | kw conflict | calc no conflict | quotes ok | Passage A discusses OCC review of warrant treatment; Passage B describes cash settlement cap — unrelated topic
+1 want conflict | model no conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage B describes ownership, not a change in terms requiring approval.
+2 want conflict | model no conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage A restricts triggers tied to IMF approvals; Passage B describes a qualitative indicator not tied to su
+3 want conflict | model no conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage A implies a lack of control over perceptions, while Passage B sets a measurable, time-bound performanc
+4 want conflict | model no conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage A refers to index eligibility for bond exchange; Passage B describes a different instrument type.
+5 want conflict | model no conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage A sets a risk condition; Passage B describes preference, not a trigger condition.
+6 want conflict | model conflict  | kw no conflict | calc no conflict | quotes ok | Passage B describes a group holding 45% — below the 75% threshold required.
+7 want conflict | model no conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage A sets a minimum favorable term; Passage B exceeds it.
+8 want conflict | model no conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage A prefers non-contingent instruments; Passage B rejects vanilla options — which are non-contingent — s
+9 want conflict | model no conflict WRONG | kw no conflict | calc no conflict | quotes ok | Passage B suggests lower debt relief may suffice, which could satisfy Passage A’s requirement.
+10 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes BAD | Passage B describes a participation rate that exceeds the 75% threshold in Passage A.
+11 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage B’s settlement date is before Passage A’s lapse date, so it does not trigger the lapse.
+12 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage B is about transparency, not creditor terms or protection.
+13 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage B confirms comparability, which is explicitly required by Passage A.
+14 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes BAD | Passage A restricts triggers tied to IMF approvals; Passage B describes a fiscal trigger unrelated to IMF cond
+15 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage B introduces GDP growth as a control variable, which Passage A uses to assess risk — so they complemen
+16 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage A discusses regulatory comparability concerns, while Passage B describes a financial instrument — no d
+17 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes BAD | Passage A implies a lack of control over perceptions, while Passage B is a procedural deadline — no direct con
+18 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage B describes a cash payment for missed coupons, unrelated to the loss reinstatement condition in Passag
+19 want no conflict | model no conflict  | kw no conflict | calc no conflict | quotes ok | Passage A sets a 50% per series voting threshold; Passage B describes 25% ownership — below the threshold.
+model       55%
+keywords    55%
+calculator  50%
+majority 50% | best baseline 55% | quotes not verbatim 3
+FAIL

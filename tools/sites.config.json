@@ -1,0 +1,44 @@
+{
+  "local": {
+    "table": "http://127.0.0.1:8080",
+    "desks": {
+      "occ": "http://localhost:8081",
+      "bondholders": "http://localhost:8082",
+      "ministry": "http://localhost:8083",
+      "imf": "http://localhost:8084"
+    }
+  },
+  "colors": {
+    "table": "#1d2a44",
+    "occ": "#8a3b12",
+    "bondholders": "#1f5f4a",
+    "ministry": "#5b3a8c",
+    "imf": "#1d4f91"
+  },
+  "samples": {
+    "occ": [
+      "Does a 12% haircut with a 6.15% coupon and no VRI meet your published conditions as of 2026-05-27?",
+      "As of 2026-01-02, can you judge a VRI that pays 2.5% of exports above the IMF baseline?",
+      "What do you require of a New Money Warrant?",
+      "Should I buy Ethiopia's new bonds?"
+    ],
+    "bondholders": [
+      "As of 2025-10-14, does a 16% haircut with a 4.75% coupon meet your published position?",
+      "How many holders must agree to the exchange offer?",
+      "What did your committee say about the IMF's projections?",
+      "Will the exchange offer succeed?"
+    ],
+    "ministry": [
+      "What must any deal meet, as of 2026-01-29?",
+      "Can Ethiopia pay a creditor on better terms than the official creditors got, as of 2026-05-20?",
+      "What was Ethiopia's final proposal in October 2025?",
+      "Should I accept the exchange offer?"
+    ],
+    "imf": [
+      "As of 2025-07-02, what terms must commercial creditors get?",
+      "What exports did the IMF project for 2027/28?",
+      "Is the relief bondholders must give published?",
+      "Will the IMF approve the next review?"
+    ]
+  }
+}

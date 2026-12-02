@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{SHORT}} desk · CommonTable</title>
+  <meta name="description" content="Unofficial desk: the {{PARTY}}'s published conditions in {{CASE_TITLE}}, quoted from public documents.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/desk.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <p class="unofficial" role="note">Unofficial. Built by CommonTable from public documents. Not affiliated with, and not speaking for, the {{PARTY}}. Not advice.</p>
+  <header class="masthead">
+    <p class="kicker"><a href="{{TABLE_URL}}">CommonTable</a> · party desk</p>
+    <h1>{{SHORT}} desk</h1>
+    <p class="case">{{CASE_TITLE}}</p>
+    <p class="about">{{ABOUT}}</p>
+  </header>
+  <main>
+    <section aria-labelledby="published-heading">
+      <h2 id="published-heading">Published conditions</h2>
+      <form id="asof-form" class="asof">
+        <label for="asof">Show what was public on</label>
+        <input id="asof" name="asof" type="date">
+        <button type="submit">Show</button>
+        <button type="button" id="asof-clear" class="quiet">All dates</button>
+      </form>
+      <ol id="conditions" class="conditions"></ol>
+      <p id="later" class="later"></p>
+    </section>
+    <section aria-labelledby="unpublished-heading">
+      <h2 id="unpublished-heading">Not published</h2>
+      <p>Rules we know exist but could not find in any public document. A desk cannot check a term against these, so it answers "can't decide".</p>
+      <ol id="unpublished" class="conditions unpublished"></ol>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the {{SHORT}} desk</h2>
+      <p>Describe a proposed term and its date. The desk checks it against what this party had published by then and quotes the exact rule, or says the rule is not public.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Network URL for other agent sites: <code>{{NETWORK_URL_HINT}}</code>. Conditions as data: <a href="conditions.json">conditions.json</a>.</p>
+    <p>Quotes are copied from the linked documents and checked by script. If one is wrong, it is our mistake, not the party's.</p>
+  </footer>
+</body>
+</html>
