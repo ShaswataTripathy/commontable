@@ -227,6 +227,7 @@ export function Workbench({ store, onAsk }) {
       <ArbiterBanner store={store} />
       <div>
         <div className="mb-2 flex items-baseline justify-between"><Kicker>Four party desk results</Kicker><span className="text-xs text-ink-2">Each quote checked by plain code</span></div>
+        <p className="mb-2 text-xs text-ink-2">Each verdict and reason is written by an AI model. The Arbiter checks that the quote is real and was published in time, not that the reading is right.</p>
         <div id="seats" className="grid gap-3 lg:grid-cols-2">{store.rows().map((r) => <PartyCard key={r.party} store={store} row={r} />)}</div>
       </div>
       <Receipt store={store} />

@@ -77,6 +77,7 @@ export function AssistantDock({ title, intro, onReplay, canReplay }) {
           <button type="button" onClick={() => document.querySelector("#ns-devtoggle")?.click()} title="Show what each agent and tool did" className="rounded-sm border border-line px-2 py-0.5 font-mono text-[11px] text-ink-2 hover:bg-surface-2">Trace</button>
         </div>
         <StatusLine />
+        <p className="mt-0.5 text-[11px] leading-4 text-ink-2">Answers are written by an AI model and can be wrong. Check the quoted source.</p>
       </div>
       {status === "needs-key" && (
         <div className="mx-3 mt-3 flex-none rounded-lg border border-accent/30 bg-accent-soft/60 p-3">
