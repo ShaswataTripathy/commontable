@@ -151,6 +151,7 @@ test("an answer counts only if the desk really gave it in this run", () => {
   assert.equal(Arbiter.checkRelay({ verdict: "no conflict", condition_id: "occ-vri" }, reply).ok, false);
   assert.equal(Arbiter.checkRelay({ verdict: "conflict", condition_id: "occ-principle" }, reply).ok, false);
   assert.equal(Arbiter.checkRelay({ verdict: "no conflict", condition_id: "occ-vri" }, null).check, "no reply from this desk was seen in this run");
+  assert.equal(Arbiter.checkRelay({ verdict: "conflict" }, Arbiter.parseReply("I looked at the rules and think it is fine.")).ok, false, "a reply with no verdict counts for nothing");
   const none = Arbiter.parseReply("Verdict: CANNOT DECIDE\nCondition: none\nQuote: none");
   assert.equal(Arbiter.checkRelay({ verdict: "cannot decide", condition_id: "none" }, none).ok, true);
 });

@@ -32,7 +32,7 @@ export class App {
       trace.addEventListener("event", ({ detail: ev }) => {
         if (ev.kind !== "remote_call" || ev.phase !== "end" || ev.status === "error") return;
         const party = byHost[ev.peerOrigin];
-        if (party) this.deskReplies[party] = Arbiter.parseReply(ev.responsePreview);
+        if (party) this.deskReplies[party] = Arbiter.parseReply(ev.responseText ?? ev.responsePreview);
       });
       return true;
     };

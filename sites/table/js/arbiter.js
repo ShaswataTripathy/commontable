@@ -73,7 +73,7 @@ export class Arbiter {
   static checkRelay(answer, reply) {
     const verdict = String(answer.verdict || "").toLowerCase();
     if (!reply) return { ok: false, check: "no reply from this desk was seen in this run" };
-    if (!reply.verdict) return { ok: true };
+    if (!reply.verdict) return { ok: false, check: "the desk's reply has no readable verdict" };
     const cid = String(answer.condition_id || "").trim();
     const blank = /^(none|n\/?a|null|-|—)?$/i;
     if (reply.verdict !== verdict || (reply.condition_id || "") !== (blank.test(cid) ? "" : cid)) {

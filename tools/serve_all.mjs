@@ -26,6 +26,11 @@ function serve(dir, url) {
       const headers = { "Content-Type": TYPES[extname(file)] || "application/octet-stream", "Cache-Control": "no-store" };
       if (PUBLIC.test(path)) headers["Access-Control-Allow-Origin"] = "*";
       if (path === "/runtime/sandbox-worker.js") headers["Content-Security-Policy"] = "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'";
+      // HTML pages get the CSP the build wrote for static hosts.
+      if (extname(file) === ".html") {
+        const csp = (await readFile(join(dir, "_headers"), "utf8").catch(() => "")).match(/\n\/\n  Content-Security-Policy: (.+)/);
+        if (csp) Object.assign(headers, { "Content-Security-Policy": csp[1], "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" });
+      }
       res.writeHead(200, headers).end(body);
     } catch {
       res.writeHead(404, { "Content-Type": "text/plain" }).end("Not found");

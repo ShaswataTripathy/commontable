@@ -181,6 +181,11 @@ function buildTable() {
   const engine = readFileSync(enginePath, "utf8");
   if (!engine.includes("deadline: Date.now() + 90_000")) throw new Error("runtime deadline line changed; update make_sites.mjs");
   writeFileSync(enginePath, engine.replace("deadline: Date.now() + 90_000", "deadline: Date.now() + 240_000"));
+  // Keep each desk's full reply in the trace, so the page can check relayed answers against it.
+  const preview = "responsePreview: result.text.slice(0, 300),";
+  const patched = readFileSync(enginePath, "utf8");
+  if (!patched.includes(preview)) throw new Error("runtime remote_call line changed; update make_sites.mjs");
+  writeFileSync(enginePath, patched.replace(preview, `${preview} responseText: result.text,`));
   const runnerPath = join(out, "runtime/runner.js");
   writeFileSync(runnerPath, readFileSync(runnerPath, "utf8").replace("the 90-second query deadline", "the 4-minute query deadline"));
   const desks = {};
@@ -270,4 +275,16 @@ const headers = [
   ...PUBLIC_FILES.map((p) => `${p}\n  Access-Control-Allow-Origin: *\n`),
   "/runtime/sandbox-worker.js\n  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'\n",
 ].join("\n");
-for (const dir of ["table", ...Object.keys(kase.desks).map((k) => `desk-${k}`)]) writeFileSync(join(OUT, dir, "_headers"), headers);
+// Pages get a CSP: code, styles and fonts only from this origin; model calls to any https address
+// (the visitor may name their own provider); frames only for this site's own allowed peers.
+const csp = (peers) => [
+  "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'",
+  "connect-src 'self' https: http://localhost:* http://127.0.0.1:*", `frame-src 'self' ${peers.join(" ")}`.trim(), "worker-src 'self'",
+  "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+].join("; ");
+const PAGES = ["/", "/index.html", "/workbench", "/workbench.html", "/about", "/about.html", "/settings", "/settings.html", "/bridge/action-bridge", "/bridge/action-bridge.html"];
+for (const dir of ["table", ...Object.keys(kase.desks).map((k) => `desk-${k}`)]) {
+  const peers = JSON.parse(readFileSync(join(OUT, dir, "agent-manifest.json"), "utf8")).allowed_peers || [];
+  const pageRules = PAGES.map((p) => `${p}\n  Content-Security-Policy: ${csp(peers)}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
+  writeFileSync(join(OUT, dir, "_headers"), [headers, ...pageRules].join("\n"));
+}
