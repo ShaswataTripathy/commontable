@@ -121,3 +121,10 @@ test("site actions register, with the manifest's tool names, on both kinds of si
   assert.equal(shared[0].effect, "read");
   assert.deepEqual(shared[0].callerOrigins, ["*"]);
 });
+
+test("a placeholder rule id like none counts as no rule cited", () => {
+  const r = Arbiter.checkAnswer({ verdict: "cannot decide", condition_id: "none", quote: "none", reason: "x" }, { conditions: [], unpublished: [] }, "2026-06-29");
+  assert.equal(r.verdict, "cannot decide");
+  assert.equal(r.check, "no rule cited");
+  assert.equal(r.condition_id, "");
+});

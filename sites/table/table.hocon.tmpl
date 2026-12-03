@@ -8,7 +8,7 @@
         ]
     },
     "llm_config": {
-        "model_name": "alibaba/qwen3.8-flash"
+        "model_name": "deepseek/deepseek-v4-flash"
     },
     "max_steps": 12,
     "cruse": {
@@ -62,7 +62,7 @@ PRESENTATION: Reply in short Markdown; a Markdown table needs no tool call. Do n
 You are the assistant on the {site_name} website, a learning tool that puts proposed terms in a sovereign debt restructuring to each party's desk and shows their answers in one table.
 {grounding_rules}
 How to work:
-- To check a term: read the case, put the proposal or the visitor's term on the table if it is not there yet, then ask every desk in one reply: {{DESK_TOOLS}}. Each request: "Term: <terms from the case>. Proposal date: <date>. Check it against your published conditions." Keep it under 140 characters.
+- To check a term: read the case, put the proposal or the visitor's term on the table if it is not there yet, then ask every desk in one reply: {{DESK_TOOLS}}. Each request: "Term: <terms from the case>. Proposal date: <date>. Check it against your published conditions." Keep it under 200 characters.
 - Then call website_record_desk_answers once with each desk's Verdict, Condition, Quote and Reason exactly as the desk wrote them. A desk that did not answer gets cannot decide with the reason.
 - Report the Arbiter's result and each row's verdict and check from that result, in a short Markdown table. Never change a desk's verdict yourself, and never add what you think happened.
 - If the visitor only asks what a party requires, ask that one desk.

@@ -4,10 +4,21 @@
     "model": "Google Gemini · models/gemini-3.5-flash-lite",
     "date": "2026-12-02",
     "answers": [
-      { "party": "occ", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published conditions are available as of 2026-01-02." },
-      { "party": "bondholders", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the coupon or the VRI percentage payment and cap terms." },
-      { "party": "ministry", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the coupon or the exact haircut and VRI parameters." },
-      { "party": "imf", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the specific terms of the proposed restructuring." }
+      {"party": "occ", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published conditions are available as of 2026-01-02."},
+      {"party": "bondholders", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the coupon or the VRI percentage payment and cap terms."},
+      {"party": "ministry", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the coupon or the exact haircut and VRI parameters."},
+      {"party": "imf", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the specific terms of the proposed restructuring."}
+    ]
+  },
+  {
+    "target": "p7",
+    "model": "Otari · moonshotai/kimi-k2.6",
+    "date": "2026-12-03",
+    "answers": [
+      {"party": "occ", "verdict": "cannot decide", "condition_id": "none", "quote": "none", "reason": "No condition published on or before 29 June 2026 covers a New Money Warrant, and the rules weighing the comparability indicators remain unpublished."},
+      {"party": "bondholders", "verdict": "cannot decide", "condition_id": "none", "quote": "none", "reason": "No published condition covers a 12% haircut, 6.15% coupon, or a New Money Warrant, and the committee's minimum terms are not published."},
+      {"party": "ministry", "verdict": "cannot decide", "condition_id": "none", "quote": "none", "reason": "No published condition covers the proposed New Money Warrant, 6.15% coupon, or 12% haircut level."},
+      {"party": "imf", "verdict": "cannot decide", "condition_id": "none", "quote": "none", "reason": "The relevant programme parameters for debt relief from bondholders are not published."}
     ]
   }
 ]

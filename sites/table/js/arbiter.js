@@ -11,6 +11,9 @@ export const VERDICTS = ["conflict", "no conflict", "cannot decide"];
 export class Arbiter {
   // answer: {verdict, condition_id, quote, reason}; conditions: the desk's published file.
   static checkAnswer(answer, conditions, asOf) {
+    // Models often write "none" or "n/a" for "no rule cited".
+    const blank = (v) => (/^(none|n\/?a|null|-|—)?$/i.test(String(v ?? "").trim()) ? "" : v);
+    answer = { ...answer, condition_id: blank(answer.condition_id), quote: blank(answer.quote) };
     const verdict = String(answer.verdict || "").toLowerCase();
     const base = { verdict, condition_id: answer.condition_id || "", quote: answer.quote || "", reason: answer.reason || "" };
     if (!VERDICTS.includes(verdict)) {

@@ -9,7 +9,7 @@ import { loadModule } from "./core.js";
 const OTHER = "Other (OpenAI-compatible)";
 const CUSTOM = "__custom__";
 const MODELS = {
-  Otari: [["alibaba/qwen3.8-flash", "recommended"]],
+  Otari: [["deepseek/deepseek-v4-flash", "recommended"], ["alibaba/qwen3.8-27b", "alternative"]],
   "Google Gemini (AI Studio)": [["models/gemini-3.8-flash", "recommended"], ["models/gemini-4-carbon", "most capable"], ["models/gemini-3.5-flash-lite", "cheapest"]],
   Groq: [["openai/gpt-oss-120b", "recommended"], ["openai/gpt-oss-20b", "faster"]],
   OpenRouter: [["google/gemma-4-31b-it:free", "free"]],

@@ -17,3 +17,10 @@ if (!API_KEY_PROVIDERS.some((p) => p.router === "https://api.x.ai/v1")) {
     accessNote: "Billing may be required",
   });
 }
+
+// Otari's default (qwen3.8-flash) returns 502 for streamed requests with tools (3 Dec 2026);
+// deepseek-v4-flash works and costs about the same.
+import { OtariConnect } from "../runtime/otari-connect.js";
+const OTARI_MODEL = "deepseek/deepseek-v4-flash";
+OtariConnect.MODEL = OTARI_MODEL;
+for (const p of API_KEY_PROVIDERS) if (p.router?.includes("otari.ai")) p.model = OTARI_MODEL;

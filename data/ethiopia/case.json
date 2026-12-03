@@ -147,6 +147,13 @@
           "source": "imf_2026_01_16",
           "text": "including the recent completion of the signing of the Official Creditor Committee Memorandum of Understanding",
           "note": "The Memorandum of Understanding that sets the official creditors' terms has been signed but not published."
+        },
+        {
+          "id": "occ-weighting",
+          "topic": "how the comparability indicators are weighed",
+          "source": "mof_2026_05_27",
+          "text": "Comparability of Treatment indicators Δ NPV Δ Duration Δ DS over program period",
+          "note": "Three indicators are published side by side, but not how they are weighed against each other, or whether falling short on one can be made up on another."
         }
       ]
     },
@@ -362,11 +369,15 @@
       "date": "2026-05-27",
       "by": "Ethiopia",
       "title": "Revised proposal without a VRI",
-      "short": "12% haircut, 6.15% coupon, no VRI",
+      "short": "12% haircut, 6.15% coupon, no VRI, NPV relief 10.0%, duration +3.3 yrs, debt service -48.5%",
       "terms": [
         {
           "source": "mof_2026_05_27",
           "text": "USD 880m (12% haircut)"
+        },
+        {
+          "source": "mof_2026_05_27",
+          "text": "Proposed Terms -10.0% 3.3 -48.5%"
         },
         {
           "source": "mof_2026_05_27",
