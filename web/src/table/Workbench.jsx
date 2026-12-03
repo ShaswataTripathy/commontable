@@ -169,7 +169,7 @@ function PartyCard({ store, row }) {
         </div>
         <StatusBadge state={st} />
       </div>
-      {row.claimed && <p className="rounded-sm bg-open-soft px-2 py-1 text-xs text-open-ink">The desk said &ldquo;{row.claimed}&rdquo;, but the Arbiter could not verify it.</p>}
+      {row.claimed && <p className="rounded-sm bg-open-soft px-2 py-1 text-xs text-open-ink">The desk said &ldquo;{row.claimed}&rdquo;, but the Arbiter did not accept it.</p>}
       {row.verdict === "no answer" ? (
         <p className="text-[13px] text-ink-2 italic">{store.asking ? "Waiting for this desk's answer…" : "Not asked yet."}</p>
       ) : (

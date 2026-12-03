@@ -128,3 +128,15 @@ test("a placeholder rule id like none counts as no rule cited", () => {
   assert.equal(r.check, "no rule cited");
   assert.equal(r.condition_id, "");
 });
+
+test("a conflict resting on a party's own negotiating offer becomes cannot decide", () => {
+  const offer = ahg.conditions.find((c) => c.id === "ahg-final-vri");
+  assert.equal(offer.kind, "offer");
+  const quote = offer.text.split(" ").slice(2, 14).join(" ");
+  const r = Arbiter.checkAnswer({ verdict: "conflict", condition_id: offer.id, quote, reason: "x" }, ahg, "2026-12-01");
+  assert.equal(r.verdict, "cannot decide");
+  assert.equal(r.claimed, "conflict");
+  assert.equal(r.check, "cited text is a negotiating offer, not a limit");
+  const ok = Arbiter.checkAnswer({ verdict: "no conflict", condition_id: offer.id, quote, reason: "x" }, ahg, "2026-12-01");
+  assert.equal(ok.check, "quote verified");
+});

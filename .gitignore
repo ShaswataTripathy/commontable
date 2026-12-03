@@ -6,3 +6,4 @@ fresh/src/
 gate/src/
 __pycache__/
 web/dist/
+.wrangler/

@@ -163,25 +163,25 @@
       "about": "A committee of institutional holders controlling about 45% of the 2024 Notes. Its proposals appear in Ethiopia's announcements; its own statements are paid press releases.",
       "conditions": [
         {
-          "id": "ahg-initial",
+          "id": "ahg-initial", "kind": "offer",
           "topic": "initial proposal (October 2025)",
           "source": "mof_2025_10_14",
           "text": "Issue Amount: • US$900 million (10% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"
         },
         {
-          "id": "ahg-initial-vri",
+          "id": "ahg-initial-vri", "kind": "offer",
           "topic": "initial proposal (October 2025)",
           "source": "mof_2025_10_14",
           "text": "Percentage Payment is 5.0% of the Additional Exports in each year from Fiscal Year 2024/25 to Fiscal Year 2027/28 (inclusive), and 2.0% in each year thereafter"
         },
         {
-          "id": "ahg-final",
+          "id": "ahg-final", "kind": "offer",
           "topic": "final proposal (October 2025)",
           "source": "mof_2025_10_14",
           "text": "Issue Amount: • US$850 million (15% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"
         },
         {
-          "id": "ahg-final-vri",
+          "id": "ahg-final-vri", "kind": "offer",
           "topic": "final proposal (October 2025)",
           "source": "mof_2025_10_14",
           "text": "Percentage Payment: is 4.75% of the Additional Exports in each year from Fiscal Year 2024/25 to Fiscal Year 2027/28 (inclusive), and 2.0% in each year thereafter"
@@ -227,13 +227,13 @@
           "text": "Throughout the period of negotiations, Ethiopia strongly reiterated its commitment to the comparability of treatment principle."
         },
         {
-          "id": "mof-initial",
+          "id": "mof-initial", "kind": "offer",
           "topic": "initial proposal (September 2025)",
           "source": "mof_2025_10_14",
           "text": "Nominal Haircut 16% of the nominal value of the bond (excluding PDIs)"
         },
         {
-          "id": "mof-final-vri",
+          "id": "mof-final-vri", "kind": "offer",
           "topic": "final proposal (October 2025)",
           "source": "mof_2025_10_14",
           "text": "Percentage Payment: is 1.5% of the Additional Exports in each year • Total payment in each Fiscal Year is capped at US$30million"

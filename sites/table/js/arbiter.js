@@ -50,11 +50,13 @@ export class Arbiter {
     if (!quoteFound(answer.quote, cited.text)) {
       return { ...base, verdict: "cannot decide", claimed: verdict, check: "quote not found in the cited rule" };
     }
-    if (conditions.unpublished.some((u) => u.id === cited.id) && verdict !== "cannot decide") {
-      return { ...base, verdict: "cannot decide", claimed: verdict, check: "cited rule is marked not published" };
+    const src = conditions.sources[cited.source];
+    const source = { title: src.title, publisher: src.publisher, date: src.date, url: src.url };
+    // A party's own negotiating offer says what it proposed, not the least it would accept.
+    if (cited.kind === "offer" && verdict === "conflict") {
+      return { ...base, verdict: "cannot decide", claimed: verdict, check: "cited text is a negotiating offer, not a limit", rule_text: cited.text, source };
     }
-    const source = conditions.sources[cited.source];
-    return { ...base, check: "quote verified", rule_text: cited.text, source: { title: source.title, publisher: source.publisher, date: source.date, url: source.url } };
+    return { ...base, check: "quote verified", rule_text: cited.text, source };
   }
 
   static combine(rows) {
