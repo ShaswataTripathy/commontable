@@ -29,7 +29,8 @@ function TermHeader({ store, onAsk }) {
   const t = store.target();
   const p = store.proposal();
   const rec = store.recordedFor(t.id);
-  const chips = t.short.split(/,\s*|;\s*/).filter(Boolean);
+  // Split on commas and semicolons, but not inside brackets.
+  const chips = t.short.split(/[,;]\s*(?![^(]*\))/).filter(Boolean);
   return (
     <Card>
       <div className="flex flex-wrap items-start justify-between gap-3">

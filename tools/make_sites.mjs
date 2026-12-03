@@ -175,6 +175,14 @@ function buildTable() {
   cpSync(join(ROOT, "sites/_shared/shell.js"), join(out, "js/shell.js"));
   cpSync(join(ROOT, "sites/_shared/providers.js"), join(out, "js/providers.js"));
   cpSync(join(SKILL, "runtime"), join(out, "runtime"), { recursive: true });
+  // 90 s covers the four consent clicks plus four desk runs only with fast models.
+  // Reasoning models (Kimi K2.6) need longer, so the table allows 4 minutes.
+  const enginePath = join(out, "runtime/engine.js");
+  const engine = readFileSync(enginePath, "utf8");
+  if (!engine.includes("deadline: Date.now() + 90_000")) throw new Error("runtime deadline line changed; update make_sites.mjs");
+  writeFileSync(enginePath, engine.replace("deadline: Date.now() + 90_000", "deadline: Date.now() + 240_000"));
+  const runnerPath = join(out, "runtime/runner.js");
+  writeFileSync(runnerPath, readFileSync(runnerPath, "utf8").replace("the 90-second query deadline", "the 4-minute query deadline"));
   const desks = {};
   for (const [key, d] of Object.entries(kase.desks)) {
     const net = `${key}_desk`;
