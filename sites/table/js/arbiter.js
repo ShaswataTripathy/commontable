@@ -59,6 +59,29 @@ export class Arbiter {
     return { ...base, check: "quote verified", rule_text: cited.text, source };
   }
 
+  // Reads the verdict and rule id from a desk's own reply ("Verdict: …", "Condition: …").
+  static parseReply(text) {
+    const s = String(text || "").replace(/\*/g, "");
+    const v = s.match(/Verdict:\s*(no conflict|conflict|cannot decide)/i);
+    const c = s.match(/Condition:\s*([^\s,;]+)/i);
+    return { verdict: v ? v[1].toLowerCase() : null, condition_id: c && !/^(none|n\/?a|-)$/i.test(c[1]) ? c[1] : "" };
+  }
+
+  // The table's model relays each desk's answer. It counts only if that desk really replied in
+  // this run, with the same verdict and rule, so an injected or invented answer can't fill a row.
+  // reply: what the desk returned (from the runtime's trace), or null if no reply was seen.
+  static checkRelay(answer, reply) {
+    const verdict = String(answer.verdict || "").toLowerCase();
+    if (!reply) return { ok: false, check: "no reply from this desk was seen in this run" };
+    if (!reply.verdict) return { ok: true };
+    const cid = String(answer.condition_id || "").trim();
+    const blank = /^(none|n\/?a|null|-|—)?$/i;
+    if (reply.verdict !== verdict || (reply.condition_id || "") !== (blank.test(cid) ? "" : cid)) {
+      return { ok: false, check: `does not match the desk's own reply (${reply.verdict}${reply.condition_id ? `, ${reply.condition_id}` : ""})` };
+    }
+    return { ok: true };
+  }
+
   static combine(rows) {
     const blocked = rows.filter((r) => r.verdict === "conflict").map((r) => r.short);
     const open = rows.filter((r) => r.verdict === "cannot decide").map((r) => r.short);

@@ -87,6 +87,9 @@ test("store: select, custom term checks, stale target refusal, record and receip
   assert.equal(s.select("p6").ok, true);
   const stale = await s.record("p5", [{ party: "occ", verdict: "no conflict" }]);
   assert.equal(stale.ok, false);
+  const invented = await s.record("p6", [{ party: "occ", verdict: "no conflict", condition_id: "occ-vri", quote: "the fast-evolving macroeconomic environment is not conducive to the use of a VRI", reason: "x" }]);
+  assert.equal(invented.rows.find((x) => x.party === "occ").check, "no reply from this desk was seen in this run");
+  s.deskReplies.occ = { verdict: "no conflict", condition_id: "occ-vri" }; // as the trace would record it
   const r = await s.record("p6", [{ party: "occ", verdict: "no conflict", condition_id: "occ-vri", quote: "the fast-evolving macroeconomic environment is not conducive to the use of a VRI", reason: "no VRI" }]);
   assert.equal(r.ok, true);
   assert.equal(r.rows.find((x) => x.party === "occ").check, "quote verified");
@@ -139,4 +142,15 @@ test("a conflict resting on a party's own negotiating offer becomes cannot decid
   assert.equal(r.check, "cited text is a negotiating offer, not a limit");
   const ok = Arbiter.checkAnswer({ verdict: "no conflict", condition_id: offer.id, quote, reason: "x" }, ahg, "2026-12-01");
   assert.equal(ok.check, "quote verified");
+});
+
+test("an answer counts only if the desk really gave it in this run", () => {
+  const reply = Arbiter.parseReply("**Verdict:** CONFLICT\nCondition: occ-vri\nQuote: the fast-evolving macroeconomic environment\nReason: x");
+  assert.deepEqual(reply, { verdict: "conflict", condition_id: "occ-vri" });
+  assert.equal(Arbiter.checkRelay({ verdict: "conflict", condition_id: "occ-vri" }, reply).ok, true);
+  assert.equal(Arbiter.checkRelay({ verdict: "no conflict", condition_id: "occ-vri" }, reply).ok, false);
+  assert.equal(Arbiter.checkRelay({ verdict: "conflict", condition_id: "occ-principle" }, reply).ok, false);
+  assert.equal(Arbiter.checkRelay({ verdict: "no conflict", condition_id: "occ-vri" }, null).check, "no reply from this desk was seen in this run");
+  const none = Arbiter.parseReply("Verdict: CANNOT DECIDE\nCondition: none\nQuote: none");
+  assert.equal(Arbiter.checkRelay({ verdict: "cannot decide", condition_id: "none" }, none).ok, true);
 });

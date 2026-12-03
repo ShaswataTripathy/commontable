@@ -17,6 +17,28 @@ export class App {
     this.receipt = null;
     this.runNote = null;
     this.listeners = new Set();
+    this.deskReplies = {};
+    this.watchDeskReplies();
+  }
+
+  // Keeps what each desk actually replied, read from the runtime's trace (remote_call spans),
+  // so record() can refuse answers no desk gave.
+  watchDeskReplies() {
+    if (typeof window === "undefined") return;
+    const byHost = Object.fromEntries(Object.entries(CASE.desks).map(([k, d]) => [new URL(d.page).host, k]));
+    const hook = () => {
+      const trace = window.__nsweb?.trace;
+      if (!trace) return false;
+      trace.addEventListener("event", ({ detail: ev }) => {
+        if (ev.kind !== "remote_call" || ev.phase !== "end" || ev.status === "error") return;
+        const party = byHost[ev.peerOrigin];
+        if (party) this.deskReplies[party] = Arbiter.parseReply(ev.responsePreview);
+      });
+      return true;
+    };
+    if (!hook()) {
+      const t = setInterval(() => hook() && clearInterval(t), 500);
+    }
   }
 
   // ---- subscription for the interface ----
@@ -100,6 +122,7 @@ export class App {
   reset() {
     this.runNote = null;
     this.answers = {};
+    this.deskReplies = {};
     this.replayMeta = null;
     this.receipt = null;
     this.asking = false;
@@ -138,7 +161,11 @@ export class App {
       if (!this.deskKeys().includes(a.party)) return { ok: false, reason: `Unknown party ${a.party}.`, field: "party" };
     }
     for (const a of answers) {
-      this.answers[a.party] = Arbiter.checkAnswer(a, await this.conditions(a.party), target.date);
+      // A recorded replay has no live desk calls; its answers come from a saved real run.
+      const relay = this.replayMeta ? { ok: true } : Arbiter.checkRelay(a, this.deskReplies[a.party]);
+      this.answers[a.party] = relay.ok
+        ? Arbiter.checkAnswer(a, await this.conditions(a.party), target.date)
+        : { verdict: "cannot decide", claimed: String(a.verdict || "").toLowerCase(), condition_id: a.condition_id || "", quote: a.quote || "", reason: a.reason || "", check: relay.check };
     }
     this.asking = false;
     this.runNote = null;
