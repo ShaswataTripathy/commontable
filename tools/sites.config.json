@@ -8,6 +8,15 @@
       "imf": "http://localhost:8084"
     }
   },
+  "pages": {
+    "table": "https://commontable.pages.dev",
+    "desks": {
+      "occ": "https://commontable-occ.pages.dev",
+      "bondholders": "https://commontable-bondholders.pages.dev",
+      "ministry": "https://commontable-ethiopia.pages.dev",
+      "imf": "https://commontable-imf.pages.dev"
+    }
+  },
   "colors": {
     "table": "#123d32",
     "occ": "#b7791f",

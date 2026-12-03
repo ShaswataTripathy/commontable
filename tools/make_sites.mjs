@@ -255,3 +255,11 @@ function applyReactUi() {
   console.log("React interface applied to all sites");
 }
 applyReactUi();
+
+// Same headers serve_all.mjs sends, for static hosts that read a _headers file (Cloudflare Pages, Netlify).
+const PUBLIC_FILES = ["/agent-manifest.json", "/links.json", "/agent-mcp.json", "/*.network.json", "/conditions.json", "/case.json", "/.well-known/*"];
+const headers = [
+  ...PUBLIC_FILES.map((p) => `${p}\n  Access-Control-Allow-Origin: *\n`),
+  "/runtime/sandbox-worker.js\n  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'\n",
+].join("\n");
+for (const dir of ["table", ...Object.keys(kase.desks).map((k) => `desk-${k}`)]) writeFileSync(join(OUT, dir, "_headers"), headers);
