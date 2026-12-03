@@ -10,7 +10,7 @@ const OTHER = "Other (OpenAI-compatible)";
 const CUSTOM = "__custom__";
 const MODELS = {
   Otari: [["alibaba/qwen3.8-flash", "recommended"]],
-  "Google Gemini (AI Studio)": [["models/gemini-3.8-flash", "recommended"], ["models/gemini-4-argon", "most capable"], ["models/gemini-3.5-flash-lite", "cheapest"]],
+  "Google Gemini (AI Studio)": [["models/gemini-3.8-flash", "recommended"], ["models/gemini-4-carbon", "most capable"], ["models/gemini-3.5-flash-lite", "cheapest"]],
   Groq: [["openai/gpt-oss-120b", "recommended"], ["openai/gpt-oss-20b", "faster"]],
   OpenRouter: [["google/gemma-4-31b-it:free", "free"]],
   OpenAI: [["gpt-5.5", "recommended"], ["gpt-5.5-pro", "most capable"]],
@@ -65,8 +65,11 @@ export function SettingsForm() {
     if (touched || !inUse || !providers.length) return;
     const match = providers.find((x) => inUse.includes(x.name));
     if (match && match.name !== name) {
+      const saved = inUse.split(" · ")[1]?.trim();
       setName(match.name);
-      setModel(MODELS[match.name]?.[0]?.[0] || match.model);
+      const use = saved && !saved.startsWith("key ") ? saved : MODELS[match.name]?.[0]?.[0] || match.model;
+      setModel(use);
+      setCustomModel(!!MODELS[match.name] && !MODELS[match.name].some(([id]) => id === use));
     }
   }, [inUse, providers, touched, name]);
 
