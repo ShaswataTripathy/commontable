@@ -1,5 +1,6 @@
 // Deploys build/pages/* to Cloudflare Pages, one project per site (separate origins).
 // Needs: npx wrangler login. Then: node tools/deploy_pages.mjs
+// --force on create keeps classic Pages (pages.dev names, _headers); wrangler 4.170 would otherwise move it to Workers.
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -14,7 +15,7 @@ const names = Object.fromEntries(Object.entries(sites).map(([dir, url]) => [dir,
 let list = run("npx wrangler pages project list --json", true);
 for (const host of Object.values(names)) {
   const name = host.split(".")[0];
-  if (!list.includes(`"${name}"`)) run(`npx wrangler pages project create ${name} --production-branch main`);
+  if (!list.includes(`"${name}"`)) run(`npx wrangler pages project create ${name} --production-branch main --force`);
 }
 list = run("npx wrangler pages project list --json", true);
 const missing = Object.values(names).filter((h) => !list.includes(h));
