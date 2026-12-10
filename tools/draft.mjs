@@ -49,10 +49,13 @@ for (const it of items) {
     report.push(`### [${it.title || it.url}](${it.url})\nCould not read the page (${page.error}).`);
     continue;
   }
-  const src = { url: it.url, publisher: it.publisher || "unknown", date: null, title: it.title };
+  // A page the case already cites keeps its id, publisher and date.
+  const norm = (u) => u.replace(/\/+$/, "").toLowerCase();
+  const known = kase.sources.find((s) => norm(s.url) === norm(it.url));
+  const src = known ? { ...known } : { url: it.url, publisher: it.publisher || "unknown", date: null, title: it.title };
   let draft;
   try {
-    const raw = await ask(draftPrompt(kase, { ...src, date: null }, page.text));
+    const raw = await ask(draftPrompt(kase, src, page.text));
     if (process.argv.includes("--debug")) console.log(raw);
     draft = parseDraft(raw);
   } catch (e) {
@@ -60,11 +63,13 @@ for (const it of items) {
     report.push(`### [${it.title || it.url}](${it.url})\nThe model failed: ${e.message}`);
     continue;
   }
-  const r = checkDraft(draft, kase, page.text);
-  src.date = r.date || it.first_seen.slice(0, 10);
-  src.title = r.title || it.title || it.url;
-  src.id = sourceId(src.publisher, src.date, kase);
-  src.file = `${src.id}.txt`;
+  const r = checkDraft(draft, kase, page.text, src.date);
+  if (!known) {
+    src.date = r.date || it.first_seen.slice(0, 10);
+    src.title = r.title || it.title || it.url;
+    src.id = sourceId(src.publisher, src.date, kase);
+    src.file = `${src.id}.txt`;
+  }
   console.log(`  relevant: ${r.relevant}; ${r.accepted.length} passed the quote check, ${r.rejected.length} rejected`);
   for (const a of r.accepted) console.log(`  + ${a.type} ${a.item.proposal || a.item.party}: ${a.item.text.slice(0, 100)}`);
   for (const x of r.rejected) console.log(`  - ${x.type}: ${x.why}: ${String(x.item.text).slice(0, 80)}`);
@@ -83,7 +88,7 @@ for (const it of items) {
   if (r.accepted.length && r.relevant && !dry) {
     kase = applyDraft(kase, src, r.accepted).kase;
     mkdirSync(join(dir, "src"), { recursive: true });
-    writeFileSync(join(dir, "src", src.file), `${src.title}\n${src.url}\nSaved ${new Date().toISOString().slice(0, 10)} by tools/draft.mjs\n\n${page.text}\n`);
+    if (!known) writeFileSync(join(dir, "src", src.file), `${src.title}\n${src.url}\nSaved ${new Date().toISOString().slice(0, 10)} by tools/draft.mjs\n\n${page.text}\n`);
   }
   it.draft = { at: new Date().toISOString(), model: MODEL, added: r.accepted.length, rejected: r.rejected.length, relevant: r.relevant };
 }

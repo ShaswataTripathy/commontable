@@ -6,6 +6,14 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+    inputs:
+      url:
+        description: "Draft from this statement now (optional)"
+        required: false
+      case:
+        description: "Case folder for the url"
+        required: false
+        default: data/ethiopia
 
 permissions:
   contents: write
@@ -56,8 +64,28 @@ jobs:
             gh issue close "$n" --comment "Nothing needs attention now. $(date -u +%F)"
           fi
 
+      - name: Draft from a given statement
+        if: env.LLM_API_KEY != '' && inputs.url != ''
+        env:
+          URL: ${{ inputs.url }}
+          CASE: ${{ inputs.case }}
+        run: |
+          case "$CASE" in data/*) ;; *) echo "case must be a folder under data/"; exit 1;; esac
+          branch="watch/manual-$(echo "$URL" | sha1sum | cut -c1-8)"
+          git ls-remote --exit-code --heads origin "$branch" >/dev/null && { echo "$branch already open"; exit 0; }
+          git switch -c "$branch"
+          git pull --ff-only origin main || true
+          node tools/draft.mjs "$CASE" --url "$URL" --report draft.md
+          cat draft.md >> "$GITHUB_STEP_SUMMARY"
+          git add "$CASE/case.json"
+          if git diff --cached --quiet; then echo "Nothing passed the checks."; exit 0; fi
+          git commit -m "Draft case update from a given statement"
+          git push origin "$branch"
+          { echo "Drafted on request from $URL. Each item below was found word for word in the statement; a person still decides whether it belongs."; echo; cat draft.md; } > body.md
+          gh pr create --base main --head "$branch" --title "Case update: $(basename "$CASE"), $(date -u +%F)" --body-file body.md --label watch
+
       - name: Draft updates from new statements
-        if: env.LLM_API_KEY != ''
+        if: env.LLM_API_KEY != '' && inputs.url == ''
         run: |
           for w in data/*/watch.json; do
             d=$(dirname "$w")
