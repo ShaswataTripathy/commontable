@@ -116,6 +116,13 @@ test("a quote already in the case file is not added twice", () => {
   assert.equal(r.rejected[0].why, "already in the case file");
 });
 
+test("a repeat with curly quotes or extra words is still a repeat", () => {
+  const p7imf = kase.proposals.find((p) => p.id === "p7").outcome.find((o) => o.party === "imf").text;
+  const curly = p7imf.replace(/'/g, "’") + ", and other words";
+  const r = checkDraft({ relevant: true, outcomes: [{ proposal: "p7", party: "imf", result: "accepted", text: curly }] }, kase, `Intro. ${curly}. End.`, "2026-06-29");
+  assert.equal(r.rejected[0]?.why, "already in the case file");
+});
+
 test("applying a draft adds the source and items without changing the original", () => {
   const r = checkDraft({ relevant: true, outcomes: [{ proposal: "p8", party: "bondholders", result: "succeeded", text: "holders of 91 per cent. of the outstanding principal amount of Existing Notes delivered valid Participation Instructions, so the Requisite Consents have been obtained" }] }, kase, statement);
   const src = { publisher: "Ethiopia Ministry of Finance", date: "2026-12-14", title: "Results", url: "https://example.org/results" };
