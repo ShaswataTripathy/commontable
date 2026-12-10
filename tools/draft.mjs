@@ -15,7 +15,7 @@ const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.i
 const dry = process.argv.includes("--dry");
 const BASE = (process.env.LLM_BASE_URL || "https://api.otari.ai/api/v1").replace(/\/$/, "");
 const MODEL = process.env.LLM_MODEL || "deepseek/deepseek-v4-flash";
-const KEY = process.env.LLM_API_KEY || "";
+const KEY = (process.env.LLM_API_KEY || "").trim();
 if (!KEY && !/localhost|127\.0\.0\.1/.test(BASE)) throw new Error("Set LLM_API_KEY (or LLM_BASE_URL to a local model).");
 
 const caseFile = join(dir, "case.json");
@@ -61,6 +61,7 @@ for (const it of items) {
   } catch (e) {
     console.log(`  model failed: ${e.message}`);
     report.push(`### [${it.title || it.url}](${it.url})\nThe model failed: ${e.message}`);
+    process.exitCode = 1;
     continue;
   }
   const r = checkDraft(draft, kase, page.text, src.date);
