@@ -47,7 +47,7 @@ The first case is real: Ethiopia's US$1 billion 6.625% Notes due 2024, negotiate
   3. 2 Jan 2026 · January 2026 agreement in principle · by Ethiopia and bondholders · "15% haircut, 6.125% coupon, VRI paying 2.5% of extra exports (cap US$35m a year)" · Official creditors: rejected
   4. 27 May 2026 · Revised proposal without a VRI · by Ethiopia · "12% haircut, 6.15% coupon, no VRI" · Official creditors: accepted; Bondholders: rejected
   5. 29 Jun 2026 · June 2026 agreement with a New Money Warrant · by Ethiopia and bondholders · "12% haircut, 6.15% coupon, plus a warrant to buy a future bond" · IMF: accepted; Official creditors: accepted
-  6. 25 Nov 2026 · Exchange offer (open now) · by Ethiopia · "the June terms, offered to all holders; needs 75% of holders" · outcome pending
+  6. 25 Nov 2026 · Exchange offer to all holders · by Ethiopia · "the June terms, offered to all holders; needs 75% of holders" · outcome pending
 - "Try your own term": a text field (max 160 characters) and an "as of" date, with a submit action.
 
 ### The term under review (after the user picks one)
