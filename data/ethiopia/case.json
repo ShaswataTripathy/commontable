@@ -423,6 +423,12 @@
       ],
       "outcome": [
         {
+          "party": "bondholders",
+          "result": "accepted",
+          "source": "mof_2026_06_29",
+          "text": "The MoF is pleased to announce that the discussions yielded an agreement in principle (the “ AIP ”) between Ethiopia and the Ad Hoc Committee on the principal financial terms of a restructuring of the 2024 Notes."
+        },
+        {
           "party": "imf",
           "result": "accepted",
           "source": "mof_2026_06_29",
