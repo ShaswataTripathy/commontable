@@ -1,0 +1,83 @@
+# Checks every case against the live web, keeps one issue up to date, and drafts updates
+# from new statements as a pull request. Nothing reaches the site until a person merges.
+name: watch
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency: watch
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+
+      - name: Check sources, feeds and dates
+        run: |
+          : > report.md
+          for w in data/*/watch.json; do
+            d=$(dirname "$w")
+            node tools/watch.mjs "$d" --report "$d/report.md"
+            { echo "## $(basename "$d")"; cat "$d/report.md"; echo; } >> report.md
+          done
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save status
+        run: |
+          git config user.name "commontable-watch"
+          git config user.email "watch@users.noreply.github.com"
+          git add data/*/status.json
+          git diff --cached --quiet || { git commit -m "Watch: status $(date -u +%F)"; git push; }
+
+      - name: Keep one issue up to date
+        run: |
+          gh label create watch --color 0d9488 --description "Found by the daily watch" 2>/dev/null || true
+          n=$(gh issue list --label watch --state open --json number --jq '.[0].number')
+          if grep -q "need attention" report.md; then
+            if [ -n "$n" ]; then gh issue edit "$n" --body-file report.md; else gh issue create --title "Watch: the case file needs a look" --label watch --body-file report.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" --comment "Nothing needs attention now. $(date -u +%F)"
+          fi
+
+      - name: Draft updates from new statements
+        if: env.LLM_API_KEY != ''
+        run: |
+          for w in data/*/watch.json; do
+            d=$(dirname "$w")
+            urls=$(node -e "const s=require('./$d/status.json');console.log(s.new_items.filter(n=>!n.draft).map(n=>n.url).sort().join(' '))")
+            [ -z "$urls" ] && continue
+            branch="watch/$(basename "$d")-$(echo "$urls" | sha1sum | cut -c1-8)"
+            git ls-remote --exit-code --heads origin "$branch" >/dev/null && { echo "$branch already open"; continue; }
+            git switch -c "$branch" origin/main
+            git pull --ff-only origin main || true
+            node tools/draft.mjs "$d" --report draft.md
+            git add "$d/case.json" "$d/status.json"
+            if git diff --cached --quiet "$d/case.json"; then
+              echo "No quote passed the checks for $urls"
+              git commit -m "Watch: nothing to add from new statements" || true
+              git push origin "HEAD:main" || true
+            else
+              git commit -m "Draft case update from new statements"
+              git push origin "$branch"
+              { echo "Drafted by the watch from statements it found. Each item below was found word for word in the statement; a person still decides whether it belongs."; echo; cat draft.md; } > body.md
+              gh pr create --base main --head "$branch" --title "Case update: $(basename "$d"), $(date -u +%F)" --body-file body.md --label watch
+            fi
+            git switch main
+          done

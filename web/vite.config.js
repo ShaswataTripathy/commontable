@@ -20,6 +20,7 @@ export default defineConfig({
         about: resolve(import.meta.dirname, "about.html"),
         desk: resolve(import.meta.dirname, "desk.html"),
         settings: resolve(import.meta.dirname, "settings.html"),
+        updates: resolve(import.meta.dirname, "updates.html"),
       },
     },
   },

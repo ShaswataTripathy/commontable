@@ -22,6 +22,7 @@ export function SiteHeader({ current, tableBase = "./", desk = null, showKey = t
       <nav aria-label="Main" className="ml-auto flex rounded-md border border-line bg-surface-2 p-0.5 sm:ml-2">
         {tab("home", tableBase, "Home", "hidden sm:block")}
         {tab("workbench", `${tableBase}workbench.html`, "Workbench")}
+        {tab("updates", `${tableBase}updates.html`, "Updates", "hidden md:block")}
         {tab("about", `${tableBase}about.html`, "How it works")}
       </nav>
       {desk && (

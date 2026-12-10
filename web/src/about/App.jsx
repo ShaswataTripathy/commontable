@@ -139,7 +139,7 @@ function Chart() {
 }
 
 export function App({ c }) {
-  const toc = [["abstract", "Abstract"], ["figure", "Figure"], ["method", "Method"], ["spec", "What each site publishes"], ["results", "Results"], ["limits", "Limitations"], ["cite", "Cite"]];
+  const toc = [["abstract", "Abstract"], ["figure", "Figure"], ["method", "Method"], ["spec", "What each site publishes"], ["results", "Results"], ["current", "Keeping it current"], ["limits", "Limitations"], ["cite", "Cite"]];
   return (
     <div className="min-h-dvh bg-canvas">
       <SiteHeader current="about" />
@@ -193,12 +193,17 @@ export function App({ c }) {
             <p className="mt-3 max-w-[80ch] text-[13px] leading-[19px] text-ink-2">The gate set is 20 verbatim clause pairs from Sri Lanka, Ethiopia, Ghana and Zambia that we labelled before any run. The fresh set is 12 new pairs whose answers come from the parties' own public verdicts, which the model never saw. Each figure is one blind run. The baseline is the best of keyword rules, a haircut/coupon/maturity calculator and always guessing the most common answer. Both strong-model misses on the fresh set were rejections based on rules that were never published (Ethiopia's official creditors' method; Zambia's non-public memorandum), which is why the Arbiter answers &ldquo;open&rdquo; rather than &ldquo;clear&rdquo; when no published rule decides.</p>
           </Section>
 
+          <Section id="current" title="Keeping it current">
+            <p className="max-w-[78ch] text-ink-2">A case file is out of date the day after it is written. Every six hours a GitHub Action re-checks each quote against its live source, reads the publishers' news pages for statements not yet in the case, and lists dates that passed with no outcome. For each new statement a model drafts what changed, and code keeps only items whose quote is found word for word, names the party it is filed under, states the result it claims, and comes after the proposal it decides. What passes is a pull request; a person merges it or not. The same drafter runs on the <a className="font-semibold text-accent-2 hover:underline" href="updates.html">Updates</a> page with the visitor's key.</p>
+            <p className="mt-3 max-w-[78ch] text-[13px] leading-[19px] text-ink-2"><b className="text-ink">Replay test.</b> With each source's items removed (27 in all), the drafter put back 8 and 11 in two runs. The first version filed real quotes under the wrong party or result; the code checks added after reading those errors dropped all of them, and none of the 17 outcomes they let through was wrong. The checks were written on the same 11 sources, so the next new statement is the real test. <a className="font-semibold text-accent-2 hover:underline" href={`${REPO}/blob/main/eval/REPLAY.md`}>Full replay notes</a></p>
+          </Section>
+
           <Section id="limits" title="Limitations">
             <ul className="grid gap-3 md:grid-cols-2">
               {[
                 ["Small samples", "20 and 12 pairs; one pair moves the score by 5 to 8 points. Treat the numbers as a direction, not a benchmark."],
                 ["Built from public text", "Desks quote what parties published; they do not speak for them, and much that matters is private."],
-                ["A learning tool", "Ethiopia's exchange offer is live as of December 2026. Nothing here is investment or legal advice."],
+                ["A learning tool", "Ethiopia's exchange offer had an 11 December 2026 deadline; the case is updated as results are published. Nothing here is investment or legal advice."],
                 ["Model-dependent", "A small 4B model scored 55% and 67%. The Arbiter limits the damage of a bad answer, but cannot make a weak model right."],
               ].map(([t, d]) => <li key={t} className="rounded-lg border border-open/30 bg-open-soft/50 p-4 text-sm"><b className="block font-display text-open-ink">{t}</b><span className="text-ink-2">{d}</span></li>)}
             </ul>

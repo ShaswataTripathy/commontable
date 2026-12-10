@@ -24,8 +24,15 @@ Each site follows the Worldwide Agentic Web MVP spec (profile 0.3) and uses the 
 
 ```
 data/ethiopia/case.json   sources, desk conditions, proposals and outcomes (short verbatim quotes)
-data/verify_case.mjs      checks every quote against saved copies of the sources
+data/ethiopia/watch.json  what the watch reads for this case (news pages, words, known differences)
+data/ethiopia/status.json the watch's latest result, committed by the workflow
+data/verify_case.mjs      checks every quote against saved copies of the sources (or the live pages)
 lib/quote-check.js        the exact-quote rule
+lib/watch-core.js         dates, feed matching and the checks a drafted update must pass
+tools/watch.mjs           re-checks every quote on the live web, finds new statements and passed dates
+tools/draft.mjs           drafts case updates from new statements with a model
+.github/workflows/        the watch, every six hours
+eval/                     the drafter's replay test (REPLAY.md)
 sites/table/              CommonTable network template, site actions, store and Arbiter (plain JS)
 sites/_desk/              desk network template, site actions, bridge and desk logic (plain JS)
 web/                      the interface: React + Vite + Tailwind, built to static files
@@ -62,9 +69,28 @@ The models read the rules and write each verdict and reason. Plain code decides 
 
 The sites are static and collect nothing. The Trace button shows every agent, tool and desk call, and exports it as JSON; each table result has a SHA-256 receipt anyone can recompute.
 
+## Keeping the case current
+
+A restructuring keeps moving after the case file is written. Three parts keep it honest:
+
+1. **Dates.** A proposal can list milestones quoted from its source (`closes`, `settles`, `lapses`). The pages work out what is true today, so the exchange offer reads "open until 11 Dec", then "closed; result not yet recorded", then flags itself once its end date passes with no result.
+2. **Watch.** `tools/watch.mjs` fetches every source and checks that each quote is still there, reads the news pages in `watch.json` for posts that match the case and aren't cited yet, and lists dates that passed with no outcome. The `watch` workflow runs it every six hours, commits `status.json` and keeps one issue open while anything needs a look. The Updates page reads `status.json` straight from GitHub, so it is current without a redeploy. Sources that differ for a known reason (a page reused for a later statement, a site that serves scripts a shorter page) are listed with the reason instead of raising an alarm; nothing is fetched by pretending to be a browser.
+3. **Draft.** For each new statement, `tools/draft.mjs` asks a model what changed. Code then keeps only items whose quote is found word for word in the statement, whose ids and values exist, whose dates appear in the quote, whose outcome quote names the party and states the result, and whose proposal is older than the statement. What passes is opened as a pull request; nothing reaches the site until a person merges it and the sites are rebuilt. The Updates page runs the same drafter in the browser with the visitor's own key, on text they paste. Results of the replay test are in `eval/REPLAY.md`.
+
+To run the drafter in the workflow, add a repository secret `LLM_API_KEY` (any OpenAI-compatible provider; Otari by default) and, optionally, variables `LLM_BASE_URL` and `LLM_MODEL`. Without the secret the workflow still watches and reports.
+
+To watch another case, add a folder under `data/` with a `case.json` and a `watch.json`; the workflow checks every folder that has one.
+
+```
+node tools/watch.mjs data/ethiopia
+LLM_API_KEY=... node tools/draft.mjs data/ethiopia --url <statement> --dry
+```
+
 ## Tests
 
 ```
-node data/verify_case.mjs data/ethiopia
+npm install
+node data/verify_case.mjs data/ethiopia          # saved copies
+node data/verify_case.mjs data/ethiopia --live   # the live pages
 node --test "tests/*.test.mjs"
 ```

@@ -2,6 +2,8 @@ import { ArrowRight, BookOpen, FileText, Gavel, LayoutDashboard, Scale, Split, C
 import { fmtDate, PARTIES } from "../shared/core.js";
 import { PartyDot, PARTY, Kicker } from "../shared/ui.jsx";
 import { SiteHeader } from "../shared/SiteHeader.jsx";
+import { useWatchStatus, ago } from "../shared/watch.js";
+import { proposalStatus } from "../../../lib/watch-core.js";
 
 const CGD = "https://www.cgdev.org/sites/default/files/comparability-treatment-where-do-we-stand.pdf";
 
@@ -22,6 +24,27 @@ const DESK_LINE = {
   ministry: "The debtor. It publishes its proposals, the result of each round of talks and its commitments to official creditors.",
   imf: "The IMF programme. Its press releases set the frame; the relief each creditor group must give is not published.",
 };
+
+function PendingChip({ p }) {
+  const st = proposalStatus(p);
+  const cls = st.state === "open" ? "bg-accent-soft text-accent-2" : st.state === "overdue" ? "bg-fail-soft text-fail-ink" : st.state === "closed" ? "bg-open-soft text-open-ink" : "bg-wait-soft text-wait";
+  return <span className={`rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${cls}`}>{st.label}</span>;
+}
+
+function Freshness() {
+  const s = useWatchStatus();
+  if (!s) return null;
+  const m = s.summary;
+  const need = m.attention + m.new_items + m.due;
+  return (
+    <a href="updates.html" className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-line bg-surface px-3 py-2 text-[13px] hover:border-line-2">
+      <span className={`size-2 rounded-full ${need ? "bg-open" : "bg-pass"}`} aria-hidden="true" />
+      <span className="font-semibold">Sources checked {ago(s.checked_at)}</span>
+      <span className="text-ink-2">{m.quotes_live} of {m.quotes} quotes found on the live pages{m.known ? `, ${m.known} known differences explained` : ""} · {need ? `${need} item(s) waiting for review` : "nothing waiting"}</span>
+      <span className="ml-auto font-display font-semibold text-accent-2">Updates <ArrowRight className="inline size-3.5" aria-hidden="true" /></span>
+    </a>
+  );
+}
 
 export function App({ c }) {
   return (
@@ -109,6 +132,7 @@ export function App({ c }) {
 
         <Section kicker="The case" title={c.title}>
           <p className="max-w-[70ch] text-ink-2">{c.summary} {c.as_of_note}</p>
+          <Freshness />
           <ol className="mt-5 grid gap-2">
             {c.proposals.map((p) => (
               <li key={p.id}>
@@ -119,7 +143,7 @@ export function App({ c }) {
                     <span className="block text-[13px] text-ink-2">{p.short} · by {p.by}</span>
                   </span>
                   <span className="flex flex-wrap items-center gap-1.5">
-                    {p.outcome.length ? p.outcome.map((o) => <span key={o.party + o.result} className={`rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${o.result === "accepted" ? "bg-pass-soft text-pass-ink" : o.result === "rejected" ? "bg-fail-soft text-fail-ink" : "bg-wait-soft text-wait"}`}>{c.desks[o.party].short}: {o.result}</span>) : <span className="rounded-sm bg-wait-soft px-1.5 py-0.5 text-[11px] font-semibold text-wait">outcome pending</span>}
+                    {p.outcome.length ? p.outcome.map((o) => <span key={o.party + o.result} className={`rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${o.result === "accepted" ? "bg-pass-soft text-pass-ink" : o.result === "rejected" ? "bg-fail-soft text-fail-ink" : "bg-wait-soft text-wait"}`}>{c.desks[o.party].short}: {o.result}</span>) : <PendingChip p={p} />}
                     <span className="ml-1 font-display text-[13px] font-semibold text-accent-2">Check it <ArrowRight className="inline size-3.5" aria-hidden="true" /></span>
                   </span>
                 </a>

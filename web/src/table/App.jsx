@@ -5,6 +5,7 @@ import { Kicker } from "../shared/ui.jsx";
 import { AssistantDock, useKeyStatus, settingsLink } from "../shared/Assistant.jsx";
 import { SiteHeader } from "../shared/SiteHeader.jsx";
 import { Workbench } from "./Workbench.jsx";
+import { proposalStatus } from "../../../lib/watch-core.js";
 
 const OUTCOME = { accepted: "bg-pass", rejected: "bg-fail" };
 
@@ -14,7 +15,7 @@ function ProposalRow({ store, p, on }) {
     <button type="button" aria-pressed={on} onClick={() => store.select(p.id)} className={`group w-full rounded-md border px-3 py-2 text-left transition-colors duration-100 ${on ? "border-graphite bg-surface ring-1 ring-graphite" : "border-transparent hover:border-line hover:bg-surface"}`}>
       <span className="flex items-center justify-between gap-2">
         <span className="font-mono text-[11px] whitespace-nowrap text-ink-2 tnum">{fmtDate(p.date)}</span>
-        <span className="flex items-center gap-1" aria-label={p.outcome.length ? p.outcome.map((o) => `${c.desks[o.party].short} ${o.result}`).join(", ") : "outcome pending"}>
+        <span className="flex items-center gap-1" aria-label={p.outcome.length ? p.outcome.map((o) => `${c.desks[o.party].short} ${o.result}`).join(", ") : proposalStatus(p).label}>
           {p.outcome.length
             ? p.outcome.map((o) => <span key={o.party + o.result} title={`${c.desks[o.party].short}: ${o.result}`} className={`size-2 rounded-full ${OUTCOME[o.result] || "bg-outline"}`} />)
             : <span title="outcome pending" className="size-2 rounded-full border border-outline" />}
@@ -22,6 +23,7 @@ function ProposalRow({ store, p, on }) {
       </span>
       <span className="mt-0.5 block font-display text-[14px] leading-[18px] font-semibold text-ink">{p.title}</span>
       <span className="mt-0.5 line-clamp-1 text-xs text-ink-2">{p.short}</span>
+      {!p.outcome.length && p.milestones?.length > 0 && <span className="mt-1 inline-block rounded-sm bg-accent-soft px-1.5 py-0.5 text-[11px] font-semibold text-accent-2">{proposalStatus(p).label}</span>}
     </button>
   );
 }

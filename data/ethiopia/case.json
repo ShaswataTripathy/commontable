@@ -163,25 +163,29 @@
       "about": "A committee of institutional holders controlling about 45% of the 2024 Notes. Its proposals appear in Ethiopia's announcements; its own statements are paid press releases.",
       "conditions": [
         {
-          "id": "ahg-initial", "kind": "offer",
+          "id": "ahg-initial",
+          "kind": "offer",
           "topic": "initial proposal (October 2025)",
           "source": "mof_2025_10_14",
           "text": "Issue Amount: • US$900 million (10% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"
         },
         {
-          "id": "ahg-initial-vri", "kind": "offer",
+          "id": "ahg-initial-vri",
+          "kind": "offer",
           "topic": "initial proposal (October 2025)",
           "source": "mof_2025_10_14",
           "text": "Percentage Payment is 5.0% of the Additional Exports in each year from Fiscal Year 2024/25 to Fiscal Year 2027/28 (inclusive), and 2.0% in each year thereafter"
         },
         {
-          "id": "ahg-final", "kind": "offer",
+          "id": "ahg-final",
+          "kind": "offer",
           "topic": "final proposal (October 2025)",
           "source": "mof_2025_10_14",
           "text": "Issue Amount: • US$850 million (15% haircut to original US$1,000 million principal outstanding of 2024 Notes, excluding past due interest)"
         },
         {
-          "id": "ahg-final-vri", "kind": "offer",
+          "id": "ahg-final-vri",
+          "kind": "offer",
           "topic": "final proposal (October 2025)",
           "source": "mof_2025_10_14",
           "text": "Percentage Payment: is 4.75% of the Additional Exports in each year from Fiscal Year 2024/25 to Fiscal Year 2027/28 (inclusive), and 2.0% in each year thereafter"
@@ -227,13 +231,15 @@
           "text": "Throughout the period of negotiations, Ethiopia strongly reiterated its commitment to the comparability of treatment principle."
         },
         {
-          "id": "mof-initial", "kind": "offer",
+          "id": "mof-initial",
+          "kind": "offer",
           "topic": "initial proposal (September 2025)",
           "source": "mof_2025_10_14",
           "text": "Nominal Haircut 16% of the nominal value of the bond (excluding PDIs)"
         },
         {
-          "id": "mof-final-vri", "kind": "offer",
+          "id": "mof-final-vri",
+          "kind": "offer",
           "topic": "final proposal (October 2025)",
           "source": "mof_2025_10_14",
           "text": "Percentage Payment: is 1.5% of the Additional Exports in each year • Total payment in each Fiscal Year is capped at US$30million"
@@ -442,7 +448,30 @@
           "text": "The Written Resolution requires valid Participation Instructions or Consent Only Instructions (as applicable) from Holders of at least 75 per cent. of the outstanding principal amount of Existing Notes"
         }
       ],
-      "outcome": []
+      "outcome": [],
+      "milestones": [
+        {
+          "date": "2026-12-11",
+          "kind": "closes",
+          "label": "Instructions due, 5 pm New York",
+          "source": "mof_2026_11_25",
+          "text": "The Invitation commences on 25 November 2026 and expires at 5:00 p.m. (New York Time) on 11 December 2026"
+        },
+        {
+          "date": "2026-12-18",
+          "kind": "settles",
+          "label": "Expected settlement",
+          "source": "mof_2026_11_25",
+          "text": "Cash Consideration on the Settlement Date , expected to be 18 December 2026"
+        },
+        {
+          "date": "2026-12-31",
+          "kind": "lapses",
+          "label": "Longstop: offer ends if not settled",
+          "source": "mof_2026_11_25",
+          "text": "If settlement does not occur on or before 31 December 2026"
+        }
+      ]
     }
   ],
   "tests": {

@@ -286,7 +286,10 @@ function applyReactUi() {
     for (const [from, to] of pages) cpSync(join(DIST, from), join(out, to));
   };
   const table = join(OUT, "table");
-  swap(table, [["index.html", "index.html"], ["workbench.html", "workbench.html"], ["about.html", "about.html"], ["settings.html", "settings.html"]]);
+  swap(table, [["index.html", "index.html"], ["workbench.html", "workbench.html"], ["about.html", "about.html"], ["settings.html", "settings.html"], ["updates.html", "updates.html"]]);
+  // The Updates page checks drafts against the full case file, and shows the watcher's status.
+  cpSync(join(caseDir, "case.json"), join(table, "case-file.json"));
+  for (const f of ["status.json", "watch.json"]) if (existsSync(join(caseDir, f))) cpSync(join(caseDir, f), join(table, f));
   cpSync(join(ROOT, "sites/table/js/store.js"), join(table, "js/store.js"));
   for (const key of Object.keys(kase.desks)) {
     const out = join(OUT, `desk-${key}`);
@@ -298,7 +301,7 @@ function applyReactUi() {
 applyReactUi();
 
 // Same headers serve_all.mjs sends, for static hosts that read a _headers file (Cloudflare Pages, Netlify).
-const PUBLIC_FILES = ["/agent-manifest.json", "/links.json", "/agent-mcp.json", "/*.network.json", "/conditions.json", "/case.json", "/.well-known/*"];
+const PUBLIC_FILES = ["/agent-manifest.json", "/links.json", "/agent-mcp.json", "/*.network.json", "/conditions.json", "/case.json", "/case-file.json", "/status.json", "/watch.json", "/.well-known/*"];
 const headers = [
   ...PUBLIC_FILES.map((p) => `${p}\n  Access-Control-Allow-Origin: *\n`),
   "/runtime/sandbox-worker.js\n  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'\n",
@@ -310,7 +313,7 @@ const csp = (peers) => [
   "connect-src 'self' https: http://localhost:* http://127.0.0.1:*", `frame-src 'self' ${peers.join(" ")}`.trim(), "worker-src 'self'",
   "object-src 'none'", "base-uri 'self'", "form-action 'self'",
 ].join("; ");
-const PAGES = ["/", "/index.html", "/workbench", "/workbench.html", "/about", "/about.html", "/settings", "/settings.html", "/bridge/action-bridge", "/bridge/action-bridge.html"];
+const PAGES = ["/", "/index.html", "/workbench", "/workbench.html", "/about", "/about.html", "/settings", "/settings.html", "/updates", "/updates.html", "/bridge/action-bridge", "/bridge/action-bridge.html"];
 for (const dir of ["table", ...Object.keys(kase.desks).map((k) => `desk-${k}`)]) {
   const peers = JSON.parse(readFileSync(join(OUT, dir, "agent-manifest.json"), "utf8")).allowed_peers || [];
   const pageRules = PAGES.map((p) => `${p}\n  Content-Security-Policy: ${csp(peers)}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);

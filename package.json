@@ -1,0 +1,14 @@
+{
+  "name": "commontable",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "verify": "node data/verify_case.mjs data/ethiopia",
+    "watch": "node tools/watch.mjs data/ethiopia",
+    "draft": "node tools/draft.mjs data/ethiopia"
+  },
+  "dependencies": {
+    "unpdf": "^1.4.0"
+  }
+}

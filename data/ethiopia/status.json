@@ -1,0 +1,199 @@
+{
+  "case": "ethiopia-2024-notes",
+  "checked_at": "2026-12-10T07:22:11.831Z",
+  "summary": {
+    "sources": 13,
+    "ok": 9,
+    "known": 4,
+    "attention": 0,
+    "quotes": 48,
+    "quotes_live": 43,
+    "new_items": 0,
+    "due": 0
+  },
+  "sources": [
+    {
+      "id": "mof_2025_10_14",
+      "title": "Unsuccessful conclusion of restricted discussions (cleansing statement)",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2025-10-14",
+      "url": "https://www.mofed.gov.et/media/filer_public/ce/a8/cea89033-e2af-4da6-9fe8-3241301b9b8e/ethiopia_-_cleansing_statement_october_2025_14_october.pdf",
+      "state": "ok",
+      "http": 200,
+      "quotes": 14,
+      "found": 14,
+      "missing": []
+    },
+    {
+      "id": "mof_2026_01_02",
+      "title": "Agreement in principle with the Ad Hoc Committee (January 2026)",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-01-02",
+      "url": "https://www.mofed.gov.et/blog/ethiopia-reaches-agreement-in-principle-with-ad-hoc-committee-of-bondholders-on-principal-financial-terms-of-restructuring-of-2024-notes/",
+      "state": "changed",
+      "http": 200,
+      "quotes": 2,
+      "found": 0,
+      "missing": [
+        "p5/term0",
+        "p5/term1"
+      ],
+      "known": "replaced",
+      "note": "The ministry reused this address for the June 2026 agreement. The January quotes come from the PR Newswire copy of the 2 Jan 2026 statement, kept in the saved copy."
+    },
+    {
+      "id": "mof_2026_01_29",
+      "title": "Official Creditor Committee assessment: AIP noncompliant",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-01-29",
+      "url": "https://www.mofed.gov.et/blog/ethiopia-announces-assessment-of-official-creditor-committee-that-published-terms-of-eurobond-restructuring-are-noncompliant-with-the-comparability-of-treatment-principle/",
+      "state": "ok",
+      "http": 200,
+      "quotes": 6,
+      "found": 6,
+      "missing": []
+    },
+    {
+      "id": "mof_2026_05_20",
+      "title": "Official statement on comparability of treatment",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-05-20",
+      "url": "https://www.mofed.gov.et/blog/ethiopias-official-statement-on-comparability-of-treatment-external-debt-restructuring/",
+      "state": "ok",
+      "http": 200,
+      "quotes": 1,
+      "found": 1,
+      "missing": []
+    },
+    {
+      "id": "mof_2026_05_27",
+      "title": "Update on the restructuring (revised proposal)",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-05-27",
+      "url": "https://www.mofed.gov.et/blog/update-on-the-restructuring-of-ethiopias-6625-notes-due-2024/",
+      "state": "ok",
+      "http": 200,
+      "quotes": 9,
+      "found": 9,
+      "missing": []
+    },
+    {
+      "id": "mof_2026_06_29",
+      "title": "Agreement in principle with the Ad Hoc Committee (June 2026)",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-06-29",
+      "url": "https://www.mofed.gov.et/blog/ethiopia-reaches-agreement-in-principle-with-ad-hoc-committee-of-bondholders-on-principal-financial-terms-of-restructuring-of-2024-notes/",
+      "state": "ok",
+      "http": 200,
+      "quotes": 3,
+      "found": 3,
+      "missing": []
+    },
+    {
+      "id": "mof_2026_08_20",
+      "title": "Favourable comparability of treatment assessment",
+      "publisher": "Ethiopia Ministry of Finance, with the OCC co-chairs' letter",
+      "date": "2026-08-20",
+      "url": "https://www.mofed.gov.et/blog/ethiopia-announces-favourable-comparability-of-treatment-assessment-of-official-creditor-committee-regarding-agreed-terms-of-eurobond-restructuring/",
+      "state": "ok",
+      "http": 200,
+      "quotes": 3,
+      "found": 3,
+      "missing": []
+    },
+    {
+      "id": "mof_2026_11_25",
+      "title": "Launch of exchange offer and consent solicitation",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-11-25",
+      "url": "https://www.mofed.gov.et/blog/launch-on-exchange-offer-and-consent-solicitation-in-respect-of-ethiopias-usd-1bn-eurobond/",
+      "state": "ok",
+      "http": 200,
+      "quotes": 5,
+      "found": 5,
+      "missing": []
+    },
+    {
+      "id": "ahg_2026_06_29",
+      "title": "Statement on the conclusion of restricted discussions",
+      "publisher": "Ethiopia Ad Hoc Bondholder Committee (PR Newswire)",
+      "date": "2026-06-29",
+      "url": "https://www.prnewswire.com/news-releases/ethiopia-ad-hoc-bondholder-committee-statement-on-the-conclusion-of-restricted-discussions-with-ethiopia-regarding-the-defaulted-2024-notes-302813708.html",
+      "state": "ok",
+      "http": 200,
+      "quotes": 2,
+      "found": 2,
+      "missing": []
+    },
+    {
+      "id": "imf_2025_01_17",
+      "title": "Press Release 25/006, second ECF review",
+      "publisher": "IMF",
+      "date": "2025-01-17",
+      "url": "https://www.imf.org/en/News/Articles/2025/01/17/pr25006-ethiopia-imf-executive-board-completes-second-review-ecf-arrangement",
+      "state": "changed",
+      "http": 200,
+      "quotes": 1,
+      "found": 0,
+      "missing": [
+        "imf/imf-eurobond"
+      ],
+      "known": "manual",
+      "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
+    },
+    {
+      "id": "imf_2025_07_02",
+      "title": "Press Release 25/234, third ECF review",
+      "publisher": "IMF",
+      "date": "2025-07-02",
+      "url": "https://www.imf.org/en/news/articles/2025/07/02/pr-25234-ethiopia-imf-completes-3rd-rev-under-ecf-arrang-and-2025-art-iv-consult",
+      "state": "changed",
+      "http": 200,
+      "quotes": 1,
+      "found": 0,
+      "missing": [
+        "imf/imf-comparable"
+      ],
+      "known": "manual",
+      "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
+    },
+    {
+      "id": "imf_2026_01_16",
+      "title": "Press Release 26/009, fourth ECF review",
+      "publisher": "IMF",
+      "date": "2026-01-16",
+      "url": "https://www.imf.org/en/News/Articles/2026/01/16/pr-26009-ethiopia-imf-completes-4th-rev-under-ecf-arrangement",
+      "state": "changed",
+      "http": 200,
+      "quotes": 1,
+      "found": 0,
+      "missing": [
+        "occ/occ-mou"
+      ],
+      "known": "manual",
+      "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
+    },
+    {
+      "id": "imf_2026_07_01",
+      "title": "Press Release 26/235, fifth ECF review",
+      "publisher": "IMF",
+      "date": "2026-07-01",
+      "url": "https://www.imf.org/en/news/articles/2026/07/01/pr26235-ethiopia-imf-completes-5th-review-under-ecf-arrangement",
+      "state": "ok",
+      "http": 200,
+      "quotes": 0,
+      "found": 0,
+      "missing": []
+    }
+  ],
+  "feeds": [
+    {
+      "url": "https://www.mofed.gov.et/blog/",
+      "state": "ok",
+      "http": 200,
+      "links_matched": 0
+    }
+  ],
+  "new_items": [],
+  "due": []
+}

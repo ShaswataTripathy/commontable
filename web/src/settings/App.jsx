@@ -4,7 +4,7 @@ import { SiteHeader } from "../shared/SiteHeader.jsx";
 import { SettingsForm } from "../shared/Settings.jsx";
 import { MountPoint, StatusLine, useKeyStatus } from "../shared/Assistant.jsx";
 
-const NAMES = { "": "the home page", "./": "the home page", "index.html": "the home page", "workbench.html": "the workbench", "about.html": "How it works" };
+const NAMES = { "": "the home page", "./": "the home page", "index.html": "the home page", "workbench.html": "the workbench", "about.html": "How it works", "updates.html": "Updates" };
 
 export function App({ desk, tableBase }) {
   const status = useKeyStatus();
