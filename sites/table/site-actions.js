@@ -1,6 +1,7 @@
 // CommonTable's site actions. Only names in the manifest's actions.agentTools become
 // model tools, called website_<name>.
 import { App, VERDICTS } from "./js/store.js";
+import { proposalStatus } from "./js/watch-core.js";
 
 export class SiteActions {
   static registerActions(actions) {
@@ -84,6 +85,32 @@ export class SiteActions {
         },
       },
       execute: (args) => App.page.record(args.target, args.answers),
+    };
+  }
+
+  // Shared with other agent sites. Public data only: the case file and the watch's latest
+  // check, never what a visitor has put on the table.
+  static caseStatusAction() {
+    return {
+      name: "get_case_status",
+      description: "Read where the case stands today: each proposal with its date, its recorded outcomes or what its dates say now (open, closed, overdue), and when the sources were last checked against the live web. Changes nothing.",
+      effect: "read",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: async () => {
+        const c = App.page.case;
+        const watch = await fetch(new URL("./status.json", import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        return {
+          case: c.title,
+          proposals: c.proposals.map((p) => ({
+            id: p.id, date: p.date, title: p.title, by: p.by, terms: p.short,
+            outcome: p.outcome.map((o) => ({ party: c.desks[o.party].short, result: o.result, quote: o.text, source: c.sources[o.source]?.url })),
+            status: proposalStatus(p).label || "decided",
+            dates: (p.milestones || []).map((m) => ({ date: m.date, what: m.label, quote: m.text })),
+          })),
+          desks: Object.values(c.desks).map((d) => ({ party: d.party, network: d.network })),
+          sources_checked: watch && { at: watch.checked_at, quotes_found_live: `${watch.summary.quotes_live} of ${watch.summary.quotes}`, needing_review: watch.summary.attention + watch.summary.new_items + watch.summary.due },
+        };
+      },
     };
   }
 }

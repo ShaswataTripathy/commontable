@@ -167,11 +167,12 @@ function buildTable() {
   const out = join(OUT, "table");
   rmSync(out, { recursive: true, force: true });
   const T = join(ROOT, "sites/table");
-  for (const p of ["js/arbiter.js", "js/table.js", "js/spec.js", "site-actions.js"]) {
+  for (const p of ["js/arbiter.js", "js/table.js", "js/spec.js", "site-actions.js", "bridge/bridge-actions.js"]) {
     mkdirSync(dirname(join(out, p)), { recursive: true });
     cpSync(join(T, p), join(out, p));
   }
   cpSync(join(ROOT, "lib/quote-check.js"), join(out, "js/quote-check.js"));
+  cpSync(join(ROOT, "lib/watch-core.js"), join(out, "js/watch-core.js"));
   cpSync(join(ROOT, "sites/_shared/shell.js"), join(out, "js/shell.js"));
   cpSync(join(ROOT, "sites/_shared/providers.js"), join(out, "js/providers.js"));
   cpSync(join(SKILL, "runtime"), join(out, "runtime"), { recursive: true });
