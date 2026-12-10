@@ -3,13 +3,11 @@
 import { SiteActions } from "../site-actions.js";
 
 class BridgeActions {
-  static EVERY_SITE = ["*"];
-
   static registerActions(actions) {
     actions.register({
       ...SiteActions.findConditionsAction(),
       availability: "bridge",
-      callerOrigins: BridgeActions.EVERY_SITE,
+      callerOrigins: ["*"],
     });
   }
 }

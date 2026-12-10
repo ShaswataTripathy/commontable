@@ -250,6 +250,30 @@ export const RECORDED = ${JSON.stringify(recorded, null, 2)};
 console.log("\n== table");
 buildTable();
 
+// The React desk page is the same file for every desk, so crawlers and agents that don't run
+// JavaScript saw four identical pages. Give each its own title, description and plain-text conditions.
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function deskStaticText(out, key) {
+  const desk = kase.desks[key];
+  const src = Object.fromEntries(kase.sources.map((s) => [s.id, s]));
+  const item = (c) => `<li><b>${esc(c.topic)}</b>: "${esc(c.text)}" (${esc(src[c.source]?.title || c.source)}, ${esc(src[c.source]?.date || "")})${c.note ? ` ${esc(c.note)}` : ""}</li>`;
+  const text = `<noscript>
+    <h1>${esc(desk.party)}</h1>
+    <p>Unofficial desk for ${esc(kase.title)}. ${esc(desk.about)}</p>
+    <h2>Published conditions</h2>
+    <ul>${desk.conditions.map(item).join("")}</ul>
+    <h2>Known but not published</h2>
+    <ul>${desk.unpublished.map(item).join("")}</ul>
+    <p>The same data as JSON: <a href="conditions.json">conditions.json</a>. Agent network: ${esc(`${urls.desks[key]}/${key}_desk`)}. Not advice.</p>
+  </noscript>`;
+  const file = join(out, "index.html");
+  const html = readFileSync(file, "utf8")
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(desk.short)} desk · CommonTable</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(`Unofficial desk: the ${desk.party}'s published conditions in ${kase.title}, quoted from public documents.`)}">`)
+    .replace(/<noscript>[\s\S]*?<\/noscript>/, text);
+  writeFileSync(file, html);
+}
+
 // ---------------- the React interface (web/dist) ----------------
 // The agent files above stay as built; only the pages and their styles are replaced.
 function applyReactUi() {
@@ -264,7 +288,11 @@ function applyReactUi() {
   const table = join(OUT, "table");
   swap(table, [["index.html", "index.html"], ["workbench.html", "workbench.html"], ["about.html", "about.html"], ["settings.html", "settings.html"]]);
   cpSync(join(ROOT, "sites/table/js/store.js"), join(table, "js/store.js"));
-  for (const key of Object.keys(kase.desks)) swap(join(OUT, `desk-${key}`), [["desk.html", "index.html"], ["settings.html", "settings.html"]]);
+  for (const key of Object.keys(kase.desks)) {
+    const out = join(OUT, `desk-${key}`);
+    swap(out, [["desk.html", "index.html"], ["settings.html", "settings.html"]]);
+    deskStaticText(out, key);
+  }
   console.log("React interface applied to all sites");
 }
 applyReactUi();
