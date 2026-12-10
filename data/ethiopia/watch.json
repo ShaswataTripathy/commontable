@@ -4,7 +4,17 @@
     {
       "url": "https://www.mofed.gov.et/blog/",
       "publisher": "Ethiopia Ministry of Finance",
-      "match": ["eurobond", "bondholder", "notes due 2024", "2024 notes", "6.625", "exchange offer", "consent solicitation", "comparability of treatment", "official creditor"]
+      "match": [
+        "eurobond",
+        "bondholder",
+        "notes due 2024",
+        "2024 notes",
+        "6.625",
+        "exchange offer",
+        "consent solicitation",
+        "comparability of treatment",
+        "official creditor"
+      ]
     }
   ],
   "sources": {
@@ -12,9 +22,25 @@
       "expect": "replaced",
       "note": "The ministry reused this address for the June 2026 agreement. The January quotes come from the PR Newswire copy of the 2 Jan 2026 statement, kept in the saved copy."
     },
-    "imf_2025_01_17": { "expect": "manual", "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser." },
-    "imf_2025_07_02": { "expect": "manual", "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser." },
-    "imf_2026_01_16": { "expect": "manual", "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser." },
-    "imf_2026_07_01": { "expect": "manual", "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser." }
+    "imf_2025_01_17": {
+      "expect": "manual",
+      "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
+    },
+    "imf_2025_07_02": {
+      "expect": "manual",
+      "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
+    },
+    "imf_2026_01_16": {
+      "expect": "manual",
+      "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
+    },
+    "imf_2026_07_01": {
+      "expect": "manual",
+      "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
+    },
+    "ahg_2026_06_29": {
+      "expect": "manual",
+      "note": "PR Newswire refuses requests from GitHub's servers. From a home connection on 10 Dec 2026 both quotes were found."
+    }
   }
 }
