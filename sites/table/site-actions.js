@@ -3,6 +3,9 @@
 import { App, VERDICTS } from "./js/store.js";
 import { proposalStatus } from "./js/watch-core.js";
 
+// The watch commits its result here every few hours; the copy served with the site is the fallback.
+const LIVE_STATUS = "https://raw.githubusercontent.com/ShaswataTripathy/commontable/main/data/ethiopia/status.json";
+
 export class SiteActions {
   static registerActions(actions) {
     actions.register(SiteActions.getCaseAction());
@@ -98,7 +101,8 @@ export class SiteActions {
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: async () => {
         const c = App.page.case;
-        const watch = await fetch(new URL("./status.json", import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        const get = (u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        const watch = (await get(LIVE_STATUS)) || (await get(new URL("./status.json", import.meta.url)));
         return {
           case: c.title,
           proposals: c.proposals.map((p) => ({
