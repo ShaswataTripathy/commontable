@@ -1,13 +1,13 @@
 {
   "case": "ethiopia-2024-notes",
-  "checked_at": "2026-12-10T07:38:54.774Z",
+  "checked_at": "2026-12-10T07:39:57.148Z",
   "summary": {
     "sources": 13,
-    "ok": 8,
+    "ok": 9,
     "known": 4,
-    "attention": 1,
+    "attention": 0,
     "quotes": 48,
-    "quotes_live": 41,
+    "quotes_live": 43,
     "new_items": 0,
     "due": 0
   },
@@ -119,10 +119,10 @@
       "publisher": "Ethiopia Ad Hoc Bondholder Committee (PR Newswire)",
       "date": "2026-06-29",
       "url": "https://www.prnewswire.com/news-releases/ethiopia-ad-hoc-bondholder-committee-statement-on-the-conclusion-of-restricted-discussions-with-ethiopia-regarding-the-defaulted-2024-notes-302813708.html",
-      "state": "blocked",
-      "http": 403,
+      "state": "ok",
+      "http": 200,
       "quotes": 2,
-      "found": null,
+      "found": 2,
       "missing": []
     },
     {
