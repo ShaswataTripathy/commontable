@@ -23,16 +23,24 @@ const statusFile = join(dir, "status.json");
 let kase = JSON.parse(readFileSync(caseFile, "utf8"));
 const status = existsSync(statusFile) ? JSON.parse(readFileSync(statusFile, "utf8")) : null;
 
+// Busy or rate-limited providers get four more tries, 10 s to 80 s apart.
 async function ask(messages) {
-  const res = await fetch(`${BASE}/chat/completions`, {
-    method: "POST",
-    headers: { "content-type": "application/json", ...(KEY ? { authorization: `Bearer ${KEY}` } : {}) },
-    body: JSON.stringify({ model: MODEL, messages, temperature: 0, stream: false }),
-    signal: AbortSignal.timeout(300000),
-  });
-  if (!res.ok) throw new Error(`model HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const j = await res.json();
-  return j.choices?.[0]?.message?.content ?? "";
+  for (let i = 0; ; i++) {
+    const res = await fetch(`${BASE}/chat/completions`, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...(KEY ? { authorization: `Bearer ${KEY}` } : {}) },
+      body: JSON.stringify({ model: MODEL, messages, temperature: 0, stream: false }),
+      signal: AbortSignal.timeout(300000),
+    });
+    if (res.ok) return (await res.json()).choices?.[0]?.message?.content ?? "";
+    const body = (await res.text()).slice(0, 200);
+    if (i < 4 && (res.status === 429 || res.status >= 500)) {
+      console.log(`  model HTTP ${res.status}, retrying in ${10 * 2 ** i}s`);
+      await new Promise((r) => setTimeout(r, 10000 * 2 ** i));
+      continue;
+    }
+    throw new Error(`model HTTP ${res.status}: ${body}`);
+  }
 }
 
 const items = arg("--url")
