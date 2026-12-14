@@ -1,6 +1,6 @@
 {
   "case": "ethiopia-2024-notes",
-  "checked_at": "2026-12-13T07:33:49.695Z",
+  "checked_at": "2026-12-14T03:46:55.127Z",
   "summary": {
     "sources": 13,
     "ok": 9,
@@ -131,11 +131,13 @@
       "publisher": "IMF",
       "date": "2025-01-17",
       "url": "https://www.imf.org/en/News/Articles/2025/01/17/pr25006-ethiopia-imf-executive-board-completes-second-review-ecf-arrangement",
-      "state": "blocked",
-      "http": 429,
+      "state": "changed",
+      "http": 200,
       "quotes": 1,
-      "found": null,
-      "missing": [],
+      "found": 0,
+      "missing": [
+        "imf/imf-eurobond"
+      ],
       "known": "manual",
       "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
     },
@@ -161,11 +163,13 @@
       "publisher": "IMF",
       "date": "2026-01-16",
       "url": "https://www.imf.org/en/News/Articles/2026/01/16/pr-26009-ethiopia-imf-completes-4th-rev-under-ecf-arrangement",
-      "state": "blocked",
-      "http": 429,
+      "state": "changed",
+      "http": 200,
       "quotes": 1,
-      "found": null,
-      "missing": [],
+      "found": 0,
+      "missing": [
+        "occ/occ-mou"
+      ],
       "known": "manual",
       "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
     },
