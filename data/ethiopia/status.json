@@ -201,7 +201,13 @@
       "publisher": "Ethiopia Ministry of Finance",
       "feed": "https://www.mofed.gov.et/blog/",
       "first_seen": "2026-12-15T01:39:26.945Z",
-      "draft": null
+      "draft": {
+        "at": "2026-12-15T01:40:52.336Z",
+        "model": "models/gemini-3.8-flash",
+        "added": 3,
+        "rejected": 1,
+        "relevant": true
+      }
     }
   ],
   "due": [

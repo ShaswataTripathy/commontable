@@ -107,6 +107,14 @@
       "date": "2026-07-01",
       "title": "Press Release 26/235, fifth ECF review",
       "url": "https://www.imf.org/en/news/articles/2026/07/01/pr26235-ethiopia-imf-completes-5th-review-under-ecf-arrangement"
+    },
+    {
+      "id": "mof_2026_12_14",
+      "file": "mof_2026_12_14.txt",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-12-14",
+      "title": "Results of exchange offer and consent solicitation",
+      "url": "https://www.mofed.gov.et/blog/announcement-of-the-results-of-the-exchange-offer-and-consent-solicitation-for-ethiopias-usd-1-billion-eurobond/"
     }
   ],
   "desks": {
@@ -464,6 +472,13 @@
           "text": "The Invitation commences on 25 November 2026 and expires at 5:00 p.m. (New York Time) on 11 December 2026"
         },
         {
+          "date": "2026-12-11",
+          "kind": "closes",
+          "label": "expiration time",
+          "source": "mof_2026_12_14",
+          "text": "The Invitation expired at 5:00 p.m. (New York Time) on 11 December 2026 (the “ Expiration Time ”)."
+        },
+        {
           "date": "2026-12-18",
           "kind": "settles",
           "label": "Expected settlement",
@@ -471,11 +486,25 @@
           "text": "Cash Consideration on the Settlement Date , expected to be 18 December 2026"
         },
         {
+          "date": "2026-12-18",
+          "kind": "settles",
+          "label": "expected settlement date",
+          "source": "mof_2026_12_14",
+          "text": "Settlement is expected on 18 December 2026 (the “ Settlement Date ”), subject to satisfaction or, where permitted, waiver of the remaining Settlement Conditions."
+        },
+        {
           "date": "2026-12-31",
           "kind": "lapses",
           "label": "Longstop: offer ends if not settled",
           "source": "mof_2026_11_25",
           "text": "If settlement does not occur on or before 31 December 2026"
+        },
+        {
+          "date": "2026-12-31",
+          "kind": "lapses",
+          "label": "automatic termination deadline",
+          "source": "mof_2026_12_14",
+          "text": "If settlement does not occur by 31 December 2026, the Invitation will automatically terminate and the Existing Notes will be released from Blocking."
         }
       ]
     }
