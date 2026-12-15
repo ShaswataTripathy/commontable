@@ -1,6 +1,6 @@
 {
   "case": "ethiopia-2024-notes",
-  "checked_at": "2026-12-14T03:46:55.127Z",
+  "checked_at": "2026-12-15T01:39:26.945Z",
   "summary": {
     "sources": 13,
     "ok": 9,
@@ -8,7 +8,7 @@
     "attention": 0,
     "quotes": 49,
     "quotes_live": 44,
-    "new_items": 0,
+    "new_items": 1,
     "due": 1
   },
   "sources": [
@@ -191,10 +191,19 @@
       "url": "https://www.mofed.gov.et/blog/",
       "state": "ok",
       "http": 200,
-      "links_matched": 0
+      "links_matched": 1
     }
   ],
-  "new_items": [],
+  "new_items": [
+    {
+      "url": "https://www.mofed.gov.et/blog/announcement-of-the-results-of-the-exchange-offer-and-consent-solicitation-for-ethiopias-usd-1-billion-eurobond/",
+      "title": "ANNOUNCEMENT OF THE RESULTS OF THE EXCHANGE OFFER AND CONSENT SOLICITATION FOR ETHIOPIA’s USD 1 BILLION EUROBOND",
+      "publisher": "Ethiopia Ministry of Finance",
+      "feed": "https://www.mofed.gov.et/blog/",
+      "first_seen": "2026-12-15T01:39:26.945Z",
+      "draft": null
+    }
+  ],
   "due": [
     {
       "proposal": "p8",
