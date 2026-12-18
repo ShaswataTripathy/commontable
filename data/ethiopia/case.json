@@ -107,6 +107,14 @@
       "date": "2026-07-01",
       "title": "Press Release 26/235, fifth ECF review",
       "url": "https://www.imf.org/en/news/articles/2026/07/01/pr26235-ethiopia-imf-completes-5th-review-under-ecf-arrangement"
+    },
+    {
+      "id": "mof_2026_12_14",
+      "file": "mof_2026_12_14.txt",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-12-14",
+      "title": "Results of the exchange offer and consent solicitation",
+      "url": "https://www.mofed.gov.et/blog/announcement-of-the-results-of-the-exchange-offer-and-consent-solicitation-for-ethiopias-usd-1-billion-eurobond/"
     }
   ],
   "desks": {
@@ -454,7 +462,14 @@
           "text": "The Written Resolution requires valid Participation Instructions or Consent Only Instructions (as applicable) from Holders of at least 75 per cent. of the outstanding principal amount of Existing Notes"
         }
       ],
-      "outcome": [],
+      "outcome": [
+        {
+          "party": "bondholders",
+          "result": "accepted",
+          "source": "mof_2026_12_14",
+          "text": "Together, these represent U.S.$984,582,000 in aggregate principal amount of Existing Notes, or 98.4582 per cent. of the outstanding principal amount (as determined under the Memorandum), exceeding the required threshold of 75 per cent."
+        }
+      ],
       "milestones": [
         {
           "date": "2026-12-11",

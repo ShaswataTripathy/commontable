@@ -11,6 +11,9 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const kase = JSON.parse(readFileSync(join(ROOT, "data/ethiopia/case.json"), "utf8"));
+// These tests use the case as it stood before the exchange offer's result was published.
+kase.sources = kase.sources.filter((x) => x.date < "2026-12-01");
+kase.proposals.find((p) => p.id === "p8").outcome = [];
 const p8 = kase.proposals.find((p) => p.id === "p8");
 
 test("the exchange offer reads open, then closed, then overdue as the dates pass", () => {
