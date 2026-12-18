@@ -27,4 +27,6 @@ jobs:
         env:
           PREFIX: ${{ github.ref_name != 'main' && format('{0}.', github.ref_name) || '' }}
           SITE: ${{ matrix.site }}
+          # For the one real model request. A key with a low spending limit.
+          CONFORMANCE_OTARI_API_KEY: ${{ secrets.CONFORMANCE_OTARI_API_KEY }}
         run: node conformance/check_site.mjs "https://${PREFIX}${SITE}.pages.dev/"
