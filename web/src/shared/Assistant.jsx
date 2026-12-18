@@ -4,6 +4,7 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { KeyRound, PlayCircle } from "lucide-react";
 import { bootAssistant, loadModule } from "./core.js";
+import { SettingsForm } from "./Settings.jsx";
 
 // Whether this site has an AI key. Pages with the assistant read its status line; other
 // pages read the saved setup directly.
@@ -80,11 +81,12 @@ export function AssistantDock({ title, intro, onReplay, canReplay }) {
         <p className="mt-0.5 text-[11px] leading-4 text-ink-2">Answers are written by an AI model and can be wrong. Check the quoted source.</p>
       </div>
       {status === "needs-key" && (
-        <div className="mx-3 mt-3 flex-none rounded-lg border border-accent/30 bg-accent-soft/60 p-3">
+        <div className="mx-3 mt-3 max-h-[60%] flex-none overflow-y-auto rounded-lg border border-accent/30 bg-accent-soft/60 p-3">
           <p className="font-display text-sm font-bold text-ink">No AI key? You can still explore.</p>
           <p className="mt-1 text-[13px] leading-[19px] text-ink-2">{intro}</p>
+          <div className="mt-3"><SettingsForm compact /></div>
           <div className="mt-2 flex flex-wrap gap-2">
-            <a href={settingsLink()} className="inline-flex items-center gap-1.5 rounded-md bg-graphite px-3 py-1.5 font-display text-[13px] font-semibold text-white hover:bg-ink"><KeyRound className="size-4" aria-hidden="true" />Connect a key</a>
+            <a href={settingsLink()} className="inline-flex items-center gap-1.5 rounded-md border border-line-2 bg-surface px-3 py-1.5 font-display text-[13px] font-semibold hover:bg-surface-2"><KeyRound className="size-4" aria-hidden="true" />All settings</a>
             {canReplay && <button type="button" onClick={onReplay} className="inline-flex items-center gap-1.5 rounded-md border border-line-2 bg-surface px-3 py-1.5 font-display text-[13px] font-semibold hover:bg-surface-2"><PlayCircle className="size-4" aria-hidden="true" />Watch a recorded replay</button>}
           </div>
         </div>

@@ -2,9 +2,10 @@ import { useState } from "react";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { fmtDate, useStore } from "../shared/core.js";
 import { Kicker } from "../shared/ui.jsx";
-import { AssistantDock, useKeyStatus, settingsLink } from "../shared/Assistant.jsx";
+import { AssistantDock, useKeyStatus } from "../shared/Assistant.jsx";
 import { SiteHeader } from "../shared/SiteHeader.jsx";
 import { Workbench } from "./Workbench.jsx";
+import { askEveryDesk } from "./ask.js";
 import { proposalStatus } from "../../../lib/watch-core.js";
 
 const OUTCOME = { accepted: "bg-pass", rejected: "bg-fail" };
@@ -80,33 +81,7 @@ export function App({ store }) {
   const keyStatus = useKeyStatus();
   const target = store.target();
 
-  const ask = () => {
-    const t = store.target();
-    const input = document.querySelector("#ns-input");
-    const send = document.querySelector("#ns-send");
-    if (!t) return;
-    if (keyStatus !== "connected" || !input || !send) {
-      location.href = settingsLink();
-      return;
-    }
-    input.value = t.id === "custom" ? `Put my term on the table to every desk: ${t.short}, as of ${t.date}.` : `Put "${t.title}" (${t.id}) to every desk.`;
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    store.setAsking(true);
-    send.click();
-    setTab("assistant");
-    // Watch the runtime's turn. If it ends with no answers recorded (an error, a declined
-    // desk, a timeout), leave the "asking" state and say so instead of spinning forever.
-    let seenActive = false;
-    const watch = setInterval(() => {
-      const active = document.querySelector(".ns-inputbar")?.dataset.turnActive === "true";
-      if (active) seenActive = true;
-      else if (seenActive) {
-        clearInterval(watch);
-        store.endRunWithoutAnswers("The run ended without answers from the desks. The chat shows why; you can ask again.");
-      }
-    }, 600);
-    setTimeout(() => clearInterval(watch), 180000);
-  };
+  const ask = () => { if (askEveryDesk(store, keyStatus)) setTab("assistant"); };
 
   // Phones show one panel at a time; large screens show all three.
   const zone = (name) => (tab === name ? "flex" : "hidden lg:flex");

@@ -38,7 +38,9 @@ function setField(sel, value) {
   return true;
 }
 
-export function SettingsForm() {
+// compact: provider, key and save only, for the form inside the assistant.
+// The data-agent-check marks let the challenge's conformance check find the fields.
+export function SettingsForm({ compact = false }) {
   const [providers, setProviders] = useState([]);
   const [name, setName] = useState("");
   const [key, setKey] = useState("");
@@ -124,7 +126,7 @@ export function SettingsForm() {
 
   return (
     <div className="grid gap-4">
-      {inUse && <p className="rounded-md border border-line bg-surface-2 px-3 py-2 text-[13px] text-ink-2">{inUse}</p>}
+      {!compact && inUse && <p className="rounded-md border border-line bg-surface-2 px-3 py-2 text-[13px] text-ink-2">{inUse}</p>}
       <form onSubmit={save} className="grid gap-3">
         <label className="grid gap-1">
           <span className="font-display text-sm font-semibold">Provider</span>
@@ -135,8 +137,8 @@ export function SettingsForm() {
         </label>
         <label className="grid gap-1">
           <span className="font-display text-sm font-semibold">API key</span>
-          <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={savedHere ? "Leave empty to keep your saved key" : "Paste your key here"} className="rounded-md border border-line-2 bg-surface px-3 py-2 font-mono text-sm" />
-          {!isOther && KEY_PAGE[name] && <span className="text-xs text-ink-2">Create one at {KEY_PAGE[name]} (links below).</span>}
+          <input type="password" data-agent-check="key" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={savedHere ? "Leave empty to keep your saved key" : "Paste your key here"} className="rounded-md border border-line-2 bg-surface px-3 py-2 font-mono text-sm" />
+          {!isOther && KEY_PAGE[name] && <span className="text-xs text-ink-2">Create one at {KEY_PAGE[name]}{compact ? "" : " (links below)"}.</span>}
         </label>
         {isOther ? (
           <div className="grid gap-3">
@@ -150,7 +152,7 @@ export function SettingsForm() {
             </label>
             <p className="text-xs text-ink-2">The address must accept calls from a web page (CORS).</p>
           </div>
-        ) : (
+        ) : !compact && (
           <div className="grid gap-3">
             <label className="grid gap-1">
               <span className="font-display text-sm font-semibold">Model</span>
@@ -164,10 +166,10 @@ export function SettingsForm() {
           </div>
         )}
         <div className="flex flex-wrap gap-2">
-          <button type="submit" className="inline-flex items-center gap-1.5 rounded-md bg-graphite px-4 py-2 font-display text-sm font-semibold text-white hover:bg-ink"><KeyRound className="size-4" aria-hidden="true" />Save and start</button>
+          <button type="submit" data-agent-check="key-save" className="inline-flex items-center gap-1.5 rounded-md bg-graphite px-4 py-2 font-display text-sm font-semibold text-white hover:bg-ink"><KeyRound className="size-4" aria-hidden="true" />Save and start</button>
           {signInSel && slot(signInSel) && <button type="button" onClick={() => slot(signInSel).click()} className="inline-flex items-center gap-1.5 rounded-md border border-line-2 px-3 py-2 font-display text-sm font-semibold hover:bg-surface-2"><LogIn className="size-4" aria-hidden="true" />Sign in instead</button>}
         </div>
-        <div className="rounded-md border border-line px-3 py-2">
+        {!compact && <div className="rounded-md border border-line px-3 py-2">
           {!confirmReset ? (
             <button type="button" onClick={() => setConfirmReset(true)} className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-fail hover:underline"><Trash2 className="size-4" aria-hidden="true" />Reset AI settings</button>
           ) : (
@@ -179,11 +181,11 @@ export function SettingsForm() {
               </div>
             </div>
           )}
-        </div>
+        </div>}
         {message && <p role="status" className="text-[13px] text-open">{message}</p>}
       </form>
 
-      <div className="border-t border-line pt-3">
+      {!compact && <div className="border-t border-line pt-3">
         <p className="font-display text-sm font-semibold">Need a key?</p>
         <p className="mt-0.5 text-xs text-ink-2">An API key is a private code from an AI provider. Create one on the provider's site, then paste it above. Use one with a low spending limit.</p>
         <ul className="mt-2 grid gap-1">
@@ -191,7 +193,7 @@ export function SettingsForm() {
             <li key={x.name}><a href={x.keyUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent-2 hover:underline">{x.name}<ExternalLink className="size-3" aria-hidden="true" /></a> <span className="text-xs text-ink-2">· {x.accessNote}</span></li>
           ))}
         </ul>
-      </div>
+      </div>}
     </div>
   );
 }

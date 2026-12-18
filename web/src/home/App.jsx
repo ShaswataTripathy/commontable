@@ -1,5 +1,8 @@
 import { ArrowRight, BookOpen, FileText, Gavel, LayoutDashboard, Scale, Split, CalendarClock, Quote as QuoteIcon } from "lucide-react";
-import { fmtDate, PARTIES } from "../shared/core.js";
+import { fmtDate, PARTIES, useStore } from "../shared/core.js";
+import { AssistantDock, useKeyStatus } from "../shared/Assistant.jsx";
+import { Workbench } from "../table/Workbench.jsx";
+import { askEveryDesk } from "../table/ask.js";
 import { PartyDot, PARTY, Kicker } from "../shared/ui.jsx";
 import { SiteHeader } from "../shared/SiteHeader.jsx";
 import { useWatchStatus, ago } from "../shared/watch.js";
@@ -46,7 +49,31 @@ function Freshness() {
   );
 }
 
-export function App({ c }) {
+// The assistant and the table it fills, live on the home page.
+function TryIt({ store }) {
+  useStore(store);
+  const keyStatus = useKeyStatus();
+  const target = store.target();
+  const canReplay = !!(target && store.recordedFor(target.id));
+  return (
+    <Section id="try" kicker="Try it here" title="Ask the four desks and watch the table fill">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <aside aria-label="Assistant" className="flex h-[640px] flex-col overflow-hidden rounded-lg border border-line bg-surface lg:sticky lg:top-[76px] lg:order-2 lg:h-[calc(100dvh-96px)] lg:max-h-[760px]">
+          <AssistantDock
+            title="CommonTable assistant"
+            intro={canReplay ? "Watch a recorded run of this proposal, or connect your own AI key to ask the four desks live." : "Connect your own AI key to ask the four desks live. Your key stays in this browser."}
+            canReplay={canReplay}
+            onReplay={() => store.replay()}
+          />
+        </aside>
+        <div className="min-w-0 lg:order-1"><Workbench store={store} onAsk={() => askEveryDesk(store, keyStatus)} /></div>
+      </div>
+    </Section>
+  );
+}
+
+export function App({ store }) {
+  const c = store.case;
   return (
     <div className="min-h-dvh bg-canvas">
       <SiteHeader current="home" />
@@ -80,6 +107,8 @@ export function App({ c }) {
             </ul>
           </div>
         </section>
+
+        <TryIt store={store} />
 
         <Section kicker="The problem" title="Deals stall on one question: is every creditor treated fairly?">
           <div className="grid gap-3 md:grid-cols-3">

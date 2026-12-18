@@ -1,0 +1,30 @@
+# Runs the challenge's own Stage 1 check on every site, each on its own machine.
+# On main it checks the live sites; on another branch, that branch's Cloudflare previews.
+name: stage1
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage1-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [commontable, commontable-occ, commontable-bondholders, commontable-ethiopia, commontable-imf]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check
+        env:
+          PREFIX: ${{ github.ref_name != 'main' && format('{0}.', github.ref_name) || '' }}
+          SITE: ${{ matrix.site }}
+        run: node conformance/check_site.mjs "https://${PREFIX}${SITE}.pages.dev/"
