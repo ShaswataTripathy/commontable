@@ -60,8 +60,11 @@ export class Arbiter {
   }
 
   // Reads the verdict and rule id from a desk's own reply ("Verdict: …", "Condition: …").
+  // Some models think aloud first, so only the last block that starts a line counts.
   static parseReply(text) {
-    const s = String(text || "").replace(/\*/g, "");
+    const all = String(text || "").replace(/\*/g, "");
+    const starts = [...all.matchAll(/^[ \t>#-]*Verdict:\s*(?:no conflict|conflict|cannot decide)\b/gim)];
+    const s = starts.length ? all.slice(starts.at(-1).index) : all;
     const v = s.match(/Verdict:\s*(no conflict|conflict|cannot decide)/i);
     const c = s.match(/Condition:\s*([^\s,;]+)/i);
     return { verdict: v ? v[1].toLowerCase() : null, condition_id: c && !/^(none|n\/?a|-)$/i.test(c[1]) ? c[1] : "" };

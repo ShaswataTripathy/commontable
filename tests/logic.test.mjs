@@ -144,6 +144,31 @@ test("a conflict resting on a party's own negotiating offer becomes cannot decid
   assert.equal(ok.check, "quote verified");
 });
 
+test("a desk that thinks aloud is read from its final answer", () => {
+  const text = "Verdict: CONFLICT? Condition: if the warrant is a VRI, maybe.\nLet me check again.\n\nVerdict: CANNOT DECIDE\nCondition: occ-weighting\nQuote: none\nReason: x";
+  assert.deepEqual(Arbiter.parseReply(text), { verdict: "cannot decide", condition_id: "occ-weighting" });
+  assert.deepEqual(Arbiter.parseReply("The Condition: if it applies.\n**Verdict:** NO CONFLICT\n**Condition:** occ-warrant\nQuote: y"), { verdict: "no conflict", condition_id: "occ-warrant" });
+});
+
+test("a model request is tried again only for a dropped connection or a busy provider", async () => {
+  const { modelFetch } = await import("../sites/_shared/model-fetch.js");
+  const real = globalThis.fetch;
+  const play = async (steps, options = {}) => {
+    let n = 0;
+    globalThis.fetch = async () => { const s = steps[n++]; if (s instanceof Error) throw s; return new Response("x", { status: s }); };
+    try { return { status: (await modelFetch("https://x", options, [0, 0])).status, n }; } catch (e) { return { error: e.name, n }; }
+  };
+  try {
+    assert.deepEqual(await play([new TypeError("Failed to fetch"), 200]), { status: 200, n: 2 });
+    assert.deepEqual(await play([503, 429, 200]), { status: 200, n: 3 });
+    assert.deepEqual(await play([503, 503, 503]), { status: 503, n: 3 });
+    assert.deepEqual(await play([401]), { status: 401, n: 1 });
+    assert.deepEqual(await play([new TypeError("a"), new TypeError("b"), new TypeError("c")]), { error: "TypeError", n: 3 });
+    const stopped = AbortSignal.abort();
+    assert.equal((await play([new DOMException("stop", "AbortError"), 200], { signal: stopped })).n, 1);
+  } finally { globalThis.fetch = real; }
+});
+
 test("an answer counts only if the desk really gave it in this run", () => {
   const reply = Arbiter.parseReply("**Verdict:** CONFLICT\nCondition: occ-vri\nQuote: the fast-evolving macroeconomic environment\nReason: x");
   assert.deepEqual(reply, { verdict: "conflict", condition_id: "occ-vri" });

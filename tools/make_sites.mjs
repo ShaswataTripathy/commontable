@@ -30,6 +30,17 @@ function styles(color) {
   return `${readFileSync(join(ROOT, "sites/_shared/base.css"), "utf8")}\n:root { --accent: ${color}; }\n\n${assistant}\n${readFileSync(join(ROOT, "sites/_shared/assistant-fit.css"), "utf8")}\n${readFileSync(join(ROOT, "sites/_shared/app.css"), "utf8")}`;
 }
 
+// The runtime asks the model once per step; a dropped connection lost a whole desk's answer.
+function patchModelCalls(out) {
+  const file = join(out, "runtime/llm.js");
+  const js = readFileSync(file, "utf8");
+  const call = "const resp = await fetch(`${this.baseUrl}/chat/completions`, {";
+  const first = 'import { ProviderError } from "./provider-error.js";';
+  if (js.split(call).length !== 2 || !js.includes(first)) throw new Error("runtime llm.js changed; update make_sites.mjs");
+  writeFileSync(file, js.replace(call, call.replace("fetch(", "modelFetch(")).replace(first, `${first}\nimport { modelFetch } from "../js/model-fetch.js";`));
+  cpSync(join(ROOT, "sites/_shared/model-fetch.js"), join(out, "js/model-fetch.js"));
+}
+
 function siteJs(greeting) {
   let js = readFileSync(join(SKILL, "templates/site.js"), "utf8").replace(/\r\n/g, "\n");
   const before = js;
@@ -120,6 +131,7 @@ function buildDesk(key, desk) {
     cpSync(join(T, p), join(out, p));
   }
   cpSync(join(SKILL, "runtime"), join(out, "runtime"), { recursive: true });
+  patchModelCalls(out);
   cpSync(join(ROOT, "sites/_shared/shell.js"), join(out, "js/shell.js"));
   cpSync(join(ROOT, "sites/_shared/providers.js"), join(out, "js/providers.js"));
   const network = `${key}_desk`;
@@ -176,6 +188,7 @@ function buildTable() {
   cpSync(join(ROOT, "sites/_shared/shell.js"), join(out, "js/shell.js"));
   cpSync(join(ROOT, "sites/_shared/providers.js"), join(out, "js/providers.js"));
   cpSync(join(SKILL, "runtime"), join(out, "runtime"), { recursive: true });
+  patchModelCalls(out);
   // 90 s covers the four consent clicks plus four desk runs only with fast models.
   // Reasoning models (Kimi K2.6) need longer, so the table allows 4 minutes.
   const enginePath = join(out, "runtime/engine.js");
