@@ -144,6 +144,19 @@ test("a conflict resting on a party's own negotiating offer becomes cannot decid
   assert.equal(ok.check, "quote verified");
 });
 
+test("every recorded run replays through today's Arbiter, and the example term is blocked by a real quote", async () => {
+  const runs = JSON.parse(readFileSync(join(ROOT, "data/ethiopia/recorded.json"), "utf8"));
+  const c = JSON.parse(readFileSync(join(B, "table/case.json"), "utf8"));
+  const replay = (r) => r.answers.map((a) => ({ party: a.party, short: c.desks[a.party].short, ...Arbiter.checkAnswer(a, JSON.parse(readFileSync(join(B, `desk-${a.party}/conditions.json`), "utf8")), r.term?.date || c.proposals.find((p) => p.id === r.target).date) }));
+  for (const r of runs) {
+    assert.equal(r.answers.length, 4, r.target);
+    for (const row of replay(r)) assert.equal(row.claimed, undefined, `${r.target} ${row.party}: ${row.check}`);
+  }
+  const example = replay(runs.find((r) => r.target === "custom"));
+  assert.deepEqual(Arbiter.combine(example).blocked, ["Official creditors"]);
+  assert.equal(example.find((r) => r.party === "occ").check, "quote verified");
+});
+
 test("a desk that thinks aloud is read from its final answer", () => {
   const text = "Verdict: CONFLICT? Condition: if the warrant is a VRI, maybe.\nLet me check again.\n\nVerdict: CANNOT DECIDE\nCondition: occ-weighting\nQuote: none\nReason: x";
   assert.deepEqual(Arbiter.parseReply(text), { verdict: "cannot decide", condition_id: "occ-weighting" });

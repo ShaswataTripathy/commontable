@@ -57,11 +57,12 @@ function TryIt({ store }) {
   const canReplay = !!(target && store.recordedFor(target.id));
   return (
     <Section id="try" kicker="Try it here" title="Ask the four desks and watch the table fill">
+      <p className="-mt-3 mb-5 max-w-[75ch] text-ink-2">This example term includes a value recovery instrument (VRI), which pays bondholders more if exports grow. Has any party already spoken against that in public? Replay the recorded run, or ask the desks yourself.</p>
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px]">
         <aside aria-label="Assistant" className="flex h-[640px] flex-col overflow-hidden rounded-lg border border-line bg-surface lg:sticky lg:top-[76px] lg:order-2 lg:h-[calc(100dvh-96px)] lg:max-h-[760px]">
           <AssistantDock
             title="CommonTable assistant"
-            intro={canReplay ? "Watch a recorded run of this proposal, or connect your own AI key to ask the four desks live." : "Connect your own AI key to ask the four desks live. Your key stays in this browser."}
+            intro={canReplay ? "Watch a recorded run of this term, or connect your own AI key to ask the four desks live." : "Connect your own AI key to ask the four desks live. Your key stays in this browser."}
             canReplay={canReplay}
             onReplay={() => store.replay()}
           />

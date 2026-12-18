@@ -4,10 +4,34 @@
     "model": "Google Gemini · models/gemini-3.5-flash-lite",
     "date": "2026-12-02",
     "answers": [
-      {"party": "occ", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published conditions are available as of 2026-01-02."},
-      {"party": "bondholders", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the coupon or the VRI percentage payment and cap terms."},
-      {"party": "ministry", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the coupon or the exact haircut and VRI parameters."},
-      {"party": "imf", "verdict": "cannot decide", "condition_id": "", "quote": "", "reason": "No published condition covers the specific terms of the proposed restructuring."}
+      {
+        "party": "occ",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "No published conditions are available as of 2026-01-02."
+      },
+      {
+        "party": "bondholders",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "No published condition covers the coupon or the VRI percentage payment and cap terms."
+      },
+      {
+        "party": "ministry",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "No published condition covers the coupon or the exact haircut and VRI parameters."
+      },
+      {
+        "party": "imf",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "No published condition covers the specific terms of the proposed restructuring."
+      }
     ]
   },
   {
@@ -15,10 +39,108 @@
     "model": "Otari · moonshotai/kimi-k2.6",
     "date": "2026-12-03",
     "answers": [
-      {"party": "occ", "verdict": "cannot decide", "condition_id": "none", "quote": "none", "reason": "No condition published on or before 29 June 2026 covers a New Money Warrant, and the rules weighing the comparability indicators remain unpublished."},
-      {"party": "bondholders", "verdict": "cannot decide", "condition_id": "none", "quote": "none", "reason": "No published condition covers a 12% haircut, 6.15% coupon, or a New Money Warrant, and the committee's minimum terms are not published."},
-      {"party": "ministry", "verdict": "cannot decide", "condition_id": "none", "quote": "none", "reason": "No published condition covers the proposed New Money Warrant, 6.15% coupon, or 12% haircut level."},
-      {"party": "imf", "verdict": "cannot decide", "condition_id": "none", "quote": "none", "reason": "The relevant programme parameters for debt relief from bondholders are not published."}
+      {
+        "party": "occ",
+        "verdict": "cannot decide",
+        "condition_id": "none",
+        "quote": "none",
+        "reason": "No condition published on or before 29 June 2026 covers a New Money Warrant, and the rules weighing the comparability indicators remain unpublished."
+      },
+      {
+        "party": "bondholders",
+        "verdict": "cannot decide",
+        "condition_id": "none",
+        "quote": "none",
+        "reason": "No published condition covers a 12% haircut, 6.15% coupon, or a New Money Warrant, and the committee's minimum terms are not published."
+      },
+      {
+        "party": "ministry",
+        "verdict": "cannot decide",
+        "condition_id": "none",
+        "quote": "none",
+        "reason": "No published condition covers the proposed New Money Warrant, 6.15% coupon, or 12% haircut level."
+      },
+      {
+        "party": "imf",
+        "verdict": "cannot decide",
+        "condition_id": "none",
+        "quote": "none",
+        "reason": "The relevant programme parameters for debt relief from bondholders are not published."
+      }
+    ]
+  },
+  {
+    "target": "p8",
+    "model": "Otari · deepseek/deepseek-v4-flash",
+    "date": "2026-12-18",
+    "answers": [
+      {
+        "party": "occ",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "The published conditions do not specify required coupon or haircut levels, do not prohibit a warrant, and do not set a required holder vote threshold, and the weighing of comparability indicators is not published, so I cannot determine whether the term conflicts with or satisfies them."
+      },
+      {
+        "party": "bondholders",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "No published condition from the Ad Hoc Committee of bondholders sets a minimum haircut, coupon rate or warrant structure that would allow a plain conflict or no-conflict judgment for this term."
+      },
+      {
+        "party": "ministry",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "No published condition covers the specific numeric terms (12% haircut, 6.15% coupon, warrant) in the proposed term."
+      },
+      {
+        "party": "imf",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "The IMF programme's specific debt relief targets/parameters for Eurobond holders are listed as not published, so no published condition sets the required numerical threshold for haircut, coupon or overall relief to judge the June terms against."
+      }
+    ]
+  },
+  {
+    "target": "custom",
+    "term": {
+      "text": "15% haircut, 6% coupon, plus a VRI paying 3% of extra exports",
+      "date": "2026-12-01"
+    },
+    "model": "Otari · deepseek/deepseek-v4-flash",
+    "date": "2026-12-18",
+    "answers": [
+      {
+        "party": "occ",
+        "verdict": "conflict",
+        "condition_id": "occ-vri",
+        "quote": "the fast-evolving macroeconomic environment is not conducive to the use of a VRI.",
+        "reason": "The proposal includes a value recovery instrument, but the OCC has published that the environment is not conducive to using any VRI."
+      },
+      {
+        "party": "bondholders",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "The published conditions cover a 15% haircut (ahg-final) and a VRI percentage (ahg-final-vri: 4.75% dropping to 2.0%), but no published condition specifies a coupon rate or a maximum/minimum coupon for the new notes, so the 6% coupon cannot be judged against them."
+      },
+      {
+        "party": "ministry",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "The published conditions describe Ethiopia's own proposals (16% haircut, 1.5% VRI) and general principles, but do not contain binding numerical minima or maxima against which these terms can be judged."
+      },
+      {
+        "party": "imf",
+        "verdict": "cannot decide",
+        "condition_id": "",
+        "quote": "",
+        "reason": "The published conditions require comparability to OCC terms and consistency with programme parameters, but those specific targets and parameters are not published, so I cannot judge."
+      }
     ]
   }
 ]

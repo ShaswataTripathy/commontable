@@ -55,11 +55,20 @@ export class App {
   get case() { return CASE; }
   deskKeys() { return Object.keys(CASE.desks); }
   proposalIds() { return CASE.proposals.map((p) => p.id); }
-  recordedFor(id) { return RECORDED.find((r) => r.target === id) || null; }
+  // A typed term has a recording only if it is word for word the recorded example term.
+  recordedFor(id) {
+    return RECORDED.find((r) => r.target === id && (id !== "custom" || (r.term.text === this.selected?.text && r.term.date === this.selected?.date))) || null;
+  }
+
+  // Puts the recorded example term on the table. It is a made-up term, not a real proposal.
+  selectExample() {
+    const ex = RECORDED.find((r) => r.target === "custom");
+    return ex ? this.setCustom(ex.term.text, ex.term.date) : { ok: false, reason: "No example is recorded." };
+  }
 
   target() {
     if (!this.selected) return null;
-    if (this.selected.kind === "custom") return { id: "custom", date: this.selected.date, title: "Your term", short: this.selected.text };
+    if (this.selected.kind === "custom") return { id: "custom", date: this.selected.date, title: this.recordedFor("custom") ? "Example term: not a real proposal" : "Your term", short: this.selected.text };
     const p = CASE.proposals.find((x) => x.id === this.selected.id);
     return { id: p.id, date: p.date, title: p.title, short: p.short, by: p.by };
   }
