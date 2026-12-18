@@ -26,9 +26,18 @@ The first run, with the first prompt, put back 5 of 27 items. Reading its output
 
 Correct outcomes it found that the hand-built case file did not record: the bondholders' and the IMF's acceptance of the June 2026 agreement, from the 29 June statements.
 
+## The first real statement (14 December 2026)
+
+The ministry published the exchange offer's result on 14 December. The watch found it on its next completed run, at 01:39 UTC on 15 December, and opened pull request 3 with gemini-3.8-flash. The draft was not good enough to merge:
+
+- It added three dates the case file already had, worded differently.
+- The model filed the one item that mattered, "the Requisite Consents have been obtained and the Written Resolution has been passed", under Ethiopia instead of the bondholders. The party check dropped it, correctly, so the draft held no result.
+
+Nothing wrong reached the site. A person recorded the result from the same statement (98.4582% in favour, 75% needed). Three things changed afterwards: a date already recorded for the same proposal and step is a repeat; "requisite consents" counts as naming the bondholders, since only holders can give them (without this, the right label would have been dropped too); and the prompt says a vote's result belongs to whoever voted. The quotes are now a test of the checks. The new prompt has not been re-run on a model, and the fix was written after seeing the miss, so the next new statement is the next fair test.
+
 ## Limits
 
-- The outcome checks were written after reading these errors, on the same 11 sources. The next new statement is the real test.
+- The outcome checks were written after reading these errors, on the same 11 sources. The first new statement since then is described above.
 - Recall of desk conditions is low (about a third). The drafter is a first reader, not a replacement for one.
 - Two runs of a non-deterministic model; numbers move by a few items between runs.
 - "Correct" was judged by one person reading each quote against its source.

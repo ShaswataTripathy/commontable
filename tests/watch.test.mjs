@@ -81,7 +81,7 @@ test("a draft keeps only items quoted word for word, with known ids and values",
     conditions: [{ party: "nobody", topic: "x", text: "so the Requisite Consents have been obtained" }],
   }) + "\nDone.");
   const r = checkDraft(draft, kase, statement);
-  assert.equal(r.accepted.length, 2);
+  assert.equal(r.accepted.length, 1);
   assert.deepEqual(r.rejected.map((x) => x.why), [
     "quote not found word for word in the statement",
     "unknown proposal p99",
@@ -89,6 +89,7 @@ test("a draft keeps only items quoted word for word, with known ids and values",
     "the quote does not name the imf party",
     "the quote does not contain that date",
     "unknown party nobody",
+    "that date is already in the case file",
   ]);
 });
 
@@ -124,6 +125,24 @@ test("a repeat with curly quotes or extra words is still a repeat", () => {
   const curly = p7imf.replace(/'/g, "’") + ", and other words";
   const r = checkDraft({ relevant: true, outcomes: [{ proposal: "p7", party: "imf", result: "accepted", text: curly }] }, kase, `Intro. ${curly}. End.`, "2026-06-29");
   assert.equal(r.rejected[0]?.why, "already in the case file");
+});
+
+// Quotes from the watch's first real draft (pull request 3, 15 Dec 2026). It filed the result
+// under Ethiopia, which is still dropped; filed under the bondholders it is kept.
+test("the real 14 December statement: the result needs the right party, repeated dates are dropped", () => {
+  const consents = "Accordingly, the Requisite Consents have been obtained and the Written Resolution has been passed.";
+  const dates = [
+    ["2026-12-11", "closes", "The Invitation expired at 5:00 p.m. (New York Time) on 11 December 2026 (the “ Expiration Time ”)."],
+    ["2026-12-18", "settles", "Settlement is expected on 18 December 2026 (the “ Settlement Date ”), subject to satisfaction or, where permitted, waiver of the remaining Settlement Conditions."],
+    ["2026-12-31", "lapses", "If settlement does not occur by 31 December 2026, the Invitation will automatically terminate and the Existing Notes will be released from Blocking."],
+  ];
+  const text = [consents, ...dates.map((d) => d[2])].join(" ");
+  const draft = { relevant: true, outcomes: [{ proposal: "p8", party: "bondholders", result: "succeeded", text: consents }], milestones: dates.map(([date, kind, t]) => ({ proposal: "p8", date, kind, label: kind, text: t })) };
+  const r = checkDraft(draft, kase, text, "2026-12-14");
+  assert.deepEqual(r.accepted.map((a) => a.type), ["outcome"]);
+  assert.deepEqual(r.rejected.map((x) => x.why), Array(3).fill("that date is already in the case file"));
+  const asFiled = { relevant: true, outcomes: [{ proposal: "p8", party: "ministry", result: "succeeded", text: consents }] };
+  assert.equal(checkDraft(asFiled, kase, text, "2026-12-14").rejected[0].why, "the quote does not name the ethiopia party");
 });
 
 test("applying a draft adds the source and items without changing the original", () => {
