@@ -1,15 +1,15 @@
 {
   "case": "ethiopia-2024-notes",
-  "checked_at": "2026-12-18T05:20:45.571Z",
+  "checked_at": "2026-12-18T11:55:37.458Z",
   "summary": {
-    "sources": 13,
+    "sources": 14,
     "ok": 9,
-    "known": 4,
+    "known": 5,
     "attention": 0,
-    "quotes": 49,
-    "quotes_live": 44,
-    "new_items": 1,
-    "due": 1
+    "quotes": 50,
+    "quotes_live": 43,
+    "new_items": 0,
+    "due": 0
   },
   "sources": [
     {
@@ -119,11 +119,13 @@
       "publisher": "Ethiopia Ad Hoc Bondholder Committee (PR Newswire)",
       "date": "2026-06-29",
       "url": "https://www.prnewswire.com/news-releases/ethiopia-ad-hoc-bondholder-committee-statement-on-the-conclusion-of-restricted-discussions-with-ethiopia-regarding-the-defaulted-2024-notes-302813708.html",
-      "state": "ok",
-      "http": 200,
+      "state": "blocked",
+      "http": 403,
       "quotes": 2,
-      "found": 2,
-      "missing": []
+      "found": null,
+      "missing": [],
+      "known": "manual",
+      "note": "PR Newswire refuses requests from GitHub's servers. From a home connection on 10 Dec 2026 both quotes were found."
     },
     {
       "id": "imf_2025_01_17",
@@ -184,6 +186,18 @@
       "quotes": 0,
       "found": 0,
       "missing": []
+    },
+    {
+      "id": "mof_2026_12_14",
+      "title": "Results of the exchange offer and consent solicitation",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-12-14",
+      "url": "https://www.mofed.gov.et/blog/announcement-of-the-results-of-the-exchange-offer-and-consent-solicitation-for-ethiopias-usd-1-billion-eurobond/",
+      "state": "ok",
+      "http": 200,
+      "quotes": 1,
+      "found": 1,
+      "missing": []
     }
   ],
   "feeds": [
@@ -191,26 +205,9 @@
       "url": "https://www.mofed.gov.et/blog/",
       "state": "ok",
       "http": 200,
-      "links_matched": 1
+      "links_matched": 0
     }
   ],
-  "new_items": [
-    {
-      "url": "https://www.mofed.gov.et/blog/announcement-of-the-results-of-the-exchange-offer-and-consent-solicitation-for-ethiopias-usd-1-billion-eurobond/",
-      "title": "ANNOUNCEMENT OF THE RESULTS OF THE EXCHANGE OFFER AND CONSENT SOLICITATION FOR ETHIOPIA’s USD 1 BILLION EUROBOND",
-      "publisher": "Ethiopia Ministry of Finance",
-      "feed": "https://www.mofed.gov.et/blog/",
-      "first_seen": "2026-12-15T01:39:26.945Z",
-      "draft": null
-    }
-  ],
-  "due": [
-    {
-      "proposal": "p8",
-      "title": "Exchange offer to all holders",
-      "date": "2026-12-11",
-      "kind": "closes",
-      "label": "Instructions due, 5 pm New York"
-    }
-  ]
+  "new_items": [],
+  "due": []
 }
