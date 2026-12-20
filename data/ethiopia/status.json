@@ -1,13 +1,13 @@
 {
   "case": "ethiopia-2024-notes",
-  "checked_at": "2026-12-19T21:16:41.641Z",
+  "checked_at": "2026-12-20T04:58:07.552Z",
   "summary": {
     "sources": 14,
     "ok": 9,
     "known": 5,
     "attention": 0,
     "quotes": 50,
-    "quotes_live": 45,
+    "quotes_live": 43,
     "new_items": 0,
     "due": 0
   },
@@ -119,11 +119,13 @@
       "publisher": "Ethiopia Ad Hoc Bondholder Committee (PR Newswire)",
       "date": "2026-06-29",
       "url": "https://www.prnewswire.com/news-releases/ethiopia-ad-hoc-bondholder-committee-statement-on-the-conclusion-of-restricted-discussions-with-ethiopia-regarding-the-defaulted-2024-notes-302813708.html",
-      "state": "ok",
-      "http": 200,
+      "state": "blocked",
+      "http": 403,
       "quotes": 2,
-      "found": 2,
-      "missing": []
+      "found": null,
+      "missing": [],
+      "known": "manual",
+      "note": "PR Newswire refuses requests from GitHub's servers. From a home connection on 10 Dec 2026 both quotes were found."
     },
     {
       "id": "imf_2025_01_17",
@@ -163,11 +165,13 @@
       "publisher": "IMF",
       "date": "2026-01-16",
       "url": "https://www.imf.org/en/News/Articles/2026/01/16/pr-26009-ethiopia-imf-completes-4th-rev-under-ecf-arrangement",
-      "state": "blocked",
-      "http": 429,
+      "state": "changed",
+      "http": 200,
       "quotes": 1,
-      "found": null,
-      "missing": [],
+      "found": 0,
+      "missing": [
+        "occ/occ-mou"
+      ],
       "known": "manual",
       "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
     },
@@ -177,13 +181,11 @@
       "publisher": "IMF",
       "date": "2026-07-01",
       "url": "https://www.imf.org/en/news/articles/2026/07/01/pr26235-ethiopia-imf-completes-5th-review-under-ecf-arrangement",
-      "state": "blocked",
-      "http": 429,
+      "state": "ok",
+      "http": 200,
       "quotes": 0,
-      "found": null,
-      "missing": [],
-      "known": "manual",
-      "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
+      "found": 0,
+      "missing": []
     },
     {
       "id": "mof_2026_12_14",
