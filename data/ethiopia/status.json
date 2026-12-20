@@ -1,13 +1,13 @@
 {
   "case": "ethiopia-2024-notes",
-  "checked_at": "2026-12-20T04:58:07.552Z",
+  "checked_at": "2026-12-20T12:13:43.574Z",
   "summary": {
     "sources": 14,
     "ok": 9,
-    "known": 5,
-    "attention": 0,
+    "known": 4,
+    "attention": 1,
     "quotes": 50,
-    "quotes_live": 43,
+    "quotes_live": 31,
     "new_items": 0,
     "due": 0
   },
@@ -18,10 +18,10 @@
       "publisher": "Ethiopia Ministry of Finance",
       "date": "2025-10-14",
       "url": "https://www.mofed.gov.et/media/filer_public/ce/a8/cea89033-e2af-4da6-9fe8-3241301b9b8e/ethiopia_-_cleansing_statement_october_2025_14_october.pdf",
-      "state": "ok",
-      "http": 200,
+      "state": "unreachable",
+      "http": 0,
       "quotes": 14,
-      "found": 14,
+      "found": null,
       "missing": []
     },
     {
@@ -119,13 +119,11 @@
       "publisher": "Ethiopia Ad Hoc Bondholder Committee (PR Newswire)",
       "date": "2026-06-29",
       "url": "https://www.prnewswire.com/news-releases/ethiopia-ad-hoc-bondholder-committee-statement-on-the-conclusion-of-restricted-discussions-with-ethiopia-regarding-the-defaulted-2024-notes-302813708.html",
-      "state": "blocked",
-      "http": 403,
+      "state": "ok",
+      "http": 200,
       "quotes": 2,
-      "found": null,
-      "missing": [],
-      "known": "manual",
-      "note": "PR Newswire refuses requests from GitHub's servers. From a home connection on 10 Dec 2026 both quotes were found."
+      "found": 2,
+      "missing": []
     },
     {
       "id": "imf_2025_01_17",
