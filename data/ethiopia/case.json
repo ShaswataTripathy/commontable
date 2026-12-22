@@ -115,6 +115,14 @@
       "date": "2026-12-14",
       "title": "Results of the exchange offer and consent solicitation",
       "url": "https://www.mofed.gov.et/blog/announcement-of-the-results-of-the-exchange-offer-and-consent-solicitation-for-ethiopias-usd-1-billion-eurobond/"
+    },
+    {
+      "id": "mof_2026_12_22",
+      "file": "mof_2026_12_22.txt",
+      "publisher": "Ethiopia Ministry of Finance",
+      "date": "2026-12-22",
+      "title": "Successful Completion of Eurobond Exchange Offer",
+      "url": "https://www.mofed.gov.et/blog/ethiopia-announces-successful-completion-of-eurobond-exchange-offer-and-consent-solicitation/"
     }
   ],
   "desks": {
@@ -468,6 +476,12 @@
           "result": "accepted",
           "source": "mof_2026_12_14",
           "text": "Together, these represent U.S.$984,582,000 in aggregate principal amount of Existing Notes, or 98.4582 per cent. of the outstanding principal amount (as determined under the Memorandum), exceeding the required threshold of 75 per cent."
+        },
+        {
+          "party": "bondholders",
+          "result": "succeeded",
+          "source": "mof_2026_12_22",
+          "text": "Ethiopia is pleased to announce today the successful completion of the exchange offer (the “ Exchange Offer ”) and consent solicitation (the “ Consent Solicitation ”) to the holders of the Existing Notes on the terms set forth in the Exchange Offer and Consent Solicitation Memorandum dated 25 November 2026 ( the Exchange Offer and Consent Solicitation, together, the “ Invitation ”)."
         }
       ],
       "milestones": [
