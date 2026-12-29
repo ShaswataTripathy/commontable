@@ -1,13 +1,13 @@
 {
   "case": "ethiopia-2024-notes",
-  "checked_at": "2026-12-28T22:27:14.448Z",
+  "checked_at": "2026-12-29T07:04:39.287Z",
   "summary": {
     "sources": 14,
-    "ok": 10,
+    "ok": 9,
     "known": 4,
-    "attention": 0,
+    "attention": 1,
     "quotes": 50,
-    "quotes_live": 45,
+    "quotes_live": 31,
     "new_items": 1,
     "due": 0
   },
@@ -18,10 +18,10 @@
       "publisher": "Ethiopia Ministry of Finance",
       "date": "2025-10-14",
       "url": "https://www.mofed.gov.et/media/filer_public/ce/a8/cea89033-e2af-4da6-9fe8-3241301b9b8e/ethiopia_-_cleansing_statement_october_2025_14_october.pdf",
-      "state": "ok",
-      "http": 200,
+      "state": "unreachable",
+      "http": 0,
       "quotes": 14,
-      "found": 14,
+      "found": null,
       "missing": []
     },
     {
@@ -147,11 +147,13 @@
       "publisher": "IMF",
       "date": "2025-07-02",
       "url": "https://www.imf.org/en/news/articles/2025/07/02/pr-25234-ethiopia-imf-completes-3rd-rev-under-ecf-arrang-and-2025-art-iv-consult",
-      "state": "blocked",
-      "http": 429,
+      "state": "changed",
+      "http": 200,
       "quotes": 1,
-      "found": null,
-      "missing": [],
+      "found": 0,
+      "missing": [
+        "imf/imf-comparable"
+      ],
       "known": "manual",
       "note": "IMF serves scripts a shortened version of its press releases. The saved copy was read in a browser."
     },
